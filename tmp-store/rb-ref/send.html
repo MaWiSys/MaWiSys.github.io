@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>send</title><body>senden…<script>
+(async()=>{const names=(location.hash.slice(1)||'ida_steht.png').split(',');const files=[];
+for(const n of names){const b=await (await fetch(n,{cache:'no-store'})).arrayBuffer();files.push({name:n,buf:b});}
+const t=window.opener;if(t){t.postMessage({rbFiles:files},'https://chatgpt.com');document.body.textContent='gesendet '+files.length;setTimeout(()=>window.close(),1500);}else{document.body.textContent='kein opener';}})();
+</script>
