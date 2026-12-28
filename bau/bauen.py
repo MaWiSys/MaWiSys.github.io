@@ -138,6 +138,10 @@ def alle_fragen(l):
        t('<p>Ja. Nach dem Laden laufen beide Lernspiele offline, zum Beispiel im Auto oder im Flugzeug. Internet braucht ihr nur, um die Vollversion zu kaufen oder den Kauf wiederherzustellen.</p>',
          '<p>Yes. Once downloaded, both learning games run offline, for example in the car or on a plane. You only need the internet to buy the full version or to restore that purchase.</p>',
          '<p>Sí. Una vez descargados, los dos juegos funcionan sin conexión, por ejemplo en el coche o en el avión. Solo hace falta internet para comprar la versión completa o restaurar la compra.</p>')),
+      (t('Laufen sie auch auf dem Tablet?', 'Do they run on tablets too?', '¿Funcionan también en tabletas?'),
+       t('<p>Ja. Der Pferdehof läuft auf iPhone, iPad, Android-Handys und Android-Tablets, Schlaubergen auf iPhone und iPad. Auf dem Tablet ist alles größer, das ist für kleine Hände angenehm.</p>',
+         '<p>Yes. Sunny Meadow Stables runs on iPhone, iPad, Android phones and Android tablets, Schlaubergen on iPhone and iPad. Everything is bigger on a tablet, which is comfortable for little hands.</p>',
+         '<p>Sí. Establos Prado del Sol funciona en iPhone, iPad, móviles y tabletas Android; Schlaubergen, en iPhone y iPad. En la tableta todo se ve más grande, algo cómodo para manos pequeñas.</p>')),
       (t('Für welches Alter sind sie gedacht?', 'What age are they made for?', '¿Para qué edad están pensados?'),
        t('<p>Der Pferdehof und Schlaubergen sind beide für Kinder von 4 bis 8 Jahren gemacht. In Schlaubergen wählt ihr beim Start die passende Altersgruppe. Lesen müssen Kinder dafür noch nicht können: Aufgaben werden gesprochen und mit Bildern gezeigt.</p>',
          '<p>Sunny Meadow Stables and Schlaubergen are both made for children aged 4 to 8. In Schlaubergen you choose the right age group at the start. Children don’t need to be able to read yet: tasks are spoken and shown with pictures.</p>',
@@ -174,7 +178,7 @@ def startseite(l):
   {kachel('k1', 'aus', t('Keine Werbung', 'No ads', 'Sin anuncios'), t('Nichts blinkt, nichts lockt weg.', 'Nothing flashes, nothing lures them away.', 'Nada parpadea, nada distrae.'))}
   {kachel('k2', 'schild', t('Keine Datensammlung', 'No data collection', 'Sin recopilar datos'), t('Kein Konto, kein Chat, alles bleibt auf dem Gerät.', 'No account, no chat, everything stays on the device.', 'Sin cuenta, sin chat, todo queda en el dispositivo.'))}
   {kachel('k3', 'schloss', t('Elternsperre', 'Parental gate', 'Control parental'), t('Käufe nur nach einer Rechenaufgabe für Erwachsene.', 'Purchases only after a maths question for adults.', 'Solo se compra tras una cuenta para adultos.'))}
-  {kachel('k4', 'puls', t('Kurze Runden', 'Short rounds', 'Rondas cortas'), t('Mit gesprochener Anleitung, auch offline.', 'With spoken instructions, offline too.', 'Con instrucciones habladas, también sin conexión.'))}
+  {kachel('k4', 'puls', t('Kurze Runden', 'Short rounds', 'Rondas cortas'), t('Mit gesprochener Anleitung, auf Handy und Tablet.', 'With spoken instructions, on phone and tablet.', 'Con instrucciones habladas, en móvil y tableta.'))}
 </div></section>
 
 <section id="spiele" class="breit ab" style="padding-bottom:36px">
@@ -185,7 +189,7 @@ def startseite(l):
 <div class="breit karten">
 <section id="spiel-pferdehof" class="karte pferd">
   <div class="worte">
-    <div class="app"><img src="{p}img/ic-pferdehof.webp" alt=""><div><h3>{t(*PF)}</h3><span>{t('4 bis 8 Jahre · iPhone, iPad, Android', 'Ages 4 to 8 · iPhone, iPad, Android', 'De 4 a 8 años · iPhone, iPad, Android')}</span></div></div>
+    <div class="app"><img src="{p}img/ic-pferdehof.webp" alt=""><div><h3>{t(*PF)}</h3><span>{t('4 bis 8 Jahre · Handy und Tablet', 'Ages 4 to 8 · phone and tablet', 'De 4 a 8 años · móvil y tableta')}</span></div></div>
     <p class="lauf">{t('Sechs Pferde warten jeden Tag auf dein Kind: füttern, tränken, Hufe auskratzen, waschen, striegeln. Dazu ausreiten, voltigieren und ein eigenes Reiterkind gestalten.', 'Six horses wait for your child every day: feeding, watering, picking out hooves, washing, grooming. Plus rides, vaulting and designing your own little rider.', 'Seis caballos esperan a tu hijo cada día: darles de comer y de beber, limpiar los cascos, lavar y cepillar. Y además pasear, hacer volteo y diseñar su propio jinete.')}</p>
     <div class="ziel"><b>{t('Lernziel', 'Learning goal', 'Objetivo')}</b><p>{t('Verantwortung für ein Tier übernehmen und wissen, was ein Pferd jeden Tag braucht.', 'Taking responsibility for an animal and knowing what a horse needs every day.', 'Hacerse responsable de un animal y saber qué necesita un caballo cada día.')}</p></div>
     <div class="reihe"><a class="btn dunkel" href="{store('pf', l)}">{ap}</a><a class="btn rand" href="{GP}">{go}</a><a class="btn rand" href="pferdehof.html">{mehr}</a></div>
@@ -245,7 +249,7 @@ def startseite(l):
     {gross('bo', 'ic-boxbert', 'Boxbert', t('Kisten-Rätsel: schieb die Kisten ins Ziel.', 'Box puzzle: push the crates into place.', 'Rompecabezas: empuja las cajas a su sitio.'))}
     {gross('ga', 'ic-gassenfaeuste', 'Gassenfäuste', t('Retro-Kampfspiel im Comic-Stil, auch zu zweit.', 'Retro fighting game in comic style, also for two.', 'Juego de lucha retro estilo cómic, también para dos.'))}
   </div>
-  <p class="klein">{t('Alle vier im App Store und bei Google Play. Kawumm!, Golemball und Gassenfäuste enthalten freiwillige Werbevideos.', 'All four on the App Store and Google Play. Kawumm!, Golemball and Gassenfäuste contain optional video ads.', 'Los cuatro en la App Store y Google Play. Kawumm!, Golemball y Gassenfäuste contienen anuncios en vídeo voluntarios.')}</p>
+  <p class="klein">{t('Alle vier für Handy und Tablet, im App Store und bei Google Play. Kawumm!, Golemball und Gassenfäuste enthalten freiwillige Werbevideos.', 'All four for phone and tablet, on the App Store and Google Play. Kawumm!, Golemball and Gassenfäuste contain optional video ads.', 'Los cuatro para móvil y tableta, en la App Store y Google Play. Kawumm!, Golemball y Gassenfäuste contienen anuncios en vídeo voluntarios.')}</p>
 </div></section>'''
     um = '''<script>
 // Früher war hier die Hilfe. In den Stores stehen Links wie mawisys.github.io/#pferdehof: sie führen weiter zur Hilfe.
@@ -271,7 +275,7 @@ def pferdehof(l):
     c = f'''<p class="brot breit"><a href="index.html">← {t('Alle Spiele', 'All games', 'Todos los juegos')}</a></p>
 <section class="spieltitel breit">
   <div>
-    <div class="app"><img src="{p}img/ic-pferdehof.webp" alt=""><span>{t('4 bis 8 Jahre · iPhone, iPad, Android', 'Ages 4 to 8 · iPhone, iPad, Android', 'De 4 a 8 años · iPhone, iPad, Android')}</span></div>
+    <div class="app"><img src="{p}img/ic-pferdehof.webp" alt=""><span>{t('4 bis 8 Jahre · Handy und Tablet', 'Ages 4 to 8 · phone and tablet', 'De 4 a 8 años · móvil y tableta')}</span></div>
     <h1>{t(*PF)}</h1>
     <p class="lauf">{t('Sechs Pferde, ein Hof und jeden Tag etwas zu tun. Dein Kind füttert, tränkt, kratzt Hufe aus, wäscht und striegelt. Jeder Handgriff wird vorgesprochen und mit einer Hand gezeigt.', 'Six horses, one farm and something to do every day. Your child feeds, waters, picks out hooves, washes and grooms. Every step is spoken and shown by a hand.', 'Seis caballos, una granja y algo que hacer cada día. Tu hijo les da de comer y de beber, limpia los cascos, lava y cepilla. Cada paso se explica con voz y lo muestra una mano.')}</p>
     <div class="ziel"><b>{t('Lernziel', 'Learning goal', 'Objetivo')}</b><p>{t('Verantwortung für ein Tier übernehmen und wissen, was ein Pferd jeden Tag braucht.', 'Taking responsibility for an animal and knowing what a horse needs every day.', 'Hacerse responsable de un animal y saber qué necesita un caballo cada día.')}</p></div>
