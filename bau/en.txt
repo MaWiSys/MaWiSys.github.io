@@ -1,0 +1,124 @@
+0|Gassenfäuste
+1|Street brawler · <a href="datenschutz.html#gassenfaeuste">Privacy for Gassenfäuste</a>
+2|I bought the full version, but it isn’t unlocked
+3|Open the purchase screen in the game (choose mission 2) and tap “Restore purchases”. You need to be signed in with the same Apple ID or Google account you used for the purchase.
+4|How do I move my save to a new device?
+5|In the options under “More”, choose “Export save” and the game creates a code. Enter this code on the new device under “Import save”.
+6|Can I play with a controller?
+7|Yes. Bluetooth controllers (PlayStation, Xbox, MFi) are detected automatically. With two controllers you can play as a pair.
+8|The buttons cover the picture
+9|In the options under “More”, “Buttons beside screen” lets you choose whether the controls sit beside or on top of the playing field. Size and opacity can be set in the options.
+10|How do I change my consent for ads?
+11|In the options under “More”, in the privacy settings. On iPhone also under Settings → Privacy &amp; Security → Tracking.
+12|Golemball
+13|Ball game with golem bosses · <a href="datenschutz.html#golemball">Privacy for Golemball</a>
+14|My purchase isn’t unlocked
+15|Open the “Shop” in the main menu and tap “Restore purchases” at the very bottom, signed in with the same Apple ID or Google account as when you bought it.
+16|How much is free?
+17|The first 10 levels are free. The full version is a one-time purchase, not a subscription.
+18|When do ads appear?
+19|Only when you choose a video yourself, for example to continue after a game over or to try a design free for 30 minutes.
+20|Does my progress move to a new device?
+21|Your progress is stored only on your device. You get purchased content back on the new device with “Restore purchases”.
+22|In the main menu under “Privacy settings”. On iPhone also under Settings → Privacy &amp; Security → Tracking.
+23|Boxbert
+24|Box puzzle · <a href="datenschutz.html#boxbert">Privacy for Boxbert</a>
+25|Open the level selection via “Level”, then “Shop”, and tap “Restore purchases”, signed in with the same Apple ID or Google account as when you bought it.
+26|Why does a hall say “soon”?
+27|New halls appear every two weeks. If you own the complete bundle, you get every new hall automatically.
+28|I’m stuck in a level
+29|“Undo” takes back moves, “Restart” resets the level, “Hint” shows the next sensible push. Every level can be solved.
+30|Are there ads?
+31|No. Boxbert has no ads and collects no data.
+32|Kawumm!
+33|Bomb maze · <a href="datenschutz.html#kawumm">Privacy for Kawumm!</a>
+34|Open the shop (coin button at the top), go to the coins section and tap “Restore purchases”. This restores the coin doubler; coin packs you bought have already been added and stay in your balance.
+35|Only when you start a video yourself, for example “Double with a video” after a level or “Watch video” in the shop. There are no forced ads.
+36|How do I pause?
+37|With the ? button at the top (the help pauses the game), on Android also with the back button.
+38|Your progress is stored only on your device. You get the coin doubler back with “Restore purchases”.
+39|In the help (? button) at the very bottom under “Privacy settings”. On iPhone also under Settings → Privacy &amp; Security → Tracking.
+40|Sunny Meadow Stables
+41|Horse care for children aged 4 to 8 · <a href="datenschutz.html#pferdehof">Privacy for Sunny Meadow Stables</a>
+42|What is free, what costs money?
+43|Hella and Fernanda are free to play with, including feeding, watering, picking out hooves, washing and grooming. The full version is a one-time purchase (no subscription) and unlocks all six horses and every part of the game, including all later additions. There are no ads and no user account.
+44|Where do I buy the full version?
+45|Only in the parents’ area: tap the gear at the top right, solve the maths question, then unlock the full version. Children are never asked to buy anything.
+46|In the parents’ area, tap “Restore purchases”, signed in with the same Apple ID or Google account as when you bought it.
+47|Where are the settings for parents?
+48|On the farm, tap the gear at the top right and solve the maths question. There you can set playing time per day, difficulty, sound and language.
+49|How do I change the language?
+50|Tap one of the three flags on the title screen (Deutsch, English, Español) or choose the language in the parents’ area.
+51|The spoken instructions are silent
+52|Check that sound is switched on in the game and on the device.
+53|No. Progress is stored only on your device.
+54|Schlaubergen: Math and More
+55|Maths, telling the time, money and first aid for children aged 4 to 8 · formerly “Number Bakery” · <a href="datenschutz.html#rechenbaeckerei">Privacy for Schlaubergen</a>
+56|What is it about?
+57|In the village of Schlaubergen (Clever Hills in the English game), every house has its own learning game. In Ida the hedgehog’s bakery, children count baked goods, add up prices and give change; at the town hall they read the clock. The tasks get easier or harder by themselves. Mistakes are explained kindly and never punished.
+58|How do I set the age or level?
+59|The game asks for the age group at the first start. Later in the parents’ area: tap the gear and solve the maths question. There you can choose the age group and level, lock the level and switch reading aloud on or off.
+60|Are there ads or purchases?
+61|There are no ads, no subscription and no user account. There is a single purchase: the full version (one-time). It is in the parents’ area behind a maths question. Free are everything for the “Little bakers”, Ida’s bakery and Wasti’s sweet shop.
+62|How do I get my purchase back?
+63|Open the parents’ area and tap “Restore purchases”, with the same Apple ID or Google account as when you bought it.
+64|The tasks are not read aloud
+65|Check that sound is switched on and that “Read aloud” is active in the parents’ area.
+66|Legal notice
+67|Information according to § 5 of the German Digital Services Act (DDG)
+68|Marco Winsauer<br>Am Webereck 6a<br>86157 Augsburg<br>Germany<br><br>Email: mawisys.games@gmail.com<br>Phone: +49 176 64614126
+69|Responsible for the content: Marco Winsauer, address as above.
+70|I am neither obliged nor willing to take part in dispute resolution proceedings before a consumer arbitration board.
+71|For all games
+72|Controller
+73|Marco Winsauer, Am Webereck 6a, 86157 Augsburg, Germany, email: mawisys.games@gmail.com.
+74|No account, no servers of my own
+75|You don’t need an account for any of the games. Progress, settings, achievements and high scores are stored only on your device. I run no servers of my own and do not receive this data. Storing it on your device is strictly necessary for the games to work (§ 25(2) no. 2 TDDDG). The data stays there until you delete the app data or the game.
+76|In-app purchases
+77|Purchases are handled by Apple (App Store) or Google (Google Play). I receive no payment data. The games only ask the store which purchases exist in order to unlock them (Art. 6(1)(b) GDPR, performance of the purchase contract). The store sends me statements without your name; they are deleted after the statutory tax retention periods. The privacy notices of Apple and Google apply.
+78|If you write to me
+79|If you send me an email, I process your email address and the content of your message in order to reply (Art. 6(1)(b) and (f) GDPR). I delete the messages as soon as your request has been dealt with, after two years at the latest, unless there is a statutory duty to keep them.
+80|No automated decisions
+81|I do not carry out automated decision-making or profiling. I do not sell data.
+82|This website
+83|This site is provided by GitHub Pages (GitHub Inc., USA). When you open it, GitHub processes technically necessary data such as your IP address in order to deliver the page and protect it against attacks (Art. 6(1)(f) GDPR). The site sets no cookies, loads no fonts or scripts from third parties and does not measure visits.
+84|Children
+85|Gassenfäuste, Golemball, Boxbert and Kawumm! are not specifically aimed at children under 13. Sunny Meadow Stables is made for children aged 4 to 8 and collects no personal data; purchases are only possible in the parents’ area (see <a href="#pferdehof">Sunny Meadow Stables</a>). Schlaubergen is made for children aged 4 to 8 and also collects no personal data; purchases are only possible in the parents’ area (see <a href="#rechenbaeckerei">Schlaubergen</a>).
+86|Purchases
+87|Optional ads
+88|Purchases: full version, costume pack.
+89|Advertising (Google AdMob)
+90|If you play without a purchase, you can choose to watch a short ad video after a knockout in order to continue. For this the app uses Google AdMob, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Ads appear only when you start a video yourself.
+91|<strong>Data processed:</strong> advertising ID of the device (IDFA or Android advertising ID), IP address, device and app information (model, operating system, language), interactions with ads and diagnostic data of the ad service.
+92|<strong>Purpose:</strong> delivering ads, preventing fraud, measuring reach and, only with your consent, personalising ads.
+93|<strong>Consent:</strong> At the first start the app asks for your consent using Google’s consent dialog. On iPhone, Apple also asks whether the app may track you across apps. Without consent only non-personalised ads are shown. The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG).
+94|<strong>Withdrawal:</strong> at any time in the game in the options under “More”, in the privacy settings, and in the tracking settings of your device.
+95|<strong>Third country:</strong> Google may transfer data to the USA. Google LLC is certified under the EU-US Data Privacy Framework (adequacy decision of the European Commission of 10 July 2023).
+96|More information: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses data from partner apps</a> · <a href="https://policies.google.com/privacy" rel="noopener">Google privacy policy</a>.
+97|Web version
+98|The web version loads fonts from Google Fonts; your IP address is transmitted to Google in the process (Art. 6(1)(f) GDPR). The web version contains no ads and no purchases. The game contains cartoon violence.
+99|Purchases: full version, complete bundle, designs and an optional tip.
+100|You can choose to watch a short ad video, for example to continue after a game over or to try a design for 30 minutes. For this the app uses Google AdMob, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Ads appear only when you start a video yourself.
+101|<strong>Withdrawal:</strong> at any time in the main menu of the game under “Privacy settings”, and in the tracking settings of your device.
+102|no ads
+103|no data collection
+104|Boxbert contains no ads, no analytics tools and no trackers. Apart from checking your purchases with the App Store or Google Play (see above), no information leaves your device.
+105|Purchases: coin doubler, coin packs. The spoken lines use your device’s speech output; no data is sent to me.
+106|You can choose to watch a short ad video to double the coins of a level or to get free coins. For this the app uses Google AdMob, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Ads appear only when you start a video yourself.
+107|<strong>Withdrawal:</strong> at any time in the help section of the game under “Privacy settings”, and in the tracking settings of your device.
+108|one single purchase
+109|Sunny Meadow Stables (German “Pferdehof Sonnenalm”, Spanish “Establos Prado del Sol”) is a game for children aged 4 to 8. It collects no personal data.
+110|Progress, language and settings (for example playing time per day) are stored only on the device and are not transmitted.
+111|No ads, no advertising ID, no analytics tools, no trackers, no user account.
+112|Purchases: the only possible purchase is a one-time full version. It is in the parents’ area behind a maths question. The purchase is handled by Google Play or Apple (see “In-app purchases” above); I receive no payment data.
+113|The app does not connect to the internet on its own and asks for no permissions (no location, no camera, no microphone, no contacts).
+114|The spoken instructions use the device’s speech output or recordings included in the app; no data is sent to me.
+115|The parents’ area is protected by a maths question.
+116|one purchase in the parents’ area
+117|Schlaubergen: Math and More (German “Schlaubergen Rechnen und mehr”, Spanish “Schlaubergen: Mates y más”, formerly “Number Bakery”) is a learning game for children aged 4 to 8. It collects no personal data.
+118|No ads, no user account, no analytics tools, no trackers. There is a single link to the outside: “Rate the game” in the protected parents’ area opens the App Store or Google Play.
+119|The game runs without an internet connection; one is needed only to buy the full version and to restore that purchase. Progress and settings (age group, level, stickers) are stored only on the device.
+120|The tasks are read aloud using recordings included in the app. If a recording is missing for a sentence, the game uses the device’s built-in speech output. To my knowledge nothing leaves the device in the process; the speech settings of Apple or Google apply.
+121|There is a single purchase: the full version (one-time, no subscription). It is in the parents’ area and is handled entirely by Apple or Google. I receive neither names nor payment data. The game only asks the store whether the full version has been bought and remembers this on the device.
+122|Your rights
+123|You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21), and the right to withdraw consent at any time with effect for the future (Art. 7(3)). As I store no personal data about you myself, please also contact Google, Apple or GitHub directly about data held by them. If you delete a game, all game data on your device is deleted too. You can lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example the Bavarian State Office for Data Protection Supervision (BayLDA), Promenade 18, 91522 Ansbach, Germany.

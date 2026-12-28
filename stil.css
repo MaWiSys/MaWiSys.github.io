@@ -1,0 +1,202 @@
+/* MaWiSys-Webseite: Himmelblau und Sonnengelb. Schriften liegen hier auf der Seite, keine Anfragen an fremde Server. */
+@font-face{font-family:'Baloo 2';font-weight:400 800;font-display:swap;src:url(schrift/baloo-2.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:200 1000;font-display:swap;src:url(schrift/nunito.woff2) format('woff2')}
+:root{--grund:#F2F9FF;--dunkel:#12325B;--link:#0B66B5;--hervor:#0A74C9;--gelb:#FFCF33;--pferd:#FFF1B8;--schlau:#D6EEFF;--text:#35496A;--karte:#1D4576}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--grund);color:var(--dunkel);font-family:'Nunito',system-ui,sans-serif;font-size:17px;line-height:1.6}
+a{color:var(--link)}a:hover{color:#084F8D}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:8px}
+img{max-width:100%}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;font-weight:800;margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,72px);line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(31px,3.8vw,52px)}
+h1 em{font-style:normal;color:var(--hervor)}
+p{margin:0}
+section[id],div[id]{scroll-margin-top:18px}
+.breit{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
+.ober{color:var(--hervor);font-weight:800;letter-spacing:.1em;font-size:14px;text-transform:uppercase;margin-bottom:10px}
+.lauf{color:var(--text)}
+.klein{font-size:14px;color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:8px 22px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px;line-height:1.2}
+.btn:hover{filter:brightness(1.06)}
+.btn.dunkel{background:var(--dunkel);color:#fff}.btn.blau{background:var(--link);color:#fff}.btn.gelb{background:var(--gelb);color:var(--dunkel)}.btn.rand{background:#fff;color:var(--dunkel);border:2px solid var(--dunkel)}
+.reihe{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Kopfzeile */
+.kopf{position:relative;z-index:20;padding-top:22px;padding-bottom:22px;display:flex;align-items:center;gap:26px}
+.marke{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--dunkel);margin-right:auto}.marke:hover{color:var(--dunkel)}
+.marke i{width:64px;height:64px;border-radius:18px;background:var(--dunkel);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(18,50,91,.25)}
+.marke i img{width:46px;height:46px;display:block}
+.marke span{display:flex;flex-direction:column;line-height:1}
+.marke b{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:32px;letter-spacing:-.01em}
+.marke small{color:var(--link);font-weight:800;font-size:13px;letter-spacing:.2em;margin-top:2px;text-transform:uppercase}
+.wege{display:flex;align-items:center;gap:26px;font-weight:700;font-size:16px}
+.wege>a{color:var(--dunkel);text-decoration:none}.wege>a:hover{color:var(--link)}
+.menue{position:relative;font-weight:700;font-size:16px}
+.menue summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 4px;border-radius:12px}
+.menue summary::-webkit-details-marker{display:none}
+.menue summary::after{content:"";width:8px;height:8px;border-right:3px solid;border-bottom:3px solid;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.menue[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.menue div{position:absolute;top:calc(100% + 8px);right:0;width:min(320px,calc(100vw - 36px));padding:10px;border-radius:22px;background:#fff;box-shadow:0 18px 50px rgba(18,50,91,.25);display:grid;gap:4px}
+.menue div a{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:14px;color:var(--dunkel);text-decoration:none;line-height:1.2}
+.menue div a:hover{background:var(--grund)}
+.menue div img{width:44px;height:44px;border-radius:11px;flex:none}
+.sprachen{display:flex;gap:4px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 2px 10px rgba(18,50,91,.12)}
+.sprachen a{min-width:42px;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;font-size:14px;color:var(--dunkel);text-decoration:none}
+.sprachen a[aria-current]{background:var(--dunkel);color:#fff}
+
+/* Titelbereich */
+.titel{padding-top:34px;padding-bottom:80px;display:flex;flex-wrap:wrap;align-items:center;gap:48px}
+.titel>div:first-child{flex:1 1 480px;min-width:0}
+.schild{display:inline-block;margin-bottom:18px;padding:8px 16px;border-radius:999px;background:var(--gelb);color:var(--dunkel);font-weight:800;font-size:14px;letter-spacing:.05em;line-height:1.3;text-transform:uppercase}
+.titel .lauf{margin-top:22px;font-size:20px;line-height:1.55;max-width:560px}
+.titel .reihe{margin-top:32px}
+.buehne{flex:0 0 560px;width:560px;height:590px;position:relative}
+.buehne .f1{position:absolute;inset:40px 10px 30px 40px;border-radius:48px;background:#C4E5FF}
+.buehne .f2{position:absolute;right:10px;top:40px;width:240px;height:240px;border-radius:50%;background:#FFE27A}
+.buehne .f3{position:absolute;left:10px;top:150px;width:90px;height:90px;border-radius:50%;background:var(--gelb)}
+.buehne .f4{position:absolute;left:250px;top:0;width:40px;height:40px;border-radius:50%;background:#8CC7F5}
+.film,.bild{display:block;border-radius:26px;box-shadow:0 18px 40px rgba(18,50,91,.24);background:#e9d3a8}
+.bild{width:100%;height:auto}
+.buehne .film{position:absolute;left:62px;top:14px;width:270px;height:472px;object-fit:cover;transform:rotate(-4deg)}
+.buehne .bild{position:absolute;left:316px;top:76px;width:226px;transform:rotate(4deg)}
+.buehne .sym{position:absolute;width:88px;height:88px;border-radius:21px;box-shadow:0 10px 24px rgba(18,50,91,.28)}
+.buehne .s1{left:26px;bottom:62px}.buehne .s2{right:4px;bottom:34px}
+.ki{position:absolute;left:50px;bottom:2px;font-size:13px;color:var(--text)}
+.halt{position:absolute;left:246px;top:440px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(18,50,91,.78);color:#fff;cursor:pointer;display:grid;place-items:center;z-index:3}
+.halt svg{width:18px;height:18px}.halt .p2{display:none}.halt[aria-pressed=true] .p1{display:none}.halt[aria-pressed=true] .p2{display:block}
+
+/* Versprechen */
+.vier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.kachel{display:flex;gap:14px;align-items:flex-start;padding:22px;border-radius:24px;line-height:1.4}
+.kachel svg{flex:none;width:34px;height:34px;stroke:var(--link)}
+.kachel b{display:block;font-weight:800;font-size:18px;line-height:1.25}.kachel span{display:block;font-size:15px;color:var(--text);margin-top:4px}
+.k1{background:#C4E5FF}.k2{background:#FFE27A}.k3{background:#FFEFA0}.k4{background:#D9E8FF}
+
+/* Spielkarten */
+.karte{border-radius:40px;padding:48px;display:flex;flex-wrap:wrap;gap:48px;align-items:center;margin-bottom:60px}
+.karte.pferd{background:var(--pferd)}.karte.schlau{background:var(--schlau);flex-wrap:wrap-reverse}
+.karte .worte{flex:1 1 420px;min-width:0}
+.bilder{flex:1 1 520px;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.bilder .bild:nth-child(1){margin-top:40px}.bilder .bild:nth-child(3){margin-top:70px}
+.schlau .bilder .bild:nth-child(1){margin-top:0}.schlau .bilder .bild:nth-child(2){margin-top:60px}.schlau .bilder .bild:nth-child(3){margin-top:20px}
+.app{display:flex;align-items:center;gap:18px}.app img{width:84px;height:84px;border-radius:20px;flex:none}
+.app h3{font-size:clamp(28px,7vw,38px);line-height:1}.app span{display:block;margin-top:6px;font-weight:700;color:var(--link);line-height:1.3}.pferd .app span{color:var(--text)}
+.karte .lauf{margin-top:24px;font-size:19px}
+.ziel{margin-top:22px;padding:18px 20px;border-radius:20px;background:#fff}
+.ziel b{display:block;color:var(--link);font-size:14px;letter-spacing:.08em;text-transform:uppercase}.ziel p{margin-top:6px;font-size:18px;font-weight:700;line-height:1.45}
+.karte .reihe{margin-top:26px}.karte .klein{margin-top:14px}
+
+/* Allgemeine Abschnitte */
+.ab{padding-top:90px;padding-bottom:90px}.weiss{background:#fff}
+.drei{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.feld{padding:30px;border-radius:28px}.feld h3{font-size:24px;line-height:1.15}.feld p{margin-top:10px;color:var(--text)}
+.feld.a{background:var(--pferd)}.feld.b{background:var(--schlau)}.feld.c{background:#D9E8FF}
+.haltung{display:flex;flex-wrap:wrap;gap:60px;align-items:center}
+.haltung>div:first-child{flex:1 1 560px;min-width:0}
+blockquote{margin:14px 0 0;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,46px);line-height:1.15;text-wrap:balance}
+.haltung .lauf{margin-top:24px;font-size:18px;max-width:640px}
+.ring{width:300px;height:300px;margin:30px auto;border-radius:50%;background:var(--dunkel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 0 0 14px var(--gelb),0 0 0 28px #C4E5FF}
+.ring img{width:150px;height:150px}.ring b{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:32px;color:#fff;line-height:1}
+
+/* Fragen */
+.fragen{margin-top:34px;display:grid;gap:12px;max-width:920px}
+.fragen details{border-radius:22px;background:var(--grund);overflow:hidden}
+.grund .fragen details{background:#fff}
+.fragen summary{list-style:none;cursor:pointer;padding:18px 60px 18px 24px;font-weight:800;font-size:18px;line-height:1.35;position:relative}
+.fragen summary::-webkit-details-marker{display:none}
+.fragen summary::after{content:"";position:absolute;right:26px;top:50%;width:10px;height:10px;margin-top:-8px;border-right:3px solid var(--link);border-bottom:3px solid var(--link);transform:rotate(45deg);transition:transform .2s}
+.fragen details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+.fragen details>div{padding:0 24px 20px;color:var(--text)}.fragen details>div p+p{margin-top:10px}
+
+/* Für Große */
+.gross{background:var(--dunkel);color:#fff}
+.gross .ober{color:var(--gelb)}
+.gross .vier{margin-top:40px;gap:22px}
+.gross .vier a{display:block;padding:22px;border-radius:26px;background:var(--karte);color:#fff;text-decoration:none;border-top:8px solid var(--gelb)}
+.gross .vier a:nth-child(even){border-top-color:#8CC7F5}
+.gross .vier a:hover{background:#25538c}
+.gross .vier img{width:76px;height:76px;border-radius:18px;display:block}
+.gross .vier b{display:block;margin-top:16px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px;line-height:1.15}.gross .vier span{display:block;margin-top:4px;font-size:15px;line-height:1.45;color:#D9E8FF}
+.gross .klein{margin-top:22px;color:#D9E8FF}
+
+/* Fuß */
+.fuss{padding-top:80px;padding-bottom:50px}
+.fuss>div:first-child{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between}
+.fuss h2{font-size:clamp(31px,3.4vw,40px)}.fuss .lauf{margin-top:14px;font-size:18px}.fuss .reihe{margin-top:22px}
+.fuss nav{display:grid;gap:6px;align-content:start;font-weight:700;font-size:16px}.fuss nav a{padding:5px 0}
+.band{margin-top:50px;padding:26px 32px;border-radius:28px;background:var(--dunkel);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:#D9E8FF}
+.band img{height:72px;width:auto;display:block}
+
+/* Unterseiten */
+.brot{padding-top:6px;font-weight:700;font-size:15px}.brot a{text-decoration:none}
+.spieltitel{padding-top:20px;padding-bottom:70px;display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.spieltitel>div:first-child{flex:1 1 480px;min-width:0}
+.spieltitel h1{font-size:clamp(36px,4.6vw,62px)}
+.spieltitel .app{margin-bottom:22px}.spieltitel .app span{margin:0;color:var(--link)}
+.spieltitel .lauf{margin-top:20px;font-size:19px}.spieltitel .reihe{margin-top:26px}.spieltitel .klein{margin-top:12px}
+.schau{flex:0 1 440px;min-width:0;position:relative;display:flex;justify-content:center;gap:18px;padding:34px;border-radius:44px}
+.schau.p{background:var(--pferd)}.schau.s{background:var(--schlau)}
+.schau .film{width:270px;height:auto;aspect-ratio:480/840;object-fit:cover}.schau .bild{width:270px}
+.schau .halt{left:auto;right:calc(50% - 125px);top:auto;bottom:44px}
+.galerie{margin-top:36px;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 32px 34px;margin-left:-32px;margin-right:-32px;scroll-padding:32px}
+.galerie figure{margin:0;flex:0 0 250px;scroll-snap-align:start}.galerie figcaption{margin-top:14px;font-weight:700;font-size:16px;line-height:1.35}
+.pferde{margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pferde div{padding:22px 24px;border-radius:24px;background:#fff}.pferde img{display:block;height:170px;width:100%;object-fit:contain;object-position:left bottom;margin-bottom:12px}.pferde b{font-family:'Baloo 2',sans-serif;font-size:24px;line-height:1.1;display:block}.pferde span{color:var(--text)}
+.gratis{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:999px;background:var(--gelb);color:var(--dunkel);font-size:13px;font-weight:800}
+.haeuser{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.haus{display:flex;gap:16px;align-items:center;padding:16px 18px;border-radius:24px;background:#fff;line-height:1.4}
+.haus img{width:74px;height:104px;object-fit:contain;flex:none}.haus b{display:block;font-family:'Baloo 2',sans-serif;font-size:20px;line-height:1.15}.haus span{font-size:15px;color:var(--text);display:block;margin-top:3px}.haus .gratis{display:inline-block;color:var(--dunkel);margin-top:7px;font-size:13px}
+.zwei{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.liste{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px;color:var(--text)}
+.liste li{position:relative;padding-left:30px;line-height:1.45}.liste li::before{content:"";position:absolute;left:4px;top:4px;width:8px;height:14px;border-right:3px solid var(--link);border-bottom:3px solid var(--link);transform:rotate(40deg)}
+.bald .liste li::before{width:11px;height:11px;border:3px solid var(--link);border-radius:50%;transform:none;top:6px}
+
+/* Hilfe und Datenschutz */
+.text{padding-bottom:40px;max-width:900px}
+.text header{padding:18px 0 24px}.text header p{margin-top:10px;color:var(--text);font-size:18px}
+.sprung{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.sprung a{padding:9px 16px;border-radius:999px;background:#fff;color:var(--dunkel);text-decoration:none;font-weight:700;font-size:15px}.sprung a:hover{background:var(--schlau)}
+.text section{margin-top:22px;padding:30px 32px;border-radius:28px;background:#fff}
+.text section h2{font-size:30px}.text section h3{font-family:'Nunito',sans-serif;font-size:18px;line-height:1.35;margin-top:22px;letter-spacing:0}
+.text section p,.text section li{color:var(--text)}.text section p{margin-top:8px}.text section ul{padding-left:22px;margin:10px 0 0}.text section li{margin-top:8px}
+.text .small{font-size:15px}.text .tag{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:3px 12px;margin:0 6px 6px 0;background:var(--schlau);color:var(--dunkel)}
+.text address{font-style:normal;margin-top:14px;padding:18px 22px;border-radius:18px;background:var(--grund);line-height:1.7}
+.text strong{color:var(--dunkel)}
+
+@media (max-width:1100px){.wege{display:none}}
+@media (max-width:900px){.vier{grid-template-columns:repeat(2,minmax(0,1fr))}.drei,.zwei{grid-template-columns:minmax(0,1fr)}.buehne{margin:0 auto}.pferde{grid-template-columns:repeat(2,minmax(0,1fr))}.schau{flex:1 1 100%}}
+@media (max-width:640px){
+  .breit{padding-left:18px;padding-right:18px}
+  .kopf{padding-top:14px;padding-bottom:14px;gap:10px}
+  .marke{gap:9px}.marke i{width:46px;height:46px;border-radius:13px}.marke i img{width:33px;height:33px}.marke b{font-size:23px}.marke small{font-size:10px}
+  .menue{font-size:15px}.menue div{position:fixed;left:18px;right:18px;top:78px;width:auto}
+  .sprachen{padding:3px;gap:0}.sprachen a{min-width:34px;min-height:38px;font-size:13px}
+  .titel{padding-top:16px;padding-bottom:40px;gap:26px}.titel>div:first-child{flex-basis:100%}
+  .titel .lauf{font-size:18px}
+  .buehne{zoom:.6}.buehne .ki{font-size:21px}.halt{width:70px;height:70px;top:410px;left:236px}.halt svg{width:28px;height:28px}
+  .schau .halt{width:46px;height:46px}.schau .halt svg{width:18px;height:18px}
+  .vier{grid-template-columns:minmax(0,1fr);gap:12px}.kachel{padding:18px 20px}
+  .ab{padding-top:58px;padding-bottom:58px}
+  .breit.karten{padding-left:12px;padding-right:12px}
+  .karte,.karte.schlau{padding:24px 20px;gap:26px;border-radius:30px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;margin-bottom:26px}.karte.schlau{flex-direction:column-reverse}
+  .karte .worte,.karte .bilder{flex:none}
+  .bilder{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 26px}
+  .bilder .bild,.schlau .bilder .bild{flex:0 0 68%;width:68%;margin-top:0!important;scroll-snap-align:center;box-shadow:0 10px 22px rgba(18,50,91,.2)}
+  .karte .lauf{font-size:18px}
+  .feld{padding:24px}
+  .ring{width:230px;height:230px}.ring img{width:112px;height:112px}
+  .gross .vier{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.gross .vier a{padding:16px}.gross .vier b{font-size:19px}
+  .galerie{padding-left:18px;padding-right:18px;margin-left:-18px;margin-right:-18px;scroll-padding:18px}.galerie figure{flex-basis:230px}
+  .pferde{gap:12px}.pferde div{padding:16px}.pferde img{height:104px}.pferde b{font-size:21px}.pferde span{font-size:15px;line-height:1.35;display:block}
+  .schau{padding:24px;border-radius:32px}
+  .text section{padding:24px 20px}
+  .fuss{padding-top:56px}
+}
+@media (max-width:374px){.kopf{gap:6px}.marke small{display:none}.marke b{font-size:19px}.marke i{width:40px;height:40px}.sprachen a{min-width:30px}.buehne{zoom:.54}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.marke small{white-space:nowrap}/*kopf*/
+@media (max-width:420px){.marke small{letter-spacing:.06em;font-size:10px}}
+@media (max-width:374px){.marke small{display:none}}
+@media (max-width:374px){.gross .vier b{font-size:17px}.gross .vier a{padding:13px}}

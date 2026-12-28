@@ -1,0 +1,124 @@
+0|Gassenfäuste
+1|Juego de peleas callejeras · <a href="datenschutz.html#gassenfaeuste">Privacidad de Gassenfäuste</a>
+2|He comprado la versión completa, pero no está desbloqueada
+3|Abre la pantalla de compra en el juego (elige la misión 2) y toca «Restaurar compras». Debes haber iniciado sesión con el mismo ID de Apple o la misma cuenta de Google con la que compraste.
+4|¿Cómo paso mi partida a un dispositivo nuevo?
+5|En las opciones, en el apartado de más ajustes, puedes exportar la partida: el juego crea un código. Introduce ese código en el dispositivo nuevo al importar la partida.
+6|¿Puedo jugar con mando?
+7|Sí. Los mandos Bluetooth (PlayStation, Xbox, MFi) se detectan automáticamente. Con dos mandos podéis jugar en pareja.
+8|Los botones tapan la imagen
+9|En las opciones, en el apartado de más ajustes, eliges si los controles van al lado o encima del campo de juego. El tamaño y la opacidad se ajustan en las opciones.
+10|¿Cómo cambio mi consentimiento para los anuncios?
+11|En las opciones, en los ajustes de privacidad. En el iPhone, además, en Ajustes → Privacidad y seguridad → Rastreo.
+12|Golemball
+13|Juego de pelota con gólems como jefes · <a href="datenschutz.html#golemball">Privacidad de Golemball</a>
+14|Mi compra no está desbloqueada
+15|Abre la tienda en el menú principal y toca «Restaurar compras» al final, con el mismo ID de Apple o la misma cuenta de Google que en la compra.
+16|¿Qué parte es gratis?
+17|Los 10 primeros niveles son gratis. La versión completa es un pago único, no una suscripción.
+18|¿Cuándo aparecen anuncios?
+19|Solo si tú eliges ver un vídeo, por ejemplo para continuar tras el fin de la partida o para probar un diseño gratis durante 30 minutos.
+20|¿Pasa mi partida a un dispositivo nuevo?
+21|La partida está solo en tu dispositivo. Recuperas lo comprado en el dispositivo nuevo con «Restaurar compras».
+22|En el menú principal, en «Ajustes de privacidad». En el iPhone, además, en Ajustes → Privacidad y seguridad → Rastreo.
+23|Boxbert
+24|Rompecabezas de cajas · <a href="datenschutz.html#boxbert">Privacidad de Boxbert</a>
+25|Abre la selección de niveles con «Nivel», luego «Tienda», y toca «Restaurar compras», con el mismo ID de Apple o la misma cuenta de Google que en la compra.
+26|¿Por qué pone «pronto» en una nave?
+27|Cada dos semanas aparecen naves nuevas. Con el paquete completo recibes cada nave nueva automáticamente.
+28|No consigo pasar un nivel
+29|«Deshacer» anula movimientos, «Reiniciar» empieza el nivel de nuevo y «Pista» muestra el siguiente empujón útil. Todos los niveles tienen solución.
+30|¿Hay anuncios?
+31|No. Boxbert no tiene anuncios y no recopila datos.
+32|Kawumm!
+33|Laberinto de bombas · <a href="datenschutz.html#kawumm">Privacidad de Kawumm!</a>
+34|Abre la tienda (botón de monedas arriba), ve al apartado de monedas y toca «Restaurar compras». Se restaura el duplicador de monedas; los paquetes de monedas comprados ya se han sumado y siguen en tu saldo.
+35|Solo si tú inicias un vídeo, por ejemplo para duplicar las monedas tras un nivel o en la tienda. No hay anuncios obligatorios.
+36|¿Cómo hago una pausa?
+37|Con el botón ? de arriba (la ayuda pausa el juego); en Android también con el botón Atrás.
+38|La partida está solo en tu dispositivo. Recuperas el duplicador de monedas con «Restaurar compras».
+39|En la ayuda (botón ?), al final, en los ajustes de privacidad. En el iPhone, además, en Ajustes → Privacidad y seguridad → Rastreo.
+40|Establos Prado del Sol
+41|Cuidado de caballos para niños de 4 a 8 años · <a href="datenschutz.html#pferdehof">Privacidad de Establos Prado del Sol</a>
+42|¿Qué es gratis y qué cuesta dinero?
+43|Gratis se puede jugar con Hella y Fernanda: dar de comer y de beber, limpiar los cascos, lavar y cepillar. La versión completa es un pago único (sin suscripción) y desbloquea los seis caballos y todas las partes del juego, incluidas todas las ampliaciones futuras. No hay anuncios ni cuenta de usuario.
+44|¿Dónde compro la versión completa?
+45|Solo en el área para padres: toca la rueda dentada arriba a la derecha, resuelve la cuenta y desbloquea la versión completa. A los niños nunca se les pide que compren.
+46|En el área para padres, toca la opción para restaurar compras, con el mismo ID de Apple o la misma cuenta de Google que en la compra.
+47|¿Dónde están los ajustes para padres?
+48|En la granja, toca la rueda dentada arriba a la derecha y resuelve la cuenta. Allí ajustas el tiempo de juego por día, la dificultad, el sonido y el idioma.
+49|¿Cómo cambio el idioma?
+50|Toca una de las tres banderas en la pantalla de inicio (Deutsch, English, Español) o elige el idioma en el área para padres.
+51|No se oyen las instrucciones
+52|Comprueba que el sonido esté activado en el juego y en el dispositivo.
+53|No. La partida está solo en tu dispositivo.
+54|Schlaubergen: Mates y más
+55|Mates, la hora, dinero y primeros auxilios para niños de 4 a 8 años · antes «Panadería de Números» · <a href="datenschutz.html#rechenbaeckerei">Privacidad de Schlaubergen</a>
+56|¿De qué trata?
+57|En el pueblo de Schlaubergen (Villa Lista en el juego en español), cada casa tiene su propio juego para aprender. En la panadería de la erizo Ida se cuentan panes, se suman precios y se da el cambio; en el ayuntamiento se lee el reloj. Las tareas se vuelven más fáciles o más difíciles por sí solas. Los errores se explican con cariño y nunca se castigan.
+58|¿Cómo ajusto la edad o el nivel?
+59|Al empezar por primera vez, el juego pregunta el grupo de edad. Después, en el área para padres: toca la rueda dentada y resuelve la cuenta. Allí puedes elegir el grupo de edad y el nivel, fijar el nivel y activar o desactivar la lectura en voz alta.
+60|¿Hay anuncios o compras?
+61|No hay anuncios, ni suscripción, ni cuenta de usuario. Hay una sola compra: la versión completa (pago único). Está en el área para padres, detrás de una cuenta. Son gratis todo lo de los «Pequeños panaderos», la panadería de Ida y el puesto de dulces de Wasti.
+62|¿Cómo recupero mi compra?
+63|Abre el área para padres y toca «Restaurar compras», con el mismo ID de Apple o la misma cuenta de Google que en la compra.
+64|Las tareas no se leen en voz alta
+65|Comprueba que el sonido esté activado y que «Leer en voz alta» esté activo en el área para padres.
+66|Aviso legal
+67|Información según el § 5 de la Ley alemana de Servicios Digitales (DDG)
+68|Marco Winsauer<br>Am Webereck 6a<br>86157 Augsburg<br>Alemania<br><br>Correo: mawisys.games@gmail.com<br>Teléfono: +49 176 64614126
+69|Responsable del contenido: Marco Winsauer, dirección arriba indicada.
+70|No estoy obligado ni dispuesto a participar en procedimientos de resolución de litigios ante una junta de arbitraje de consumo.
+71|Para todos los juegos
+72|Responsable
+73|Marco Winsauer, Am Webereck 6a, 86157 Augsburg, Alemania, correo: mawisys.games@gmail.com.
+74|Sin cuenta y sin servidores propios
+75|No necesitas una cuenta para ninguno de los juegos. La partida, los ajustes, los logros y los récords se guardan solo en tu dispositivo. No tengo servidores propios y no recibo estos datos. Guardarlos en tu dispositivo es imprescindible para que los juegos funcionen (§ 25, apdo. 2, n.º 2 TDDDG). Los datos permanecen allí hasta que borres los datos de la app o el juego.
+76|Compras en el juego
+77|Las compras las gestionan Apple (App Store) o Google (Google Play). No recibo datos de pago. Los juegos solo consultan a la tienda qué compras existen para desbloquearlas (art. 6.1.b RGPD, ejecución del contrato de compra). La tienda me envía liquidaciones sin tu nombre; se eliminan tras los plazos fiscales de conservación. Se aplican los avisos de privacidad de Apple y Google.
+78|Si me escribes
+79|Si me envías un correo, trato tu dirección y el contenido del mensaje para responderte (art. 6.1.b y f RGPD). Elimino los mensajes en cuanto se resuelve tu consulta, como máximo a los dos años, salvo que exista una obligación legal de conservarlos.
+80|Sin decisiones automatizadas
+81|No tomo decisiones automatizadas ni elaboro perfiles. No vendo datos.
+82|Este sitio web
+83|Este sitio lo aloja GitHub Pages (GitHub Inc., EE. UU.). Al abrirlo, GitHub trata datos técnicamente necesarios, como tu dirección IP, para mostrar la página y protegerla de ataques (art. 6.1.f RGPD). El sitio no usa cookies, no carga fuentes ni scripts de terceros y no mide las visitas.
+84|Niños
+85|Gassenfäuste, Golemball, Boxbert y Kawumm! no se dirigen específicamente a menores de 13 años. Establos Prado del Sol está hecho para niños de 4 a 8 años y no recopila datos personales; solo se puede comprar en el área para padres (véase <a href="#pferdehof">Establos Prado del Sol</a>). Schlaubergen está hecho para niños de 4 a 8 años y tampoco recopila datos personales; solo se puede comprar en el área para padres (véase <a href="#rechenbaeckerei">Schlaubergen</a>).
+86|Compras
+87|Anuncios voluntarios
+88|Compras: versión completa, paquete de trajes.
+89|Publicidad (Google AdMob)
+90|Quien juega sin comprar puede ver voluntariamente un breve anuncio en vídeo tras un K.O. para seguir jugando. Para ello la app usa Google AdMob, un servicio de Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanda. Solo hay anuncios si tú inicias un vídeo.
+91|<strong>Datos tratados:</strong> identificador de publicidad del dispositivo (IDFA o ID de publicidad de Android), dirección IP, información del dispositivo y de la app (modelo, sistema operativo, idioma), interacciones con los anuncios y datos de diagnóstico del servicio publicitario.
+92|<strong>Finalidad:</strong> mostrar anuncios, evitar fraudes, medir el alcance y, solo con tu consentimiento, personalizar los anuncios.
+93|<strong>Consentimiento:</strong> Al empezar por primera vez, la app pide tu consentimiento con el diálogo de Google. En el iPhone, Apple pregunta además si la app puede rastrearte en otras apps. Sin consentimiento solo se muestran anuncios no personalizados. La base jurídica es tu consentimiento (art. 6.1.a RGPD, § 25, apdo. 1 TDDDG).
+94|<strong>Revocación:</strong> en cualquier momento en las opciones del juego, en los ajustes de privacidad, y en los ajustes de rastreo de tu dispositivo.
+95|<strong>Terceros países:</strong> Google puede transferir datos a EE. UU. Google LLC está certificada en el Marco de Privacidad de Datos UE-EE. UU. (decisión de adecuación de la Comisión Europea del 10 de julio de 2023).
+96|Más información: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Cómo usa Google los datos de apps asociadas</a> · <a href="https://policies.google.com/privacy" rel="noopener">Política de privacidad de Google</a>.
+97|Versión web
+98|La versión web carga fuentes de Google Fonts; al hacerlo se transmite tu dirección IP a Google (art. 6.1.f RGPD). La versión web no contiene anuncios ni compras. El juego contiene violencia de dibujos animados.
+99|Compras: versión completa, paquete completo, diseños y una propina voluntaria.
+100|Puedes ver voluntariamente un breve anuncio en vídeo, por ejemplo para continuar tras el fin de la partida o para probar un diseño durante 30 minutos. Para ello la app usa Google AdMob, un servicio de Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanda. Solo hay anuncios si tú inicias un vídeo.
+101|<strong>Revocación:</strong> en cualquier momento en el menú principal del juego, en «Ajustes de privacidad», y en los ajustes de rastreo de tu dispositivo.
+102|sin anuncios
+103|sin recopilación de datos
+104|Boxbert no contiene anuncios, herramientas de análisis ni rastreadores. Aparte de la consulta de tus compras en la App Store o Google Play (véase arriba), ninguna información sale de tu dispositivo.
+105|Compras: duplicador de monedas, paquetes de monedas. Las frases habladas usan la voz del dispositivo; no se me envía ningún dato.
+106|Puedes ver voluntariamente un breve anuncio en vídeo para duplicar las monedas de un nivel o conseguir monedas gratis. Para ello la app usa Google AdMob, un servicio de Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanda. Solo hay anuncios si tú inicias un vídeo.
+107|<strong>Revocación:</strong> en cualquier momento en la ayuda del juego, en los ajustes de privacidad, y en los ajustes de rastreo de tu dispositivo.
+108|un pago único
+109|Establos Prado del Sol (en alemán «Pferdehof Sonnenalm», en inglés «Sunny Meadow Stables») es un juego para niños de 4 a 8 años. No recopila datos personales.
+110|La partida, el idioma y los ajustes (por ejemplo, el tiempo de juego por día) están solo en el dispositivo y no se transmiten.
+111|Sin anuncios, sin identificador de publicidad, sin herramientas de análisis, sin rastreadores, sin cuenta de usuario.
+112|Compras: lo único que se puede comprar es la versión completa, con un pago único. Está en el área para padres, detrás de una cuenta. La compra la gestionan Google Play o Apple (véase «Compras en el juego» arriba); no recibo datos de pago.
+113|La app no se conecta a internet por sí misma y no pide permisos (ni ubicación, ni cámara, ni micrófono, ni contactos).
+114|Las instrucciones usan la voz del dispositivo o grabaciones incluidas; no se me envía ningún dato.
+115|El área para padres está protegida por una cuenta matemática.
+116|una compra en el área para padres
+117|Schlaubergen: Mates y más (en alemán «Schlaubergen Rechnen und mehr», en inglés «Schlaubergen: Math and More», antes «Panadería de Números») es un juego para aprender para niños de 4 a 8 años. No recopila datos personales.
+118|Sin anuncios, sin cuenta de usuario, sin herramientas de análisis, sin rastreadores. Hay un solo enlace al exterior: valorar el juego, en el área protegida para padres, abre la App Store o Google Play.
+119|El juego funciona sin conexión a internet; solo hace falta para comprar la versión completa y para restaurar la compra. La partida y los ajustes (grupo de edad, nivel, pegatinas) están solo en el dispositivo.
+120|Las tareas se leen con grabaciones incluidas. Si falta una grabación, el juego usa la voz integrada del dispositivo. Que yo sepa, nada sale del dispositivo; rigen los ajustes de voz de Apple o Google.
+121|Hay una sola compra: la versión completa (pago único, sin suscripción). Está en el área para padres y la gestionan por completo Apple o Google. No recibo nombres ni datos de pago. El juego solo consulta a la tienda si se ha comprado la versión completa y lo recuerda en el dispositivo.
+122|Tus derechos
+123|Tienes derecho de acceso (art. 15 RGPD), rectificación (art. 16), supresión (art. 17), limitación del tratamiento (art. 18), portabilidad (art. 20) y oposición (art. 21), y a retirar tu consentimiento en cualquier momento con efecto para el futuro (art. 7.3). Como yo no guardo datos personales tuyos, dirígete también directamente a Google, Apple o GitHub por los datos que ellos tengan. Si borras un juego, se borran también todos sus datos en tu dispositivo. Puedes presentar una reclamación ante una autoridad de protección de datos (art. 77 RGPD), por ejemplo la oficina bávara BayLDA, Promenade 18, 91522 Ansbach, Alemania.

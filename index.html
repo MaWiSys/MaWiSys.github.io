@@ -5,298 +5,169 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MaWiSys – Lernspiele für Kinder</title>
 <meta name="description" content="Lernspiele für Kinder von 4 bis 8: Pferdehof Sonnenalm und Schlaubergen. Ohne Werbung, ohne Datensammeln, offline spielbar.">
-
-<!-- Vorschau beim Teilen (WhatsApp, Instagram, Facebook, iMessage) -->
 <link rel="canonical" href="https://mawisys.github.io/">
-<meta name="theme-color" content="#FFF7EA">
+<link rel="alternate" hreflang="de" href="https://mawisys.github.io/">
+<link rel="alternate" hreflang="en" href="https://mawisys.github.io/en/">
+<link rel="alternate" hreflang="es" href="https://mawisys.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://mawisys.github.io/">
+<meta name="theme-color" content="#F2F9FF">
+<!-- Vorschau beim Teilen (WhatsApp, Instagram, Facebook, iMessage) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MaWiSys">
 <meta property="og:locale" content="de_DE">
 <meta property="og:url" content="https://mawisys.github.io/">
 <meta property="og:title" content="MaWiSys – Lernspiele für Kinder">
 <meta property="og:description" content="Lernspiele für Kinder von 4 bis 8: Pferdehof Sonnenalm und Schlaubergen. Ohne Werbung, ohne Datensammeln, offline spielbar.">
-<meta property="og:image" content="https://mawisys.github.io/img/vorschau.jpg">
+<meta property="og:image" content="https://mawisys.github.io/img/de/vorschau.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MaWiSys Lernspiele: Bilder aus Pferdehof Sonnenalm und Schlaubergen">
+<meta property="og:image:alt" content="MaWiSys">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
 <link rel="preload" href="schrift/baloo-2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="schrift/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
 <script>
 // Früher war hier die Hilfe. In den Stores stehen Links wie mawisys.github.io/#pferdehof: sie führen weiter zur Hilfe.
 (function(){
-  function alterLink(){ if(/^#(gassenfaeuste|golemball|boxbert|kawumm|pferdehof|rechenbaeckerei|impressum|english)$/.test(location.hash)) location.replace('hilfe.html'+location.hash); }
+  function alterLink(){ var h=location.hash; if(h==='#english') location.replace('en/hilfe.html'); else if(/^#(gassenfaeuste|golemball|boxbert|kawumm|pferdehof|rechenbaeckerei|impressum)$/.test(h)) location.replace('hilfe.html'+h); }
   alterLink(); addEventListener('hashchange',alterLink);
 })();
 </script>
-<style>
-/* Schriften liegen auf dieser Seite, keine Anfragen an fremde Server */
-@font-face{font-family:'Baloo 2';font-weight:400 800;font-display:swap;src:url(schrift/baloo-2.woff2) format('woff2')}
-@font-face{font-family:'Nunito';font-weight:200 1000;font-display:swap;src:url(schrift/nunito.woff2) format('woff2')}
-body{margin:0;background:#FFF7EA}
-a{color:#13756E}a:hover{color:#0C514C}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px}
-.btn:hover{filter:brightness(1.06)}
-.shot{display:block;width:100%;height:auto;border-radius:26px;box-shadow:0 18px 40px rgba(40,28,10,.22)}
-@media (max-width:560px){section[aria-label] .four{grid-template-columns:minmax(0,1fr)!important}.ring{width:250px!important;height:250px!important}.ring img{width:120px!important;height:120px!important}}
-@media (max-width:480px){section[aria-labelledby=mehr]>div{padding-left:20px!important;padding-right:20px!important}section[aria-labelledby=mehr] .four{gap:14px!important}section[aria-labelledby=mehr] .four a{padding:16px!important}section[aria-labelledby=mehr] .four a>div:nth-of-type(1){font-size:19px!important}}
-@media (max-width:820px){#spiel-pferdehof>div,#spiel-schlaubergen>div{padding:28px!important}.hero-art{flex:0 0 560px!important;width:560px;margin:0 auto}.two{grid-template-columns:minmax(0,1fr)!important}.four{grid-template-columns:repeat(2,minmax(0,1fr))!important}.navlinks{display:none!important}}
-</style>
-
-<style>
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-/* Handy: Kopfzeile in einer Reihe, Titelbild passend verkleinert, Spielbilder groß zum Wischen */
-@media (max-width:640px){
-  header{padding:14px 18px!important;flex-wrap:nowrap!important;gap:10px!important}
-  header>a:first-child>span:first-child{width:50px!important;height:50px!important;border-radius:14px!important}
-  header>a:first-child img{width:36px!important;height:36px!important}
-  header>a:first-child>span:last-child>span:first-child{font-size:25px!important}
-  header>a:first-child>span:last-child>span:last-child{font-size:11px!important}
-  header .btn{min-height:44px;padding:0 16px;font-size:15px;white-space:nowrap}
-  #start{padding:20px 18px 40px!important;gap:28px!important}
-  #start>div:first-child{flex:1 1 100%!important}
-  .hero-art{zoom:.6}
-  #spiele{padding:60px 18px 20px!important}
-  #spiel-pferdehof,#spiel-schlaubergen{padding:14px 12px!important}#spiel-schlaubergen{padding-bottom:50px!important}
-  #spiel-pferdehof>div,#spiel-schlaubergen>div{padding:24px 20px!important;gap:28px!important;border-radius:30px!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important}
-  #spiel-schlaubergen>div{flex-direction:column-reverse!important}
-  #spiel-pferdehof>div>div,#spiel-schlaubergen>div>div{flex:none!important}
-  .bilder{display:flex!important;gap:14px!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:4px 20px 26px;-webkit-overflow-scrolling:touch}
-  .bilder .shot{flex:0 0 68%;width:68%;margin-top:0!important;scroll-snap-align:center;box-shadow:0 10px 22px rgba(40,28,10,.2)}
-  #eltern>div,#haltung{padding:64px 18px!important}#kontakt{padding:56px 18px 40px!important}
-  section[aria-label]>.four{padding:6px 18px 10px!important}
-}
-@media (min-width:641px) and (max-width:820px){#start{padding-bottom:60px!important}}
-</style>
 </head>
 <body>
-
-<div style="font-family:'Nunito',system-ui,sans-serif;color:#1F2A2E;background:#FFF7EA;min-height:100vh">
-
-<!-- Navigation -->
-<header style="position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:22px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap">
-  <a href="#start" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#1F2A2E">
-    <span style="width:64px;height:64px;border-radius:18px;background:#1F2A2E;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(31,42,46,.25)"><img src="img/logo.webp" alt="" style="width:46px;height:46px"></span>
-    <span style="display:flex;flex-direction:column;line-height:1"><span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:32px;letter-spacing:-.01em">MaWiSys</span><span style="color:#13756E;font-weight:800;font-size:13px;letter-spacing:.2em;margin-top:2px">LERNSPIELE</span></span>
-  </a>
-  <nav class="navlinks" aria-label="Hauptmenü" style="display:flex;gap:28px;font-weight:700;font-size:16px">
-    <a href="#spiele" style="color:#1F2A2E;text-decoration:none">Unsere Spiele</a>
-    <a href="#eltern" style="color:#1F2A2E;text-decoration:none">Für Eltern</a>
-    <a href="#haltung" style="color:#1F2A2E;text-decoration:none">Unsere Haltung</a>
-    <a href="#kontakt" style="color:#1F2A2E;text-decoration:none">Kontakt</a>
+<header class="kopf breit">
+  <a class="marke" href="#start"><i><img src="img/logo.webp" alt=""></i><span><b>MaWiSys</b><small>Lernspiele</small></span></a>
+  <nav class="wege" aria-label="Hauptmenü">
+    <a href="#eltern">Für Eltern</a>
+    <a href="#fragen">Fragen</a>
+    <a href="#haltung">Unsere Haltung</a>
+    <a href="#kontakt">Kontakt</a>
   </nav>
-  <a class="btn" href="#spiele" style="background:#1F2A2E;color:#FFF7EA">Spiele ansehen</a>
+  <details class="menue"><summary>Spiele</summary><div>
+    <a href="pferdehof.html"><img src="img/ic-pferdehof.webp" alt="">Pferdehof Sonnenalm</a>
+    <a href="schlaubergen.html"><img src="img/ic-schlaubergen.webp" alt="">Schlaubergen Rechnen und mehr</a>
+    <a href="#grosse"><img src="img/ic-golemball.webp" alt="">Spiele für Große</a>
+  </div></details>
+  <nav class="sprachen" aria-label="Sprache"><a href="index.html" hreflang="de" lang="de" aria-label="Deutsch" aria-current="true">DE</a><a href="en/index.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="es/index.html" hreflang="es" lang="es" aria-label="Español">ES</a></nav>
 </header>
-
-<!-- Hero -->
-<section id="start" style="max-width:1240px;margin:0 auto;padding:40px 32px 90px;display:flex;flex-wrap:wrap;align-items:center;gap:48px">
-  <div style="flex:1 1 480px;min-width:0">
-    <p style="display:inline-block;margin:0 0 18px;padding:8px 16px;border-radius:999px;background:#FFC94D;color:#4A3400;font-weight:800;font-size:14px;letter-spacing:.06em">FÜR KINDER VON 4 BIS 8 · UND IHRE ELTERN</p>
-    <h1 style="margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(42px,5.4vw,72px);line-height:1.02;letter-spacing:-.02em">Spielen, das <span style="color:#E2632B">fürs Leben</span> etwas bringt.</h1>
-    <p style="margin:22px 0 0;font-size:20px;line-height:1.55;max-width:540px;color:#3B4A4F">Pferde versorgen, Brezen zählen, Wechselgeld geben, die Uhr lesen. Unsere Lernspiele sind kurz, ruhig und ehrlich gemacht: ohne Werbung, ohne Datensammeln und auch offline spielbar.</p>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:32px">
-      <a class="btn" href="#spiel-pferdehof" style="background:#E2632B;color:#fff">Pferdehof Sonnenalm</a>
-      <a class="btn" href="#spiel-schlaubergen" style="background:#13756E;color:#fff">Schlaubergen</a>
-    </div>
+<main>
+<section id="start" class="titel breit">
+  <div>
+    <p class="schild">Für Kinder von 4 bis 8 · und ihre Eltern</p>
+    <h1>Spielen, das <em>fürs Leben</em> etwas bringt.</h1>
+    <p class="lauf">Pferde versorgen, Brezen zählen, Wechselgeld geben, die Uhr lesen. Unsere Lernspiele sind kurz, ruhig und ehrlich gemacht: ohne Werbung, ohne Datensammeln und auch offline spielbar.</p>
+    <div class="reihe"><a class="btn gelb" href="pferdehof.html">Pferdehof Sonnenalm</a><a class="btn blau" href="schlaubergen.html">Schlaubergen</a></div>
   </div>
-  <div class="hero-art" style="flex:1 1 520px;min-width:0;position:relative;height:560px">
-    <div style="position:absolute;inset:40px 10px 0 40px;border-radius:48px;background:#FFD9B8"></div>
-    <div style="position:absolute;right:10px;top:40px;width:240px;height:240px;border-radius:50%;background:#A8E3D9"></div>
-    <div style="position:absolute;left:10px;top:150px;width:90px;height:90px;border-radius:50%;background:#FFC94D"></div>
-    <div style="position:absolute;right:120px;bottom:-10px;width:70px;height:70px;border-radius:20px;background:#F58BB0;transform:rotate(18deg)"></div>
-    <div style="position:absolute;left:250px;top:0;width:40px;height:40px;border-radius:50%;background:#7DB7F5"></div>
-    <img src="img/pf-pflege.webp" alt="Pferdehof Sonnenalm: Carmen, ein weißer Andalusier, steht im Stall und freut sich aufs Futter" class="shot" style="position:absolute;left:70px;top:10px;width:250px;transform:rotate(-5deg)">
-    <img src="img/sb-geld.webp" alt="Schlaubergen: Waschbär und Igel fragen, was man mit 3 Euro Taschengeld kaufen kann" class="shot" style="position:absolute;left:300px;top:80px;width:240px;transform:rotate(4deg)">
-    <img src="img/ic-pferdehof.webp" alt="" style="position:absolute;left:30px;bottom:30px;width:92px;height:92px;border-radius:22px;box-shadow:0 10px 24px rgba(40,28,10,.25)">
-    <img src="img/ic-schlaubergen.webp" alt="" style="position:absolute;right:20px;bottom:10px;width:92px;height:92px;border-radius:22px;box-shadow:0 10px 24px rgba(40,28,10,.25)">
+  <div class="buehne">
+    <div class="f1"></div><div class="f2"></div><div class="f3"></div><div class="f4"></div>
+    <video class="film" muted loop playsinline autoplay preload="metadata" width="480" height="840" poster="img/ausritt.webp" aria-label="Hella galoppiert mit einem Kind im Sattel über die Abendwiese"><source src="img/ausritt.mp4" type="video/mp4"><img src="img/ausritt.webp" alt="Hella galoppiert mit einem Kind im Sattel über die Abendwiese"></video>
+    <button class="halt" type="button" aria-pressed="false" aria-label="Film anhalten oder abspielen"><svg class="p1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="p2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+    <img class="bild" src="img/de/sb-geld.webp" width="560" height="1212" alt="Schlaubergen: Waschbär Wasti fragt, was man mit 3 Euro Taschengeld kaufen kann">
+    <img class="sym s1" src="img/ic-pferdehof.webp" alt=""><img class="sym s2" src="img/ic-schlaubergen.webp" alt="">
+    <p class="ki">Grafik mit KI erstellt</p>
   </div>
 </section>
 
-<!-- Versprechen -->
-<section aria-label="Unser Versprechen" style="background:#FFF7EA;color:#1F2A2E">
-  <div class="four" style="max-width:1240px;margin:0 auto;padding:10px 32px 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px">
-    <div style="display:flex;gap:14px;align-items:flex-start;padding:22px;border-radius:24px;background:#FFD9B8">
-      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#B9521C" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
-      <div><div style="font-weight:800;font-size:18px">Keine Werbung</div><div style="font-size:15px;color:#3B4A4F;margin-top:4px">Nichts blinkt, nichts lockt weg.</div></div>
-    </div>
-    <div style="display:flex;gap:14px;align-items:flex-start;padding:22px;border-radius:24px;background:#A8E3D9">
-      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0E5E58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
-      <div><div style="font-weight:800;font-size:18px">Keine Datensammlung</div><div style="font-size:15px;color:#3B4A4F;margin-top:4px">Kein Konto, kein Chat, alles bleibt auf dem Gerät.</div></div>
-    </div>
-    <div style="display:flex;gap:14px;align-items:flex-start;padding:22px;border-radius:24px;background:#FFE38A">
-      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7A5A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-      <div><div style="font-weight:800;font-size:18px">Elternsperre</div><div style="font-size:15px;color:#3B4A4F;margin-top:4px">Käufe nur nach einer Rechenaufgabe für Erwachsene.</div></div>
-    </div>
-    <div style="display:flex;gap:14px;align-items:flex-start;padding:22px;border-radius:24px;background:#FBC4D8">
-      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#A3305E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg>
-      <div><div style="font-weight:800;font-size:18px">Kurze Runden</div><div style="font-size:15px;color:#3B4A4F;margin-top:4px">Mit gesprochener Anleitung, auch offline.</div></div>
-    </div>
+<section class="breit" aria-label="Unser Versprechen"><div class="vier">
+  <div class="kachel k1"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><div><b>Keine Werbung</b><span>Nichts blinkt, nichts lockt weg.</span></div></div>
+  <div class="kachel k2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Keine Datensammlung</b><span>Kein Konto, kein Chat, alles bleibt auf dem Gerät.</span></div></div>
+  <div class="kachel k3"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>Elternsperre</b><span>Käufe nur nach einer Rechenaufgabe für Erwachsene.</span></div></div>
+  <div class="kachel k4"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg><div><b>Kurze Runden</b><span>Mit gesprochener Anleitung, auch offline.</span></div></div>
+</div></section>
+
+<section id="spiele" class="breit ab" style="padding-bottom:36px">
+  <p class="ober">Unsere Lernspiele</p>
+  <h2 style="max-width:760px">Jedes Spiel hat ein Lernziel, das im Spielen steckt, nicht auf Texttafeln.</h2>
+</section>
+
+<div class="breit karten">
+<section id="spiel-pferdehof" class="karte pferd">
+  <div class="worte">
+    <div class="app"><img src="img/ic-pferdehof.webp" alt=""><div><h3>Pferdehof Sonnenalm</h3><span>4 bis 8 Jahre · iPhone, iPad, Android</span></div></div>
+    <p class="lauf">Sechs Pferde warten jeden Tag auf dein Kind: füttern, tränken, Hufe auskratzen, waschen, striegeln. Dazu ausreiten, voltigieren und ein eigenes Reiterkind gestalten.</p>
+    <div class="ziel"><b>Lernziel</b><p>Verantwortung für ein Tier übernehmen und wissen, was ein Pferd jeden Tag braucht.</p></div>
+    <div class="reihe"><a class="btn dunkel" href="https://apps.apple.com/de/app/id6837782602">Im App Store</a><a class="btn rand" href="https://play.google.com/store/apps/details?id=de.winsauer.pferdehof">Bei Google Play</a><a class="btn rand" href="pferdehof.html">Mehr erfahren</a></div>
+    <p class="klein">Kostenlos ausprobieren. Die Vollversion kaufen Eltern einmalig, ohne Abo.</p>
+  </div>
+  <div class="bilder">
+    <img class="bild" src="img/de/pf-reiterkind.webp" width="560" height="1212" alt="Das bin ich: Kinder stellen Haut, Frisur und Kleidung ihres Reiterkinds ein" loading="lazy">
+    <img class="bild" src="img/de/pf-pflege.webp" width="560" height="1212" alt="Carmen im Stall, darunter Heu, Karotte und Apfel zum Füttern" loading="lazy">
+    <img class="bild" src="img/de/pf-volti.webp" width="560" height="1212" alt="Voltigieren auf dem galoppierenden Haflinger" loading="lazy">
   </div>
 </section>
-
-<!-- Familienspiele -->
-<section id="spiele" style="max-width:1240px;margin:0 auto;padding:100px 32px 40px">
-  <p style="margin:0;color:#E2632B;font-weight:800;letter-spacing:.1em;font-size:14px">UNSERE LERNSPIELE</p>
-  <h2 style="margin:10px 0 0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(34px,3.8vw,52px);line-height:1.05;letter-spacing:-.01em;max-width:760px">Jedes Spiel hat ein Lernziel, das im Spielen steckt, nicht auf Texttafeln.</h2>
-</section>
-
-<!-- Pferdehof -->
-<section id="spiel-pferdehof" style="max-width:1240px;margin:0 auto;padding:30px 32px">
-  <div style="border-radius:40px;background:#FFE7D3;padding:48px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
-    <div style="flex:1 1 420px;min-width:0">
-      <div style="display:flex;align-items:center;gap:18px">
-        <img src="img/ic-pferdehof.webp" alt="App-Symbol Pferdehof Sonnenalm" style="width:84px;height:84px;border-radius:20px;flex:none">
-        <div style="min-width:0">
-          <h3 style="margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(28px,7vw,38px);line-height:1">Pferdehof Sonnenalm</h3>
-          <div style="margin-top:6px;font-weight:700;color:#8A4A1E">Ab 4 Jahren · iPhone, iPad, Android</div>
-        </div>
-      </div>
-      <p style="margin:26px 0 0;font-size:19px;line-height:1.6">Sechs Pferde warten jeden Tag auf dein Kind: füttern, tränken, Hufe auskratzen, waschen, striegeln. Dazu ausreiten, voltigieren und ein eigenes Reiterkind gestalten.</p>
-      <div style="margin-top:22px;padding:18px 20px;border-radius:20px;background:#fff">
-        <div style="font-weight:800;color:#8A4A1E;font-size:14px;letter-spacing:.08em">LERNZIEL</div>
-        <div style="margin-top:6px;font-size:18px;font-weight:700">Verantwortung für ein Tier übernehmen und wissen, was ein Pferd jeden Tag braucht.</div>
-      </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
-        <a class="btn" href="https://apps.apple.com/de/app/pferdehof-sonnenalm/id6837782602" style="background:#1F2A2E;color:#fff">Im App Store</a>
-        <a class="btn" href="https://play.google.com/store/apps/details?id=de.winsauer.pferdehof" style="background:#fff;color:#1F2A2E;border:2px solid #1F2A2E">Bei Google Play</a>
-      </div>
-      <p style="margin:14px 0 0;font-size:14px;color:#6B4A32">Kostenlos ausprobieren. Die Vollversion kaufen Eltern einmalig, ohne Abo.</p>
-    </div>
-    <div class="bilder" style="flex:1 1 520px;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
-      <img src="img/pf-reiterkind.webp" alt="Das bin ich: Kinder stellen Haut, Frisur und Kleidung ihres Reiterkinds ein" class="shot" style="margin-top:40px">
-      <img src="img/pf-pflege.webp" alt="Carmen im Stall, darunter Heu, Karotte und Apfel zum Füttern" class="shot">
-      <img src="img/pf-volti.webp" alt="Voltigieren: ein Kind turnt die Fahne auf dem galoppierenden Haflinger" class="shot" style="margin-top:70px">
-    </div>
+<section id="spiel-schlaubergen" class="karte schlau">
+  <div class="bilder">
+    <img class="bild" src="img/de/sb-dorf.webp" width="560" height="1212" alt="Das Dorf Schlaubergen mit Rathaus, Backstube, Eisdiele und Kickerwiese" loading="lazy">
+    <img class="bild" src="img/de/sb-uhr.webp" width="560" height="1212" alt="Der Bürgermeister fragt: Wie spät ist es jetzt?" loading="lazy">
+    <img class="bild" src="img/de/sb-eisbahn.webp" width="560" height="1212" alt="Auf der Eisbahn: Wie viele Läufer sind auf dem Eis?" loading="lazy">
+  </div>
+  <div class="worte">
+    <div class="app"><img src="img/ic-schlaubergen.webp" alt=""><div><h3>Schlaubergen</h3><span>Rechnen und mehr · 5 bis 8 Jahre · iPhone und iPad</span></div></div>
+    <p class="lauf">Ein ganzes Dorf voller Lernspiele: in Idas Backstube zählen, mit Taschengeld einkaufen, beim Bürgermeister die Uhr lesen und auf der Eisbahn Paare finden. Die Aufgaben passen sich von selbst an.</p>
+    <div class="ziel"><b>Lernziel</b><p>Sicher zählen und rechnen und mit Geld umgehen. Fehler werden freundlich erklärt, nie bestraft.</p></div>
+    <div class="reihe"><a class="btn dunkel" href="https://apps.apple.com/de/app/id6842813001">Im App Store</a><a class="btn rand" href="schlaubergen.html">Mehr erfahren</a></div>
+    <p class="klein">Kostenlos ausprobieren. Die Vollversion kaufen Eltern einmalig, ohne Abo.</p>
   </div>
 </section>
+</div>
 
-<!-- Schlaubergen -->
-<section id="spiel-schlaubergen" style="max-width:1240px;margin:0 auto;padding:30px 32px 90px">
-  <div style="border-radius:40px;background:#DDF2EE;padding:48px;display:flex;flex-wrap:wrap-reverse;gap:48px;align-items:center">
-    <div class="bilder" style="flex:1 1 520px;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
-      <img src="img/sb-dorf.webp" alt="Das Dorf Schlaubergen mit Rathaus, Backstube, Eisdiele und Kickerwiese" class="shot">
-      <img src="img/sb-uhr.webp" alt="Der Bürgermeister fragt: Wie spät ist es jetzt?" class="shot" style="margin-top:60px">
-      <img src="img/sb-eisbahn.webp" alt="Auf der Eisbahn: Wie viele Läufer sind auf dem Eis?" class="shot" style="margin-top:20px">
-    </div>
-    <div style="flex:1 1 420px;min-width:0">
-      <div style="display:flex;align-items:center;gap:18px">
-        <img src="img/ic-schlaubergen.webp" alt="App-Symbol Schlaubergen" style="width:84px;height:84px;border-radius:20px;flex:none">
-        <div style="min-width:0">
-          <h3 style="margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(28px,7vw,38px);line-height:1">Schlaubergen</h3>
-          <div style="margin-top:6px;font-weight:700;color:#0E5E58">Rechnen und mehr · 4 bis 8 Jahre · iPhone und iPad</div>
-        </div>
-      </div>
-      <p style="margin:26px 0 0;font-size:19px;line-height:1.6">Ein ganzes Dorf voller Lernspiele: in Idas Backstube zählen, mit Taschengeld einkaufen, beim Bürgermeister die Uhr lesen und auf der Eisbahn Paare finden. Die Aufgaben passen sich von selbst an.</p>
-      <div style="margin-top:22px;padding:18px 20px;border-radius:20px;background:#fff">
-        <div style="font-weight:800;color:#0E5E58;font-size:14px;letter-spacing:.08em">LERNZIEL</div>
-        <div style="margin-top:6px;font-size:18px;font-weight:700">Sicher zählen und rechnen und mit Geld umgehen. Fehler werden freundlich erklärt, nie bestraft.</div>
-      </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
-        <a class="btn" href="https://apps.apple.com/de/app/schlaubergen-rechnen-und-mehr/id6842813001" style="background:#1F2A2E;color:#fff">Im App Store</a>
-      </div>
-    </div>
+<section id="eltern" class="weiss"><div class="breit ab">
+  <p class="ober">Für Eltern</p>
+  <h2>Was wir Eltern versprechen.</h2>
+  <div class="drei">
+    <div class="feld a"><h3>Lernen im Spiel</h3><p>Kinder lernen, indem sie etwas tun: einem Pferd die Hufe auskratzen, Wechselgeld abzählen. Fehler erklären die Figuren freundlich mit einer Hilfe.</p></div>
+    <div class="feld b"><h3>Ruhig statt süchtig</h3><p>Kurze Runden, große Knöpfe, wenig Text. Es gibt keinen Zeitdruck, keine Lootboxen und keine Kaufaufforderung an Kinder.</p></div>
+    <div class="feld c"><h3>Drei Sprachen</h3><p>Deutsch, Englisch und Spanisch. Im Pferdehof lassen sich Text und Stimme getrennt einstellen, ideal zum Sprachenlernen nebenbei.</p></div>
   </div>
-</section>
-
-<!-- Für Eltern -->
-<section id="eltern" style="background:#fff">
-  <div style="max-width:1240px;margin:0 auto;padding:100px 32px">
-    <p style="margin:0;color:#13756E;font-weight:800;letter-spacing:.1em;font-size:14px">FÜR ELTERN</p>
-    <h2 style="margin:10px 0 0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(34px,3.8vw,52px);line-height:1.05;max-width:780px">Was wir Eltern versprechen.</h2>
-    <div class="two" style="margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
-      <div style="padding:30px;border-radius:28px;background:#FFE7D3">
-        <div style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px">Lernen im Spiel</div>
-        <p style="margin:10px 0 0;font-size:17px;line-height:1.6">Kinder lernen, indem sie etwas tun: ein Pferd satteln, Wechselgeld abzählen. Fehler erklären die Figuren freundlich mit einer Hilfe.</p>
-      </div>
-      <div style="padding:30px;border-radius:28px;background:#DDF2EE">
-        <div style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px">Ruhig statt süchtig</div>
-        <p style="margin:10px 0 0;font-size:17px;line-height:1.6">Kurze Runden, große Knöpfe, wenig Text. Es gibt keinen Zeitdruck, keine Lootboxen und keine Kaufaufforderung an Kinder.</p>
-      </div>
-      <div style="padding:30px;border-radius:28px;background:#FFF0B8">
-        <div style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px">Drei Sprachen</div>
-        <p style="margin:10px 0 0;font-size:17px;line-height:1.6">Deutsch, Englisch und Spanisch. Im Pferdehof lassen sich Text und Stimme getrennt einstellen, ideal zum Sprachenlernen nebenbei.</p>
-      </div>
-    </div>
+  <div id="fragen" style="padding-top:70px">
+    <h2>Fragen und Antworten</h2>
+    <div class="fragen"><details><summary>Was kosten die Lernspiele?</summary><div><p>Beide könnt ihr kostenlos laden und ausprobieren. Wer mehr möchte, kauft einmalig die Vollversion. Es gibt kein Abo und keine weiteren Käufe.</p><p>Im deutschen App Store kostet die Vollversion beim Pferdehof 4,99 € und bei Schlaubergen zurzeit 2,99 € (Stand Dezember 2026). Es gilt immer der Preis, der im Store steht.</p></div></details><details><summary>Können Kinder aus Versehen etwas kaufen?</summary><div><p>Gekauft wird nur im Elternbereich. Davor steht eine Rechenaufgabe für Erwachsene, danach fragt zusätzlich der Store nach eurer Bestätigung.</p></div></details><details><summary>Welche Daten sammeln die Lernspiele?</summary><div><p>Keine persönlichen Daten. Es gibt kein Konto, keine Werbung und keine Auswertung des Spielverhaltens. Der Spielstand liegt nur auf eurem Gerät. Käufe wickelt der Store ab, wir bekommen keine Zahlungsdaten. Alles Genaue steht in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p></div></details><details><summary>Funktionieren sie ohne Internet?</summary><div><p>Ja. Nach dem Laden laufen beide Lernspiele offline, zum Beispiel im Auto oder im Flugzeug. Internet braucht ihr nur, um die Vollversion zu kaufen oder den Kauf wiederherzustellen.</p></div></details><details><summary>Für welches Alter sind sie gedacht?</summary><div><p>Der Pferdehof ist für Kinder von 4 bis 8 Jahren gemacht, Schlaubergen für Kinder von 5 bis 8 Jahren. Lesen müssen Kinder dafür noch nicht können: Aufgaben werden gesprochen und mit Bildern gezeigt.</p></div></details><details><summary>Neues Gerät: Wie hole ich meinen Kauf zurück?</summary><div><p>Installiert das Spiel auf dem neuen Gerät und meldet euch im Store mit derselben Apple-ID oder demselben Google-Konto an wie beim Kauf. Öffnet dann im Spiel den Elternbereich und tippt auf „Käufe wiederherstellen“. Das kostet nichts.</p><p>Der Spielstand zieht nicht mit um, er liegt nur auf dem alten Gerät.</p></div></details></div>
   </div>
-</section>
+</div></section>
 
-<!-- Haltung -->
-<section id="haltung" style="max-width:1240px;margin:0 auto;padding:110px 32px">
-  <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center">
-    <div style="flex:1 1 560px;min-width:0">
-      <p style="margin:0;color:#E2632B;font-weight:800;letter-spacing:.1em;font-size:14px">UNSERE HALTUNG</p>
-      <blockquote style="margin:14px 0 0;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:clamp(30px,3.4vw,46px);line-height:1.15">„Ein eigenes Smartphone gehört nicht in Kinderhände unter 12 Jahren. Wenn Kinder doch spielen, dann bitte etwas, bei dem sie fürs Leben lernen.“</blockquote>
-      <p style="margin:24px 0 0;font-size:18px;line-height:1.6;color:#3B4A4F;max-width:620px">Hinter MaWiSys steht ein einzelner Entwickler. Er baut die Spiele, die er sich für Kinder wünscht: gemeinsam spielbar, mit klarem Lernziel und ohne Tricks, die Kinder am Bildschirm halten.</p>
-    </div>
-    <div style="flex:1 1 320px;min-width:0;display:flex;justify-content:center">
-      <div class="ring" style="width:340px;height:340px;border-radius:50%;background:#1F2A2E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 0 0 14px #FFC94D,0 0 0 28px #A8E3D9">
-        <img src="img/logo.webp" alt="MaWiSys Logo" style="width:170px;height:170px">
-        <span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px;color:#FFF7EA;line-height:1">MaWiSys</span>
+<section id="haltung" class="breit ab"><div class="haltung">
+  <div>
+    <p class="ober">Unsere Haltung</p>
+    <blockquote>„Ein eigenes Smartphone gehört nicht in Kinderhände unter 12 Jahren. Wenn Kinder doch spielen, dann bitte etwas, bei dem sie fürs Leben lernen.“</blockquote>
+    <p class="lauf">Hinter MaWiSys steht ein einzelner Entwickler. Er baut die Spiele, die er sich für Kinder wünscht: gemeinsam spielbar, mit klarem Lernziel und ohne Tricks, die Kinder am Bildschirm halten.</p>
+  </div>
+  <div style="margin:0 auto"><div class="ring"><img src="img/logo.webp" alt=""><b>MaWiSys</b></div></div>
+</div></section>
+
+<section id="grosse" class="gross"><div class="breit ab">
+  <p class="ober">Für Große</p>
+  <h2>Knobeln und Action für Jugendliche und Erwachsene</h2>
+  <div class="vier">
+    <a href="https://apps.apple.com/de/app/id6837781263"><img src="img/ic-kawumm.webp" alt=""><b>Kawumm!</b><span>Bomben-Labyrinth: sprengen, sammeln, 100 Level.</span></a>
+    <a href="https://apps.apple.com/de/app/id6837781772"><img src="img/ic-golemball.webp" alt=""><b>Golemball</b><span>Retro-Ballspiel: zerschlag die Mauer, 210 Level.</span></a>
+    <a href="https://apps.apple.com/de/app/id6837782089"><img src="img/ic-boxbert.webp" alt=""><b>Boxbert</b><span>Kisten-Rätsel: schieb die Kisten ins Ziel.</span></a>
+    <a href="https://apps.apple.com/de/app/id6837782224"><img src="img/ic-gassenfaeuste.webp" alt=""><b>Gassenfäuste</b><span>Retro-Kampfspiel im Comic-Stil, auch zu zweit.</span></a>
+  </div>
+  <p class="klein">Alle vier im App Store und bei Google Play. Kawumm!, Golemball und Gassenfäuste enthalten freiwillige Werbevideos.</p>
+</div></section>
+</main>
+<footer id="kontakt" class="fuss breit">
+  <div>
+    <div>
+      <h2>Fragen, Wünsche, Ideen?</h2>
+      <p class="lauf">Schreib uns, wir antworten persönlich. Folgt uns für Neues vom Hof und aus Schlaubergen.</p>
+      <div class="reihe">
+        <a class="btn blau" href="mailto:mawisys.games@gmail.com">mawisys.games@gmail.com</a>
+        <a class="btn rand" href="https://www.instagram.com/mawisys.games/">Instagram</a>
+        <a class="btn rand" href="https://www.youtube.com/@mawisysgames">YouTube</a>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- Weitere Spiele -->
-<section aria-labelledby="mehr" style="background:#1F2A2E;color:#FFF7EA">
-  <div style="max-width:1240px;margin:0 auto;padding:90px 32px">
-    <p style="margin:0;color:#7FD8CC;font-weight:800;letter-spacing:.1em;font-size:14px">FÜR GROSSE</p>
-    <h2 id="mehr" style="margin:10px 0 0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(32px,3.4vw,46px);line-height:1.05">Knobeln und Action für Jugendliche und Erwachsene</h2>
-    <div class="four" style="margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px">
-      <a href="https://apps.apple.com/de/app/kawumm/id6837781263" style="display:block;padding:22px;border-radius:26px;background:#2B393E;color:#FFF7EA;text-decoration:none;border-top:8px solid #E2632B">
-        <img src="img/ic-kawumm.webp" alt="" style="width:76px;height:76px;border-radius:18px">
-        <div style="margin-top:16px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px">Kawumm!</div>
-        <div style="margin-top:4px;font-size:15px;opacity:.85">Bomben-Labyrinth: sprengen, sammeln, 100 Level.</div>
-      </a>
-      <a href="https://apps.apple.com/de/app/golemball/id6837781772" style="display:block;padding:22px;border-radius:26px;background:#2B393E;color:#FFF7EA;text-decoration:none;border-top:8px solid #7DB7F5">
-        <img src="img/ic-golemball.webp" alt="" style="width:76px;height:76px;border-radius:18px">
-        <div style="margin-top:16px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px">Golemball</div>
-        <div style="margin-top:4px;font-size:15px;opacity:.85">Retro-Ballspiel: zerschlag die Mauer, 210 Level.</div>
-      </a>
-      <a href="https://apps.apple.com/de/app/boxbert-kisten-r%C3%A4tsel/id6837782089" style="display:block;padding:22px;border-radius:26px;background:#2B393E;color:#FFF7EA;text-decoration:none;border-top:8px solid #FFC94D">
-        <img src="img/ic-boxbert.webp" alt="" style="width:76px;height:76px;border-radius:18px">
-        <div style="margin-top:16px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px">Boxbert</div>
-        <div style="margin-top:4px;font-size:15px;opacity:.85">Kisten-Rätsel: schieb die Kisten ins Ziel.</div>
-      </a>
-      <a href="https://apps.apple.com/de/app/gassenf%C3%A4uste/id6837782224" style="display:block;padding:22px;border-radius:26px;background:#2B393E;color:#FFF7EA;text-decoration:none;border-top:8px solid #F58BB0">
-        <img src="img/ic-gassenfaeuste.webp" alt="" style="width:76px;height:76px;border-radius:18px">
-        <div style="margin-top:16px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px">Gassenfäuste</div>
-        <div style="margin-top:4px;font-size:15px;opacity:.85">Retro-Kampfspiel im Comic-Stil, auch zu zweit.</div>
-      </a>
-    </div>
-    <p style="margin:22px 0 0;font-size:14px;opacity:.75">Alle vier im App Store und bei Google Play. Kawumm!, Golemball und Gassenfäuste enthalten freiwillige Werbevideos.</p>
-  </div>
-</section>
-
-<!-- Kontakt / Footer -->
-<footer id="kontakt" style="max-width:1240px;margin:0 auto;padding:80px 32px 60px">
-  <div style="display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;align-items:flex-start">
-    <div style="flex:1 1 380px;min-width:0">
-      <h2 style="margin:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:40px;line-height:1.05">Fragen, Wünsche, Ideen?</h2>
-      <p style="margin:14px 0 0;font-size:18px;line-height:1.6;color:#3B4A4F">Schreib uns, wir antworten persönlich. Folgt uns für Neues vom Hof und aus Schlaubergen.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
-        <a class="btn" href="mailto:mawisys.games@gmail.com" style="background:#13756E;color:#fff">mawisys.games@gmail.com</a>
-        <a class="btn" href="https://www.instagram.com/mawisys.games/" style="background:#fff;color:#1F2A2E;border:2px solid #1F2A2E">Instagram</a>
-        <a class="btn" href="https://www.youtube.com/@mawisysgames" style="background:#fff;color:#1F2A2E;border:2px solid #1F2A2E">YouTube</a>
-      </div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:12px;font-weight:700;font-size:16px">
+    <nav aria-label="Hilfe und Rechtliches">
       <a href="hilfe.html">Hilfe zu den Spielen</a>
       <a href="hilfe.html#impressum">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
-    </div>
+    </nav>
   </div>
-  <div style="margin-top:56px;padding:28px 32px;border-radius:28px;background:#1F2A2E;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:#C9D6D8">
-    <img src="img/logo-schrift.webp" alt="MaWiSys Apps" style="height:72px;width:auto">
-    <span>© 2026 MaWiSys</span>
-    <span>Lernspiele, mit Liebe gemacht</span>
-  </div>
+  <div class="band"><img src="img/logo-schrift.webp" alt="MaWiSys Apps"><span>© 2026 MaWiSys</span><span>Lernspiele, mit Liebe gemacht</span></div>
 </footer>
-
-</div>
-
+<script src="seite.js"></script>
 </body>
 </html>
