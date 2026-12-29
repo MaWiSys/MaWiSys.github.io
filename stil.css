@@ -259,3 +259,13 @@ blockquote{margin:14px 0 0;font-family:'Baloo 2',sans-serif;font-weight:700;font
   .drei.wisch{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:14px;margin-left:-18px;margin-right:-18px;padding:0 18px 12px;scroll-padding:18px}.drei.wisch .feld{flex:0 0 82%;scroll-snap-align:start}
 }
 @media (max-width:640px){.ringplatz{display:none}.karte .bilder .bild,.karte.schlau .bilder .bild{flex:0 0 46%;width:46%;scroll-snap-align:start}#start{padding-bottom:36px}#spiele,#eltern>.ab,#ausdrucken,#haltung,#grosse>.ab{padding-top:44px}#eltern>.ab,#grosse>.ab,#haltung{padding-bottom:44px}#fragen{padding-top:40px!important}#start+section+#spiele{padding-bottom:20px!important}.fragen summary{padding-top:13px;padding-bottom:13px}}
+
+/* Startseite kürzer: weitere Fragen erst auf Wunsch, Vorlagen am Handy zum Wischen */
+.mehrfragen>summary{list-style:none;cursor:pointer;margin-top:18px;display:inline-block}.mehrfragen>summary::-webkit-details-marker{display:none}.mehrfragen[open]>summary{display:none}.mehrfragen .fragen{margin-top:12px}
+@media (max-width:640px){.druck.wisch{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:14px;margin-left:-18px;margin-right:-18px;padding:4px 18px 14px;scroll-padding:18px}.druck.wisch>a{flex:0 0 84%;scroll-snap-align:start}}
+/* Film aus dem Spiel, mit Ton, startet nur auf Tippen */
+.spielfilm{display:flex;flex-wrap:wrap;gap:36px 56px;align-items:center;margin-bottom:76px;scroll-margin-top:20px}.spielfilm video{flex:none;display:block;width:300px;max-width:100%;height:auto;aspect-ratio:480/854;border-radius:30px;background:#12325B;box-shadow:0 18px 40px rgba(18,50,91,.25)}.spielfilm>div{flex:1 1 320px;min-width:0}.spielfilm .lauf{margin-top:18px}
+@media (max-width:640px){.spielfilm{flex-direction:column-reverse;align-items:stretch;gap:22px;margin-bottom:52px}.spielfilm>div{flex:none}.spielfilm video{margin:0 auto;width:min(300px,84vw)}
+  footer nav,.fuss nav{gap:10px 24px}}
+.spielfilm .klein{margin-top:12px}
+@media (max-width:640px){#start+section .kachel p,#grosse .vier p{font-size:14px}}

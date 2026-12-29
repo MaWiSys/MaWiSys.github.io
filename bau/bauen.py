@@ -133,6 +133,12 @@ def film(l):
     return f'''<video class="film" muted loop playsinline autoplay preload="metadata" width="480" height="840" poster="{p}img/ausritt.webp" aria-label="{a}"><source src="{p}img/ausritt.mp4" type="video/mp4"><img src="{p}img/ausritt.webp" alt="{a}"></video>
     <button class="halt" type="button" aria-pressed="false" aria-label="{h}"><svg class="p1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="p2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>'''
 
+def spielfilm(l, k, titel, text):
+    """Kurzer Film aus dem Spiel mit Ton. Startet nur auf Tippen, liegt bei uns, keine fremden Dienste."""
+    t = lambda *a: a[I[l]]; p = '' if l == 'de' else '../'
+    return f'''<div id="film" class="spielfilm"><video controls playsinline preload="none" width="480" height="854" poster="{p}img/{l}/film-{k}.webp" aria-label="{titel}"><source src="{p}img/{l}/film-{k}.mp4" type="video/mp4"></video>
+    <div><p class="ober">{t('Film aus dem Spiel', 'Clip from the game', 'Vídeo del juego')}</p><h2>{titel}</h2><p class="lauf">{text}</p><p class="klein">{t('Mit Ton, rund 40 Sekunden. Echte Aufnahme aus dem Spiel, Grafik und Stimmen mit KI erstellt.', 'With sound, about 40 seconds. Real footage from the game, artwork and voices created with AI.', 'Con sonido, unos 40 segundos. Grabación real del juego, gráficos y voces creados con IA.')}</p></div></div>'''
+
 def fragen(liste): return '<div class="fragen">' + ''.join(f'<details><summary>{f}</summary><div>{a}</div></details>' for f, a in liste) + '</div>'
 
 IC = {'aus': '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>', 'schild': '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
@@ -220,7 +226,7 @@ def startseite(l):
   {kachel('k1', 'aus', t('Keine Werbung', 'No ads', 'Sin anuncios'), t('Nichts blinkt, nichts lockt weg.', 'Nothing flashes, nothing lures them away.', 'Nada parpadea, nada distrae.'))}
   {kachel('k2', 'schild', t('Keine Datensammlung', 'No data collection', 'Sin recopilar datos'), t('Kein Konto, kein Chat, alles bleibt auf dem Gerät.', 'No account, no chat, everything stays on the device.', 'Sin cuenta, sin chat, todo queda en el dispositivo.'))}
   {kachel('k3', 'schloss', t('Elternsperre', 'Parental gate', 'Control parental'), t('Käufe nur nach einer Rechenaufgabe für Erwachsene.', 'Purchases only after a maths question for adults.', 'Solo se compra tras una cuenta para adultos.'))}
-  {kachel('k4', 'puls', t('Kurze Runden', 'Short rounds', 'Rondas cortas'), t('Mit gesprochener Anleitung, auf Handy und Tablet.', 'With spoken instructions, on phone and tablet.', 'Con instrucciones habladas, en móvil y tableta.'))}
+  {kachel('k4', 'puls', t('Ruhig statt süchtig', 'Calm, not addictive', 'Tranquilo, no adictivo'), t('Kurze Runden ohne Zeitdruck, mit gesprochener Anleitung.', 'Short rounds without time pressure, with spoken instructions.', 'Rondas cortas y sin prisas, con instrucciones habladas.'))}
 </div></section>
 
 <section id="spiele" class="breit ab" style="padding-bottom:36px">
@@ -234,8 +240,8 @@ def startseite(l):
     <div class="app"><img src="{p}img/ic-pferdehof.webp" alt=""><div><h3>{t(*PF)}</h3><span>{t('4 bis 8 Jahre · Handy und Tablet', 'Ages 4 to 8 · phone and tablet', 'De 4 a 8 años · móvil y tableta')}</span></div></div>
     <p class="lauf">{t('Sechs Pferde warten jeden Tag auf dein Kind: füttern, tränken, Hufe auskratzen, waschen, striegeln. Dazu ausreiten, voltigieren und ein eigenes Reiterkind gestalten.', 'Six horses wait for your child every day: feeding, watering, picking out hooves, washing, grooming. Plus rides, vaulting and designing your own little rider.', 'Seis caballos esperan a tu hijo cada día: darles de comer y de beber, limpiar los cascos, lavar y cepillar. Y además pasear, hacer volteo y diseñar su propio jinete.')}</p>
     <div class="ziel"><b>{t('Lernziel', 'Learning goal', 'Objetivo')}</b><p>{t('Verantwortung für ein Tier übernehmen und wissen, was ein Pferd jeden Tag braucht.', 'Taking responsibility for an animal and knowing what a horse needs every day.', 'Hacerse responsable de un animal y saber qué necesita un caballo cada día.')}</p></div>
-    <div class="reihe"><a class="btn dunkel" href="{store('pf', l)}">{ap}</a><a class="btn rand" href="{GP}">{go}</a><a class="btn rand" href="pferdehof.html">{mehr}</a></div>
-    <p class="klein">{t('Kostenlos ausprobieren. Die Vollversion kaufen Eltern einmalig, ohne Abo.', 'Free to try. Parents buy the full version once, no subscription.', 'Se prueba gratis. La versión completa la compran los padres una sola vez, sin suscripción.')}</p>
+    <div class="reihe"><a class="btn dunkel" href="{store('pf', l)}">{ap}</a><a class="btn rand" href="{GP}">{go}</a><a class="btn rand" href="pferdehof.html#film">{t('Film ansehen', 'Watch the clip', 'Ver el vídeo')}</a><a class="btn rand" href="pferdehof.html">{mehr}</a></div>
+    <p class="klein">{t('Kostenlos ausprobieren. Die Vollversion kaufen Eltern einmalig, ohne Abo.', 'Free to try. Parents buy the full version once, no subscription.', 'Se prueba gratis. La versión completa la compran los padres una sola vez, sin suscripción.')} {t('Text und Stimme auf Deutsch, Englisch oder Spanisch.', 'Text and voice in German, English or Spanish.', 'Texto y voz en alemán, inglés o español.')}</p>
   </div>
   <div class="bilder">
     {bild(l, 'pf-reiterkind', t('Das bin ich: Kinder stellen Haut, Frisur und Kleidung ihres Reiterkinds ein', 'Children choose the skin, hair and clothes of their rider', 'Los niños eligen la piel, el peinado y la ropa de su jinete'))}
@@ -253,29 +259,23 @@ def startseite(l):
     <div class="app"><img src="{p}img/ic-schlaubergen.webp" alt=""><div><h3>Schlaubergen</h3><span>{t('Rechnen und mehr · 4 bis 8 Jahre · iPhone und iPad', 'Math and More · ages 4 to 8 · iPhone and iPad', 'Mates y más · de 4 a 8 años · iPhone y iPad')}</span></div></div>
     <p class="lauf">{t('Ein ganzes Dorf voller Lernspiele: in Idas Backstube zählen, mit Taschengeld einkaufen, beim Bürgermeister die Uhr lesen und auf der Eisbahn Paare finden. Die Aufgaben passen sich von selbst an.', 'A whole village full of learning games: counting in Ida’s bakery, shopping with pocket money, telling the time with the mayor and finding pairs at the ice rink. The tasks adapt by themselves.', 'Un pueblo entero lleno de juegos: contar en la panadería de Ida, comprar con la paga, leer la hora con el alcalde y formar parejas en la pista de hielo. Las tareas se adaptan solas.')}</p>
     <div class="ziel"><b>{t('Lernziel', 'Learning goal', 'Objetivo')}</b><p>{t('Sicher zählen und rechnen und mit Geld umgehen. Fehler werden freundlich erklärt, nie bestraft.', 'Counting and calculating with confidence and handling money. Mistakes are explained kindly, never punished.', 'Contar y calcular con seguridad y manejar dinero. Los errores se explican con cariño, nunca se castigan.')}</p></div>
-    <div class="reihe"><a class="btn dunkel" href="{store('sb', l)}">{ap}</a><a class="btn rand" href="schlaubergen.html">{mehr}</a></div>
+    <div class="reihe"><a class="btn dunkel" href="{store('sb', l)}">{ap}</a><a class="btn rand" href="schlaubergen.html#film">{t('Film ansehen', 'Watch the clip', 'Ver el vídeo')}</a><a class="btn rand" href="schlaubergen.html">{mehr}</a></div>
     <p class="klein">{t('Kostenlos ausprobieren. Die Vollversion kaufen Eltern einmalig, ohne Abo.', 'Free to try. Parents buy the full version once, no subscription.', 'Se prueba gratis. La versión completa la compran los padres una sola vez, sin suscripción.')} {t(*PREIS_SB)}</p>
   </div>
 </section>
 </div>
 
 <section id="eltern" class="weiss"><div class="breit ab">
-  <p class="ober">{t('Für Eltern', 'For parents', 'Para familias')}</p>
-  <h2>{t('Was wir Eltern versprechen.', 'What we promise parents.', 'Lo que prometemos a las familias.')}</h2>
-  <div class="drei wisch">
-    <div class="feld a"><h3>{t('Lernen im Spiel', 'Learning through play', 'Aprender jugando')}</h3><p>{t('Kinder lernen, indem sie etwas tun: einem Pferd die Hufe auskratzen, Wechselgeld abzählen. Fehler erklären die Figuren freundlich mit einer Hilfe.', 'Children learn by doing: picking out a horse’s hooves, counting out change. The characters explain mistakes kindly and offer help.', 'Los niños aprenden haciendo: limpiar los cascos de un caballo, contar el cambio. Los personajes explican los errores con cariño y ofrecen ayuda.')}</p></div>
-    <div class="feld b"><h3>{t('Ruhig statt süchtig', 'Calm, not addictive', 'Tranquilo, no adictivo')}</h3><p>{t('Kurze Runden, große Knöpfe, wenig Text. Es gibt keinen Zeitdruck, keine Lootboxen und keine Kaufaufforderung an Kinder.', 'Short rounds, big buttons, little text. There is no time pressure, there are no loot boxes and children are never urged to buy.', 'Rondas cortas, botones grandes, poco texto. Sin prisas, sin cajas de premios y sin invitar a los niños a comprar.')}</p></div>
-    <div class="feld c"><h3>{t('Drei Sprachen', 'Three languages', 'Tres idiomas')}</h3><p>{t('Deutsch, Englisch und Spanisch. Im Pferdehof lassen sich Text und Stimme getrennt einstellen, ideal zum Sprachenlernen nebenbei.', 'German, English and Spanish. In Sunny Meadow Stables, text and voice can be set separately, handy for picking up a language along the way.', 'Alemán, inglés y español. En Establos Prado del Sol, el texto y la voz se ajustan por separado, ideal para practicar otro idioma.')}</p></div>
-  </div>
-  <div id="fragen" style="padding-top:70px">
-    <h2>{t('Fragen und Antworten', 'Questions and answers', 'Preguntas y respuestas')}</h2>
-    {fragen(alle_fragen(l))}
+  <div id="fragen">
+    <p class="ober">{t('Für Eltern', 'For parents', 'Para familias')}</p><h2>{t('Fragen und Antworten', 'Questions and answers', 'Preguntas y respuestas')}</h2>
+    {fragen(alle_fragen(l)[:3])}
+    <details class="mehrfragen"><summary><span class="btn rand">{t('Mehr Fragen', 'More questions', 'Más preguntas')}</span></summary>{fragen(alle_fragen(l)[3:])}</details>
   </div>
 </div></section>
 
 <section id="ausdrucken" class="breit ab grund" style="padding-bottom:0">
   <p class="ober">{t('Gratis für Eltern', 'Free for parents', 'Gratis para familias')}</p><h2>{t('Zum Ausdrucken, ganz ohne Bildschirm.', 'Printables, no screen needed.', 'Para imprimir, sin pantalla.')}</h2>
-  {druckkarten(l, ('ausmalbilder', 'dorf', 'sparplan'))}
+  {druckkarten(l, ('ausmalbilder', 'dorf', 'sparplan')).replace('class="druck"', 'class="druck wisch"')}
   <p style="margin-top:26px"><a class="btn rand" href="ausdrucken.html">{t(f'Alle {len(DRUCK)} Vorlagen ansehen', f'See all {len(DRUCK)} printables', f'Ver las {len(DRUCK)} fichas')}</a></p>
 </section>
 
@@ -283,7 +283,8 @@ def startseite(l):
   <div>
     <p class="ober">{t('Unsere Haltung', 'What we believe', 'Nuestra postura')}</p>
     <blockquote>{t('„Ein eigenes Smartphone gehört nicht in Kinderhände unter 12 Jahren. Wenn Kinder doch spielen, dann bitte etwas, bei dem sie fürs Leben lernen.“', '“Children under 12 shouldn’t have a smartphone of their own. If they do play, then please something that teaches them for life.”', '«Un móvil propio no debe estar en manos de menores de 12 años. Y si juegan, que sea a algo con lo que aprendan para la vida.»')}</blockquote>
-    <p class="lauf">{t('Hinter MaWiSys steht ein einzelner Entwickler. Er baut die Spiele, die er sich für Kinder wünscht: gemeinsam spielbar, mit klarem Lernziel und ohne Tricks, die Kinder am Bildschirm halten.', 'Behind MaWiSys is a single developer. He makes the games he would like children to have: playable together, with a clear learning goal and without tricks that keep children glued to the screen.', 'Detrás de MaWiSys hay un solo desarrollador. Hace los juegos que desea para los niños: para jugar juntos, con un objetivo claro y sin trucos que los retengan ante la pantalla.')}</p>
+    <h3 style="margin-top:30px">{t('Wer steckt dahinter?', 'Who is behind it?', '¿Quién está detrás?')}</h3>
+    <p class="lauf" style="margin-top:10px">{t('Ich bin Marco aus Augsburg und mache MaWiSys allein. Ich baue die Spiele, die ich mir für Kinder wünsche: mit einem Ziel fürs Leben, gemeinsam spielbar und ohne Tricks, die sie am Bildschirm halten. Habt ihr eine Frage oder eine Idee? Schreibt mir, ich lese jede Nachricht selbst.', 'I’m Marco from Augsburg in Germany, and I run MaWiSys on my own. I make the games I would like children to have: with a goal for life, playable together and without tricks that keep them glued to the screen. Do you have a question or an idea? Write to me, I read every message myself.', 'Soy Marco, de Augsburgo (Alemania), y llevo MaWiSys yo solo. Hago los juegos que deseo para los niños: con un objetivo para la vida, para jugar juntos y sin trucos que los retengan ante la pantalla. ¿Tienes una pregunta o una idea? Escríbeme, leo todos los mensajes yo mismo.')}</p>
   </div>
   <div class="ringplatz" style="margin:0 auto"><div class="ring"><img src="{p}img/logo.webp" alt=""><b>MaWiSys</b></div></div>
 </div></section>
@@ -334,6 +335,7 @@ def pferdehof(l):
   <div class="schau p">{film(l)}</div>
 </section>
 <section class="weiss"><div class="breit ab">
+  {spielfilm(l, 'pferdehof', t('So sieht das Spiel aus', 'This is what the game looks like', 'Así es el juego'), t('Hella bekommt Heu, dann werden die Hufe ausgekratzt. Danach geht es zum Ausritt und zum Voltigieren.', 'Hella gets hay, then her hooves are picked out. After that it’s off for a ride and some vaulting.', 'Hella recibe heno y después se le limpian los cascos. Luego toca paseo y volteo.'))}
   <p class="ober">{t('Bilder aus dem Spiel', 'Pictures from the game', 'Imágenes del juego')}</p><h2>{t('Ein Tag auf dem Hof', 'A day on the farm', 'Un día en la granja')}</h2>
   <div class="galerie" tabindex="0" role="group" aria-label="{t('Bilder, zum Wischen', 'Pictures, swipe', 'Imágenes, desliza')}">{''.join(f'<figure>{bild(l, "pf-" + n, x[I[l]])}<figcaption>{x[I[l]]}</figcaption></figure>' for n, x in gal)}</div>
   <p class="klein">{t('Echte Bilder aus dem Spiel. ' + KI[0] + '.', 'Real pictures from the game. ' + KI[1] + '.', 'Imágenes reales del juego. ' + KI[2] + '.')}</p>
@@ -391,6 +393,7 @@ def schlaubergen(l):
   <div class="logobild"><img src="{p}img/{l}/logo-schlaubergen.webp" width="1080" height="838" alt="{t('Schlaubergen, Vorschule und mehr: Raupe Pino, Capybara Kapi, Igel Ida, Waschbär Wasti und Axolotl Lotti stehen vor dem Dorf', 'Schlaubergen, Preschool and More: Pino the caterpillar, Kapi the capybara, Ida the hedgehog, Wasti the raccoon and Lotti the axolotl in front of the village', 'Schlaubergen, Infantil y más: la oruga Pino, la capibara Kapi, la eriza Ida, el mapache Wasti y la ajolote Lotti delante del pueblo')}"><p class="klein">{t('Bild mit KI erstellt', 'Picture created with AI', 'Imagen creada con IA')}</p></div>
 </section>
 <section class="weiss"><div class="breit ab">
+  {spielfilm(l, 'schlaubergen', t('So sieht das Spiel aus', 'This is what the game looks like', 'Así es el juego'), t('Drei Häuser, drei Aufgaben: mit Taschengeld einkaufen, bei einer Beule helfen und Läufer auf der Eisbahn zählen.', 'Three houses, three tasks: shopping with pocket money, helping with a bump and counting skaters at the ice rink.', 'Tres casas, tres tareas: comprar con la paga, ayudar con un chichón y contar patinadores en la pista de hielo.'))}
   <p class="ober">{t('Bilder aus dem Spiel', 'Pictures from the game', 'Imágenes del juego')}</p><h2>{t('Ein Spaziergang durchs Dorf', 'A walk through the village', 'Un paseo por el pueblo')}</h2>
   <div class="galerie" tabindex="0" role="group" aria-label="{t('Bilder, zum Wischen', 'Pictures, swipe', 'Imágenes, desliza')}">{''.join(f'<figure>{bild(l, "sb-" + n, x[I[l]])}<figcaption>{x[I[l]]}</figcaption></figure>' for n, x in gal)}</div>
   <p class="klein">{t('Echte Bilder aus dem Spiel. ' + KI[0] + '.', 'Real pictures from the game. ' + KI[1] + '.', 'Imágenes reales del juego. ' + KI[2] + '.')}</p>
