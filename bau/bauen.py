@@ -2,7 +2,7 @@
 """Baut die Webseite in Deutsch, Englisch und Spanisch.
 Aufruf: python3 bau/bauen.py   (schreibt *.html im Hauptordner sowie in en/ und es/)
 Texte: hier, dazu bau/hilfe.html und bau/datenschutz.html (Deutsch) mit bau/en.txt und bau/es.txt (Übersetzung je Absatz)."""
-import re, os, json, pathlib, html
+import re, os, pathlib, html
 W = pathlib.Path(__file__).resolve().parent.parent
 B = W / 'bau'
 ADR = 'https://mawisys.github.io/'
@@ -23,7 +23,7 @@ GP = GOO % 'pferdehof'
 SPENDE = ''
 MITSPENDE = bool(SPENDE or os.environ.get('VORSCHAU'))
 # Seiten ohne Links nach außen (außer Store-Knöpfen) und Seiten der Spiele für Große
-KIND = ('pferdehof.html', 'schlaubergen.html', 'ausdrucken.html', 'pferderassen.html')
+KIND = ('pferdehof.html', 'schlaubergen.html', 'ausdrucken.html')
 GROSS = ('kawumm.html', 'boxbert.html', 'golemball.html', 'gassenfaeuste.html')
 
 def store(k, l): return AS[k] % ('de/' if l == 'de' else '')
@@ -106,7 +106,6 @@ def seite(l, name, titel, text, inhalt, extra=''):
     </div>
     <nav aria-label="{t('Hilfe und Rechtliches', 'Help and legal', 'Ayuda y avisos legales')}">
       <a href="ausdrucken.html">{t('Zum Ausdrucken', 'Printables', 'Para imprimir')}</a>
-      <a href="pferderassen.html">{t('Pferderassen', 'Horse breeds', 'Razas de caballos')}</a>
       <a href="neuigkeiten.html">{t('Neuigkeiten', 'News', 'Novedades')}</a>
 {f'''      <a href="unterstuetzen.html">{t('Entwickler unterstützen', 'Support the developer', 'Apoyar al desarrollador')}</a>
 ''' if MITSPENDE else ''}      <a href="hilfe.html">{t('Hilfe zu den Spielen', 'Help with the games', 'Ayuda con los juegos')}</a>
@@ -343,7 +342,6 @@ def pferdehof(l):
 <section class="breit ab grund">
   <p class="ober">{t('Die Pferde', 'The horses', 'Los caballos')}</p><h2>{t('Sechs Pferde, sechs Rassen', 'Six horses, six breeds', 'Seis caballos, seis razas')}</h2>
   <div class="pferde">{''.join(f'<div><img src="{p}img/pferde/{n.lower()}.webp" alt=""><b>{n}</b><span>{r[I[l]]}</span>' + (f'<br><i class="gratis" style="font-style:normal">{G}</i>' if f else '') + '</div>' for n, r, f in pf)}</div>
-  <p style="margin-top:26px"><a class="btn rand" href="pferderassen.html">{t('Pferderassen und Rätsel', 'Horse breeds and puzzle', 'Razas de caballos y acertijo')}</a></p>
 </section>
 <section class="weiss"><div class="breit ab">
   <h2>{t('Was ist gratis, was ist in der Vollversion?', 'What is free, what is in the full version?', '¿Qué es gratis y qué incluye la versión completa?')}</h2>
@@ -535,62 +533,7 @@ NEU = [
  ('golemball', 'golemball', ('Golemball',) * 3, [('1.0.1', 'a', ('Neues App-Symbol und neues Startbild.', 'New app icon and new launch screen.', 'Nuevo icono y nueva pantalla de inicio.'))]),
  ('gassenfaeuste', 'gassenfaeuste', ('Gassenfäuste',) * 3, [('1.1.0', 'a', ('Jetzt auch für das iPad, mit voller Bildbreite. Neues App-Symbol. Das Bildschirmwackeln beachtet die Einstellung „Bewegung reduzieren“.', 'Now available for iPad, using the full screen width. New app icon. Screen shake respects the Reduce Motion setting.', 'Ahora también para iPad, a pantalla completa. Nuevo icono. El temblor de pantalla respeta el ajuste «Reducir movimiento».'))]),
 ]
-# ---------------------------------------------------------------- Pferderassen
-# Fakten geprüft am 29.12.2026 (Zuchtverbände und Rasseporträts, siehe docs/LIZENZEN.md). Größen sind gerundete Richtwerte.
-RASSEN = [
- ('hella', 'Hella', ('Haflinger', 'Haflinger', 'Haflinger'), ('Südtirol, Italien', 'South Tyrol, Italy', 'Tirol del Sur, Italia'), (138, 155),
-  ('goldbraun, helle Mähne', 'golden brown, pale mane', 'castaño dorado, crin clara'),
-  ('Ein trittsicheres Pferd aus den Bergen. Früher trug es Lasten über steile Wege, heute ist es ein beliebtes Familienpferd.', 'A sure-footed horse from the mountains. It once carried loads along steep paths; today it is a popular family horse.', 'Un caballo de montaña de paso seguro. Antes llevaba cargas por caminos empinados; hoy es un caballo familiar muy querido.'),
-  ('Alle Haflinger stammen von einem einzigen Hengst ab. Er hieß Folie und kam 1874 zur Welt.', 'All Haflingers descend from a single stallion. His name was Folie and he was born in 1874.', 'Todos los haflinger descienden de un solo semental. Se llamaba Folie y nació en 1874.')),
- ('fernanda', 'Fernanda', ('Friese', 'Friesian', 'Frisón'), ('Friesland, Niederlande', 'Friesland, Netherlands', 'Frisia, Países Bajos'), (155, 175),
-  ('fast immer schwarz', 'almost always black', 'casi siempre negro'),
-  ('Lange gewellte Mähne, stolzer Hals und viel Behang an den Beinen: Friesen erkennt man sofort. Sie zogen früher Kutschen.', 'A long wavy mane, a proud neck and lots of feathering on the legs: you spot a Friesian at once. They used to pull carriages.', 'Crin larga y ondulada, cuello orgulloso y mucho pelo en las patas: al frisón se le reconoce enseguida. Antes tiraba de carruajes.'),
-  ('Vor gut hundert Jahren gab es nur noch wenige Friesenhengste. Züchter haben die Rasse gerettet.', 'About a hundred years ago only a few Friesian stallions were left. Breeders saved the breed.', 'Hace unos cien años quedaban muy pocos sementales frisones. Los criadores salvaron la raza.')),
- ('wolke', 'Wolke', ('Kaltblut', 'Draught horse', 'Caballo de tiro'), ('ganz Europa', 'all over Europe', 'toda Europa'), (150, 195),
-  ('alle Farben', 'all colours', 'todos los colores'),
-  ('Kaltblut ist keine einzelne Rasse, sondern eine Gruppe von schweren, kräftigen Pferden. Dazu gehören Noriker, Percheron und Shire Horse.', 'Draught horses are not one breed but a group of heavy, strong horses. Noriker, Percheron and Shire belong to it.', 'El caballo de tiro no es una sola raza, sino un grupo de caballos pesados y fuertes, como el noriker, el percherón y el shire.'),
-  ('Das Blut ist genauso warm wie bei anderen Pferden. „Kalt“ meint das ruhige Wesen.', 'In German they are called “cold-bloods”. Their blood is just as warm; “cold” means their calm nature.', 'También se les llama de «sangre fría». Su sangre es igual de caliente: «fría» se refiere a su carácter tranquilo.')),
- ('carmen', 'Carmen', ('Andalusier', 'Andalusian', 'Andaluz'), ('Spanien', 'Spain', 'España'), (154, 165),
-  ('meistens weiß', 'mostly white', 'casi siempre blanco'),
-  ('Ein edles, kluges Pferd mit üppiger Mähne. Andalusier lernen gern und zeigen oft die Hohe Schule der Reitkunst.', 'A noble, clever horse with a thick mane. Andalusians love to learn and often perform classical dressage.', 'Un caballo noble e inteligente de crin abundante. Aprende con gusto y suele lucirse en la alta escuela.'),
-  ('Weiße Pferde heißen Schimmel. Als Fohlen sind sie dunkel und werden erst mit den Jahren hell.', 'White horses are called greys. They are born dark and only turn pale over the years.', 'Los caballos blancos se llaman tordos. Nacen oscuros y se aclaran con los años.')),
- ('victoria', 'Victoria', ('Englisches Vollblut', 'Thoroughbred', 'Purasangre inglés'), ('England', 'England', 'Inglaterra'), (157, 173),
-  ('meistens braun oder Fuchs', 'mostly bay or chestnut', 'casi siempre castaño o alazán'),
-  ('Schlank, schnell und voller Temperament. Das Englische Vollblut wurde für Rennen gezüchtet.', 'Slim, fast and full of energy. The Thoroughbred was bred for racing.', 'Esbelto, rápido y lleno de energía. El purasangre inglés se crio para las carreras.'),
-  ('Im Galopp schafft es über 60 Kilometer in der Stunde. So schnell darf ein Auto in der Stadt nicht fahren.', 'At a gallop it reaches more than 60 kilometres (about 40 miles) an hour, faster than cars usually may drive in town.', 'Al galope supera los 60 kilómetros por hora, más de lo que puede ir un coche por la ciudad.')),
- ('amadeus', 'Amadeus', ('Tinker', 'Irish Cob', 'Irish Cob'), ('Irland und Großbritannien', 'Ireland and Great Britain', 'Irlanda y Gran Bretaña'), (128, 160),
-  ('oft schwarz-weiß gescheckt', 'often black and white', 'a menudo pío blanco y negro'),
-  ('Freundlich, stark und geduldig. Tinker zogen früher die Wohnwagen von fahrenden Familien durch Irland und Großbritannien.', 'Friendly, strong and patient. Cobs used to pull the living wagons of travelling families through Ireland and Great Britain.', 'Amable, fuerte y paciente. Antes tiraba de los carromatos de familias viajeras por Irlanda y Gran Bretaña.'),
-  ('Die langen Haare an den Beinen heißen Behang. Sie müssen gut gepflegt werden.', 'The long hair on the legs is called feathering. It needs good care.', 'El pelo largo de las patas se llama cernejas. Necesita buenos cuidados.'))]
-def pferderassen(l):
-    t = lambda *a: a[I[l]]; p = '' if l == 'de' else '../'; i = I[l]
-    m = lambda a: f'{a[0]}–{a[1]} cm'
-    karten = ''.join(f'''<article class="rasse" id="{d}"><img src="{p}img/pferde/{d}-gross.webp" width="620" height="548" alt="{r[i]}: {fa[i]}" loading="lazy"><div><h3>{r[i]}</h3><p class="wer2">{t(f'Im Spiel heißt sie {n}.' if n != 'Amadeus' else f'Im Spiel heißt er {n}.', f'In the game the horse is called {n}.', f'En el juego se llama {n}.')}</p><p>{x[i]}</p><p class="wusst"><b>{t('Wusstest du?', 'Did you know?', '¿Sabías que…?')}</b> {w[i]}</p></div></article>''' for d, n, r, h, g, fa, x, w in RASSEN)
-    tab = ''.join(f'<tr><th scope="row">{r[i]}</th><td>{h[i]}</td><td>{m(g)}</td><td>{fa[i]}</td></tr>' for d, n, r, h, g, fa, x, w in RASSEN)
-    reihe = [5, 0, 1, 3, 4, 2]
-    wahl = [(5, 0, 1), (4, 0, 3), (1, 5, 4), (0, 3, 1), (5, 4, 2), (2, 1, 0)]
-    daten = html.escape(json.dumps({'r': [r[2][i] for r in RASSEN], 'b': [f'{p}img/pferde/{r[0]}-gross.webp' for r in RASSEN], 'f': [[q, list(w)] for q, w in zip(reihe, wahl)],
-        'gut': t('Richtig! Das ist: ', 'Correct! This is: ', '¡Correcto! Es: '), 'nein': t('Noch nicht. Schau noch einmal genau hin.', 'Not yet. Take another close look.', 'Todavía no. Míralo otra vez con atención.'), 'weiter': t('Nächstes Pferd', 'Next horse', 'Siguiente caballo'), 'ende': t('Geschafft! Du kennst jetzt alle sechs.', 'Well done! You know all six now.', '¡Muy bien! Ya conoces a los seis.'), 'neu': t('Noch einmal', 'Play again', 'Otra vez'), 'nr': t('Pferd', 'Horse', 'Caballo'), 'von': t('von', 'of', 'de')}, ensure_ascii=False), quote=True)
-    F = t([('Welche Rasse passt zu Kindern?', 'Das hängt weniger von der Rasse ab als vom einzelnen Pferd: Es sollte ruhig, gut ausgebildet und passend groß sein. Am besten entscheidet das eine Reitlehrerin oder ein Reitlehrer.'), ('Was ist der Unterschied zwischen Pony und Pferd?', 'Vor allem die Größe. Bis 148 Zentimeter spricht man im Reitsport von einem Pony, darüber von einem Pferd. Gemessen wird am Widerrist, der höchsten Stelle zwischen Hals und Rücken.'), ('Was bedeuten Warmblut, Kaltblut und Vollblut?', 'Es geht um Körperbau und Wesen, nicht um die Temperatur des Blutes. Kaltblüter sind schwer und ruhig, Vollblüter schlank und schnell, Warmblüter liegen dazwischen und sind typische Reitpferde.')],
-          [('Which breed suits children?', 'It depends less on the breed than on the individual horse: it should be calm, well trained and the right size. A riding instructor is the best person to decide.'), ('What is the difference between a pony and a horse?', 'Mainly the height. In equestrian sport, up to 148 centimetres is a pony and anything taller is a horse. It is measured at the withers, the highest point between neck and back.'), ('What do “hot-blood”, “warmblood” and “cold-blood” mean?', 'They describe build and temperament, not the temperature of the blood. Cold-bloods are heavy and calm, Thoroughbreds slim and fast, and warmbloods are in between and make typical riding horses.')],
-          [('¿Qué raza es adecuada para niños?', 'Depende menos de la raza que de cada caballo: debe ser tranquilo, estar bien enseñado y tener el tamaño adecuado. Lo mejor es que lo decida una profesora o un profesor de equitación.'), ('¿Qué diferencia hay entre un poni y un caballo?', 'Sobre todo la altura. En la hípica, hasta 148 centímetros es un poni y por encima es un caballo. Se mide en la cruz, el punto más alto entre el cuello y la espalda.'), ('¿Qué significan sangre caliente, templada y fría?', 'Describen la complexión y el carácter, no la temperatura de la sangre. Los de sangre fría son pesados y tranquilos, los purasangres esbeltos y rápidos, y los de sangre templada están en medio y son los típicos caballos de montar.')])
-    c = f'''<p class="brot breit"><a href="pferdehof.html">← {t(*PF)}</a></p>
-<section class="breit" style="padding-top:26px;padding-bottom:44px"><p class="schild">{t('Für Kinder und Eltern', 'For children and parents', 'Para niños y familias')}</p>
-  <h1>{t('Pferderassen kennenlernen', 'Getting to know horse breeds', 'Conoce las razas de caballos')}</h1>
-  <p class="lauf" style="margin-top:18px;font-size:20px;max-width:720px">{t('Woran erkennt man einen Friesen? Warum ist Hella so blond? Auf unserem Pferdehof leben sechs ganz verschiedene Pferde. Lest zusammen, was sie besonders macht, und löst am Ende das Rätsel.', 'How do you recognise a Friesian? Why is Hella so blonde? Six very different horses live at our stables. Read together what makes each one special, then solve the puzzle at the end.', '¿Cómo se reconoce a un frisón? ¿Por qué Hella es tan rubia? En nuestros establos viven seis caballos muy distintos. Leed juntos qué tiene de especial cada uno y resolved el acertijo del final.')}</p>
-  <div class="reihe" style="margin-top:26px"><a class="btn gelb" href="#raetsel">{t('Gleich zum Rätsel', 'Straight to the puzzle', 'Ir al acertijo')}</a></div></section>
-<section class="weiss"><div class="breit ab"><div class="rassen">{karten}</div><p class="klein">{t(*KI)}. {t('Die Pferde sind aus unserem Spiel, echte Pferde sehen immer ein bisschen anders aus.', 'The horses are from our game; real horses always look a little different.', 'Los caballos son de nuestro juego; los de verdad siempre son un poco distintos.')}</p></div></section>
-<section class="breit ab"><h2>{t('Alle auf einen Blick', 'All at a glance', 'Todos de un vistazo')}</h2>
-  <div class="tabrahmen" tabindex="0" role="group" aria-label="{t('Tabelle, zum Wischen', 'Table, swipe', 'Tabla, desliza')}"><table class="rtab"><thead><tr><th scope="col">{t('Rasse', 'Breed', 'Raza')}</th><th scope="col">{t('Herkunft', 'Origin', 'Origen')}</th><th scope="col">{t('Größe', 'Height', 'Altura')}</th><th scope="col">{t('Farbe', 'Colour', 'Color')}</th></tr></thead><tbody>{tab}</tbody></table></div>
-  <p class="klein">{t('Größe bis zum Widerrist, gerundet. Einzelne Pferde können kleiner oder größer sein.', 'Height at the withers, rounded. Individual horses can be smaller or taller.', 'Altura hasta la cruz, redondeada. Cada caballo puede ser más bajo o más alto.')}</p></section>
-<section id="raetsel" class="weiss"><div class="breit ab"><p class="ober">{t('Rätsel', 'Puzzle', 'Acertijo')}</p><h2>{t('Welche Rasse ist das?', 'Which breed is this?', '¿Qué raza es?')}</h2>
-  <div class="raetsel" data-r="{daten}"><img src="{p}img/pferde/{RASSEN[reihe[0]][0]}-gross.webp" width="620" height="548" alt="{t('Ein Pferd aus dem Spiel', 'A horse from the game', 'Un caballo del juego')}"><div><p class="nr">{t('Pferd', 'Horse', 'Caballo')} 1 {t('von', 'of', 'de')} 6</p><div class="wahl">{''.join(f'<button type="button" class="btn rand">{RASSEN[k][2][i]}</button>' for k in wahl[0])}</div><p class="antwort" role="status" aria-live="polite"></p><button type="button" class="btn gelb naechstes" hidden>{t('Nächstes Pferd', 'Next horse', 'Siguiente caballo')}</button></div></div></div></section>
-<section class="breit ab"><p class="ober">{t('Gratis zum Ausdrucken', 'Free to print', 'Gratis para imprimir')}</p><h2>{t('Hella und Fernanda ausmalen', 'Colour in Hella and Fernanda', 'Colorea a Hella y Fernanda')}</h2>{druckkarten(l, ('ausmalbilder', 'pflegeplan'))}
-  <div class="feld a" style="margin-top:28px"><h3>{t('Alle sechs Pferde versorgen', 'Look after all six horses', 'Cuidar de los seis caballos')}</h3><p>{t('Im Spiel füttern, putzen und reiten Kinder die Pferde jeden Tag. Hella und Fernanda sind kostenlos dabei, ohne Werbung und ohne Anmeldung.', 'In the game, children feed, groom and ride the horses every day. Hella and Fernanda are free, with no ads and no sign-up.', 'En el juego, los niños dan de comer, cepillan y montan a los caballos cada día. Hella y Fernanda son gratis, sin anuncios ni registro.')}</p><div class="reihe" style="margin-top:20px"><a class="btn dunkel" href="{store('pf', l)}">App Store</a><a class="btn rand" href="{GP}">Google Play</a><a class="btn rand" href="pferdehof.html">{t('Mehr erfahren', 'Learn more', 'Más información')}</a></div></div></section>
-<section class="breit ab grund" style="padding-top:0"><h2>{t('Fragen und Antworten', 'Questions and answers', 'Preguntas y respuestas')}</h2>{fragen(F)}</section>'''
-    seite(l, 'pferderassen.html', t('Pferderassen für Kinder: Bilder, Tabelle und Rätsel – MaWiSys', 'Horse breeds for kids: pictures, table and puzzle – MaWiSys', 'Razas de caballos para niños: imágenes, tabla y acertijo – MaWiSys'), t('Haflinger, Friese, Kaltblut, Andalusier, Vollblut und Tinker: Pferderassen für Kinder einfach erklärt, mit Bildern, Größen, Herkunft und einem Rätsel.', 'Haflinger, Friesian, draught horse, Andalusian, Thoroughbred and Irish Cob: horse breeds explained simply for children, with pictures, sizes, origins and a puzzle.', 'Haflinger, frisón, caballo de tiro, andaluz, purasangre e Irish Cob: razas de caballos explicadas para niños, con imágenes, alturas, origen y un acertijo.'), c)
-
-SEITEN = ['index.html', 'pferdehof.html', 'schlaubergen.html', 'pferderassen.html', 'ausdrucken.html', 'neuigkeiten.html', 'kawumm.html', 'boxbert.html', 'golemball.html', 'gassenfaeuste.html', 'hilfe.html', 'datenschutz.html']
+SEITEN = ['index.html', 'pferdehof.html', 'schlaubergen.html', 'ausdrucken.html', 'neuigkeiten.html', 'kawumm.html', 'boxbert.html', 'golemball.html', 'gassenfaeuste.html', 'hilfe.html', 'datenschutz.html']
 def seitenliste():
     """sitemap.xml und robots.txt: die Liste aller Seiten für Google und andere Suchmaschinen"""
     adr = lambda s, n: ADR + ('' if s == 'de' else s + '/') + ('' if n == 'index.html' else n)
@@ -644,7 +587,7 @@ def textseiten(l):
 
 if __name__ == '__main__':
     for l in L:
-        startseite(l); pferdehof(l); schlaubergen(l); textseiten(l); ausdrucken(l); unterstuetzen(l); pferderassen(l); neuigkeiten(l)
+        startseite(l); pferdehof(l); schlaubergen(l); textseiten(l); ausdrucken(l); unterstuetzen(l); neuigkeiten(l)
         for k in GR: grosses(l, k)
     seitenliste()
-    print('fertig:', 13 if MITSPENDE else 12, 'Seiten in 3 Sprachen')
+    print('fertig:', 12 if MITSPENDE else 11, 'Seiten in 3 Sprachen')

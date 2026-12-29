@@ -10,5 +10,3 @@
 | QR-Codes in `img/qr/` | Selbst erzeugt mit `bau/qr.py` (OpenCV, Apache-Lizenz 2.0), kein Online-Dienst | eigene |
 | Figuren zum Ausschneiden (`bau/druck/figur_ida.jpg`, `figur_wasti.jpg`) | Eigene Tierfiguren von Schlaubergen (`game/art/figuren/`) | eigene |
 | Schlaubergen-Logo in Farbe (`img/*/logo-schlaubergen.webp`) und zum Ausmalen (`bau/druck/dorf.png`) | Am 29.12.2026 mit ChatGPT aus den eigenen Figuren und dem Dorfplatz von Schlaubergen erstellt (Entscheidung Marco); Untertitel in Englisch und Spanisch ergänzt mit `bau/logobild.py` | eigene, mit KI erstellt |
-| Pferdebilder groß (`img/pferde/*-gross.webp`) | Standbilder der sechs Pferde aus dem Spiel Pferdehof, verkleinert | eigene, mit KI erstellt |
-| Angaben auf `pferderassen.html` | Selbst geschrieben, Fakten nachgeschlagen am 29.12.2026: suedtirol.com, austria-forum.org (Haflinger), friesianhorsesociety.com, zooplus.de/magazin (Friese, Andalusier, Tinker, Kaltblut, Noriker), t-online.de und Wikipedia (Englisches Vollblut) | nur Fakten, keine Texte übernommen |
