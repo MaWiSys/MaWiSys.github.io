@@ -200,3 +200,51 @@ blockquote{margin:14px 0 0;font-family:'Baloo 2',sans-serif;font-weight:700;font
 @media (max-width:420px){.marke small{letter-spacing:.06em;font-size:10px}}
 @media (max-width:374px){.marke small{display:none}}
 @media (max-width:374px){.gross .vier b{font-size:17px}.gross .vier a{padding:13px}}
+
+/* Menü mit allen Spielen */
+.menue div{max-height:calc(100vh - 110px);overflow-y:auto;z-index:5}
+.menue div>b{padding:10px 10px 2px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--link)}
+.menue .nur{display:none;border-top:1px solid #DCE9F5;border-radius:0;padding-top:13px;padding-bottom:13px}
+@media (max-width:1100px){.menue .nur{display:flex}}
+
+/* QR-Codes: nur am Computer (breiter Bildschirm mit Maus), am Handy reicht der Knopf */
+.qr{display:none}
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){
+  .qr{display:flex;align-items:center;gap:18px;margin-top:26px}
+  .qr figure{margin:0;text-align:center}.qr img{display:block;width:112px;height:112px;border-radius:14px;background:#fff}
+  .qr figcaption{margin-top:6px;font-size:14px;font-weight:700}
+  .qr p{max-width:210px;font-size:15px;line-height:1.45;color:var(--text)}
+}
+
+/* Spiele für Große */
+.buehne2{background:var(--dunkel);color:#fff;border-radius:48px;max-width:1400px;margin:0 auto}
+.buehne2 .brot{padding-top:28px}.buehne2 .brot a{color:#D9E8FF}
+.buehne2 .spieltitel .app span,.buehne2 .lauf,.buehne2 .qr p{color:#D9E8FF}.buehne2 .spieltitel .app span{line-height:1.45}
+.btn.hell{background:#fff;color:var(--dunkel)}
+.gb{flex:0 1 430px;min-width:0;display:flex;justify-content:center}.gb.quer{flex-basis:600px}
+.gb img{display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 0 0 6px var(--karte),0 24px 50px rgba(0,0,0,.35)}
+.galerie.hoch figure{flex:0 0 auto}.galerie.hoch img{display:block;height:520px;width:auto;max-width:none;border-radius:22px;box-shadow:0 14px 30px rgba(18,50,91,.22)}.galerie.hoch.quer img{height:340px}
+.galerie.hoch figcaption{max-width:300px}
+.feld p a{font-weight:700}
+
+/* Zum Ausdrucken */
+.druck{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.druck>a{display:flex;gap:18px;align-items:center;padding:18px;border-radius:26px;background:#fff;color:var(--dunkel);text-decoration:none;box-shadow:0 2px 14px rgba(18,50,91,.08)}
+.druck>a:hover{color:var(--dunkel);box-shadow:0 10px 26px rgba(18,50,91,.16)}
+.weiss .druck>a{background:var(--pferd);box-shadow:none}
+.druck img{flex:none;width:104px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(18,50,91,.2);background:#fff}
+.druck a>span{min-width:0;line-height:1.4}.druck b{display:block;font:800 23px/1.1 'Baloo 2',sans-serif}.druck span span{display:block;margin-top:6px;font-size:15px;color:var(--text)}
+.druck i{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;background:var(--gelb);font-style:normal;font-weight:800;font-size:13px}
+@media (max-width:1179px){.druck{grid-template-columns:minmax(0,1fr)}.druck>a{max-width:560px}}
+
+/* Neuigkeiten */
+.neues{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding-bottom:20px}
+.neu{padding:32px;border-radius:32px;background:#fff}.neu h2{font-size:30px}.neu .app div a{font-weight:700}
+.neu ol{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px}
+.neu li{padding:20px 22px;border-radius:22px;background:var(--grund)}.neu li:first-child{background:var(--schlau)}
+.neu h3{font-size:21px}.neu small{display:block;margin-top:4px;font-size:14px;font-weight:700;color:var(--link)}.neu p{margin-top:8px;color:var(--text)}
+@media (max-width:640px){.buehne2{border-radius:32px;margin:0 8px}.buehne2 .breit{padding-left:16px;padding-right:16px}.galerie.hoch img{height:420px}.galerie.hoch.quer img{height:auto;width:78vw}.galerie.hoch figcaption{max-width:230px}.neu{padding:22px 18px;border-radius:26px}.druck>a{padding:14px;gap:14px}.druck img{width:88px}}
+
+/* Spende für den Entwickler */
+.spende{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 36px;background:#FFF1B8;border-radius:32px;padding:32px 36px}.spende>div{flex:1 1 380px}.spende h2{font-size:clamp(26px,3vw,34px)}.spende .lauf{margin-top:8px}
+.btn svg{flex:none}

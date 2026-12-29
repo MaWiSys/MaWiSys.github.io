@@ -2,7 +2,7 @@
 """Baut die Webseite in Deutsch, Englisch und Spanisch.
 Aufruf: python3 bau/bauen.py   (schreibt *.html im Hauptordner sowie in en/ und es/)
 Texte: hier, dazu bau/hilfe.html und bau/datenschutz.html (Deutsch) mit bau/en.txt und bau/es.txt (Übersetzung je Absatz)."""
-import re, pathlib, html
+import re, os, pathlib, html
 W = pathlib.Path(__file__).resolve().parent.parent
 B = W / 'bau'
 ADR = 'https://mawisys.github.io/'
@@ -16,12 +16,22 @@ AS = {'pf': 'https://apps.apple.com/%sapp/id6837782602', 'sb': 'https://apps.app
 PREIS_SB = ('Einführungspreis im deutschen App Store: 2,99 € bis 31. Januar 2027, danach 4,99 €.',
             'Introductory price in the German App Store: €2.99 until 31 January 2027, then €4.99.',
             'Precio de lanzamiento en la App Store alemana: 2,99 € hasta el 31 de enero de 2027, después 4,99 €.')
-GP = 'https://play.google.com/store/apps/details?id=de.winsauer.pferdehof'
+GOO = 'https://play.google.com/store/apps/details?id=de.winsauer.%s'
+GP = GOO % 'pferdehof'
+# Freiwillige Unterstützung: hier den Bezahl-Link von Marco eintragen (z. B. PayPal). Leer = Seite und Knöpfe fehlen ganz.
+# Für die Vorschau ohne Link: VORSCHAU=1 python3 bau/bauen.py
+SPENDE = ''
+MITSPENDE = bool(SPENDE or os.environ.get('VORSCHAU'))
+# Seiten ohne Links nach außen (außer Store-Knöpfen) und Seiten der Spiele für Große
+KIND = ('pferdehof.html', 'schlaubergen.html', 'ausdrucken.html')
+GROSS = ('kawumm.html', 'boxbert.html', 'golemball.html', 'gassenfaeuste.html')
 
 def store(k, l): return AS[k] % ('de/' if l == 'de' else '')
 
 def seite(l, name, titel, text, inhalt, extra=''):
     t = lambda *a: a[I[l]]
+    vs = 'vorschau-' + name[:-5] + '.jpg'; vs = vs if (W / 'img' / l / vs).exists() else 'vorschau.jpg'
+    grs = name in GROSS
     p = '' if l == 'de' else '../'
     ziel = lambda s, n=name: (p if s == 'de' else p + s + '/') + n
     adr = lambda s: ADR + ('' if s == 'de' else s + '/') + ('' if name == 'index.html' else name)
@@ -43,7 +53,7 @@ def seite(l, name, titel, text, inhalt, extra=''):
 <meta property="og:url" content="{adr(l)}">
 <meta property="og:title" content="{titel}">
 <meta property="og:description" content="{text}">
-<meta property="og:image" content="{ADR}img/{l}/vorschau.jpg">
+<meta property="og:image" content="{ADR}img/{l}/{vs}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -57,17 +67,24 @@ def seite(l, name, titel, text, inhalt, extra=''):
 {extra}</head>
 <body>
 <header class="kopf breit">
-  <a class="marke" href="{start or '#start'}"><i><img src="{p}img/logo.webp" alt=""></i><span><b>MaWiSys</b><small>{t('Lernspiele', 'Learning games', 'Juegos')}</small></span></a>
+  <a class="marke" href="{start or '#start'}"><i><img src="{p}img/logo.webp" alt=""></i><span><b>MaWiSys</b><small>{t('Spiele', 'Games', 'Juegos') if grs else t('Lernspiele', 'Learning games', 'Juegos')}</small></span></a>
   <nav class="wege" aria-label="{t('Hauptmenü', 'Main menu', 'Menú principal')}">
     <a href="{start}#eltern">{t('Für Eltern', 'For parents', 'Para familias')}</a>
+    <a href="ausdrucken.html">{t('Zum Ausdrucken', 'Printables', 'Para imprimir')}</a>
+    <a href="neuigkeiten.html">{t('Neuigkeiten', 'News', 'Novedades')}</a>
     <a href="{start}#fragen">{t('Fragen', 'Questions', 'Preguntas')}</a>
-    <a href="{start}#haltung">{t('Unsere Haltung', 'What we believe', 'Nuestra postura')}</a>
     <a href="{start}#kontakt">{t('Kontakt', 'Contact', 'Contacto')}</a>
   </nav>
   <details class="menue"><summary>{t('Spiele', 'Games', 'Juegos')}</summary><div>
     <a href="pferdehof.html"><img src="{p}img/ic-pferdehof.webp" alt="">{t(*PF)}</a>
     <a href="schlaubergen.html"><img src="{p}img/ic-schlaubergen.webp" alt="">{t(*SB)}</a>
-    <a href="{start}#grosse"><img src="{p}img/ic-golemball.webp" alt="">{t('Spiele für Große', 'Games for grown-ups', 'Juegos para mayores')}</a>
+    <b>{t('Für Große', 'For grown-ups', 'Para mayores')}</b>
+    <a href="boxbert.html"><img src="{p}img/ic-boxbert.webp" alt="">Boxbert</a>
+    <a href="golemball.html"><img src="{p}img/ic-golemball.webp" alt="">Golemball</a>
+    <a href="kawumm.html"><img src="{p}img/ic-kawumm.webp" alt="">Kawumm!</a>
+    <a href="gassenfaeuste.html"><img src="{p}img/ic-gassenfaeuste.webp" alt="">Gassenfäuste</a>
+    <a class="nur" href="ausdrucken.html">{t('Zum Ausdrucken', 'Printables', 'Para imprimir')}</a>
+    <a class="nur" href="neuigkeiten.html">{t('Neuigkeiten', 'News', 'Novedades')}</a>
   </div></details>
   <nav class="sprachen" aria-label="{t('Sprache', 'Language', 'Idioma')}">''' + ''.join(
         f'<a href="{ziel(s)}" hreflang="{s}" lang="{s}" aria-label="{n}"' + (' aria-current="true"' if s == l else '') + f'>{s.upper()}</a>'
@@ -80,20 +97,23 @@ def seite(l, name, titel, text, inhalt, extra=''):
   <div>
     <div>
       <h2>{t('Fragen, Wünsche, Ideen?', 'Questions, wishes, ideas?', '¿Preguntas, deseos, ideas?')}</h2>
-      <p class="lauf">{t('Schreib uns, wir antworten persönlich. Folgt uns für Neues vom Hof und aus Schlaubergen.', 'Write to us, we reply personally. Follow us for news from the stables and from Schlaubergen.', 'Escríbenos, respondemos personalmente. Síguenos para saber novedades de los establos y de Schlaubergen.')}</p>
+      <p class="lauf">{t('Schreib uns, wir antworten persönlich.', 'Write to us, we reply personally.', 'Escríbenos, respondemos personalmente.')}{'' if name in KIND or grs else t(' Folgt uns für Neues vom Hof und aus Schlaubergen.', ' Follow us for news from the stables and from Schlaubergen.', ' Síguenos para saber novedades de los establos y de Schlaubergen.')}</p>
       <div class="reihe">
         <a class="btn blau" href="mailto:mawisys.games@gmail.com">mawisys.games@gmail.com</a>
-        <a class="btn rand" href="https://www.instagram.com/mawisys.games/">Instagram</a>
+{'' if name in KIND else '''        <a class="btn rand" href="https://www.instagram.com/mawisys.games/">Instagram</a>
         <a class="btn rand" href="https://www.youtube.com/@mawisysgames">YouTube</a>
-      </div>
+'''}      </div>
     </div>
     <nav aria-label="{t('Hilfe und Rechtliches', 'Help and legal', 'Ayuda y avisos legales')}">
-      <a href="hilfe.html">{t('Hilfe zu den Spielen', 'Help with the games', 'Ayuda con los juegos')}</a>
+      <a href="ausdrucken.html">{t('Zum Ausdrucken', 'Printables', 'Para imprimir')}</a>
+      <a href="neuigkeiten.html">{t('Neuigkeiten', 'News', 'Novedades')}</a>
+{f'''      <a href="unterstuetzen.html">{t('Entwickler unterstützen', 'Support the developer', 'Apoyar al desarrollador')}</a>
+''' if MITSPENDE else ''}      <a href="hilfe.html">{t('Hilfe zu den Spielen', 'Help with the games', 'Ayuda con los juegos')}</a>
       <a href="hilfe.html#impressum">{t('Impressum', 'Legal notice', 'Aviso legal')}</a>
       <a href="datenschutz.html">{t('Datenschutz', 'Privacy', 'Privacidad')}</a>
     </nav>
   </div>
-  <div class="band"><img src="{p}img/logo-schrift.webp" alt="MaWiSys Apps"><span>© 2026 MaWiSys</span><span>{t('Lernspiele, mit Liebe gemacht', 'Learning games, made with love', 'Juegos para aprender, hechos con cariño')}</span></div>
+  <div class="band"><img src="{p}img/logo-schrift.webp" alt="MaWiSys Apps"><span>© 2026 MaWiSys</span><span>{t('Spiele, mit Liebe gemacht', 'Games, made with love', 'Juegos hechos con cariño') if grs else t('Lernspiele, mit Liebe gemacht', 'Learning games, made with love', 'Juegos para aprender, hechos con cariño')}</span></div>
 </footer>
 <script src="{p}seite.js"></script>
 </body>
@@ -117,6 +137,23 @@ def fragen(liste): return '<div class="fragen">' + ''.join(f'<details><summary>{
 
 IC = {'aus': '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>', 'schild': '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/>',
       'schloss': '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', 'puls': '<path d="M3 12h4l2-6 4 12 2-6h6"/>'}
+
+def qr(l, k):
+    """QR-Codes zum Abfotografieren, nur auf breiten Bildschirmen mit Maus zu sehen (stil.css, .qr). Codes aus bau/qr.py."""
+    t = lambda *a: a[I[l]]; p = '' if l == 'de' else '../'
+    a = t('QR-Code zur Seite im App Store', 'QR code for the App Store page', 'Código QR de la App Store'); g = t('QR-Code zur Seite bei Google Play', 'QR code for the Google Play page', 'Código QR de Google Play')
+    c = f'<figure><img src="{p}img/qr/{k}-apple.svg" width="112" height="112" alt="{a}"><figcaption>iPhone, iPad</figcaption></figure>'
+    if (W / f'img/qr/{k}-google.svg').exists(): c += f'<figure><img src="{p}img/qr/{k}-google.svg" width="112" height="112" alt="{g}"><figcaption>Android</figcaption></figure>'
+    return f'<div class="qr">{c}<p>{t("Mit der Handykamera abfotografieren, dann öffnet sich die Store-Seite.", "Point your phone camera at the code to open the store page.", "Apunta con la cámara del móvil y se abre la página de la tienda.")}</p></div>'
+
+DRUCK = [('pflegeplan', ('Pflege-Plan', 'Care plan', 'Plan de cuidados'), ('Was braucht ein Pferd jeden Tag? Eine Woche zum Abhaken.', 'What does a horse need every day? One week to tick off.', '¿Qué necesita un caballo cada día? Una semana para marcar.'), 1),
+         ('ausmalbilder', ('Ausmalbilder', 'Colouring pages', 'Dibujos para colorear'), ('Hella und Fernanda auf dem Hof, in der Box und auf der Koppel.', 'Hella and Fernanda in the yard, in the box and in the paddock.', 'Hella y Fernanda en el patio, en la cuadra y en el prado.'), 6),
+         ('rechenblatt', ('Rechenblätter', 'Maths sheets', 'Fichas de cuentas'), ('Stufe 1 mit Ida bis 10, Stufe 2 mit Wasti bis 20 und mit Geld.', 'Level 1 with Ida up to 10, level 2 with Wasti up to 20 and with money.', 'Nivel 1 con Ida hasta 10, nivel 2 con Wasti hasta 20 y con dinero.'), 2),
+         ('tiere', ('Tiere zum Ausmalen', 'Animals to colour', 'Animales para colorear'), ('Ida an der Backstube und Wasti am Naschstand.', 'Ida at the bakery and Wasti at his Sweet Shop.', 'Ida en la panadería y Wasti en su puesto de dulces.'), 4),
+         ('figuren', ('Figuren zum Ausschneiden', 'Cut-out characters', 'Figuras para recortar'), ('Ida und Wasti in Farbe zum Aufstellen, dazu vier Plätze für eigene Tiere.', 'Ida and Wasti in colour to stand up, plus four spaces for your own animals.', 'Ida y Wasti en color para poner de pie y cuatro huecos para tus animales.'), 1)]
+def druckkarten(l, nur=None):
+    t = lambda *a: a[I[l]]; p = '' if l == 'de' else '../'
+    return '<div class="druck">' + ''.join(f'<a href="{p}druck/{l}/{n}.pdf"><img src="{p}img/{l}/druck-{n}.webp" width="496" height="702" alt="" loading="lazy"><span><b>{ti[I[l]]}</b><span>{x[I[l]]}</span><i>PDF, A4, {s} {t("Seite" if s == 1 else "Seiten", "page" if s == 1 else "pages", "página" if s == 1 else "páginas")}</i></span></a>' for n, ti, x, s in DRUCK if not nur or n in nur) + '</div>'
 
 # ---------------------------------------------------------------- Fragen für Eltern
 def alle_fragen(l):
@@ -156,7 +193,7 @@ def alle_fragen(l):
 def startseite(l):
     t = lambda *a: a[I[l]]; p = '' if l == 'de' else '../'
     kachel = lambda k, i, a, b: f'<div class="kachel {k}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{IC[i]}</svg><div><b>{a}</b><span>{b}</span></div></div>'
-    gross = lambda k, ic, n, x: f'<a href="{store(k, l)}"><img src="{p}img/{ic}.webp" alt=""><b>{n}</b><span>{x}</span></a>'
+    gross = lambda k, ic, n, x: f'<a href="{ic[3:]}.html"><img src="{p}img/{ic}.webp" alt=""><b>{n}</b><span>{x}</span></a>'
     ap = t('Im App Store', 'App Store', 'App Store'); go = t('Bei Google Play', 'Google Play', 'Google Play'); mehr = t('Mehr erfahren', 'Learn more', 'Más información')
     c = f'''<section id="start" class="titel breit">
   <div>
@@ -231,6 +268,11 @@ def startseite(l):
   </div>
 </div></section>
 
+<section id="ausdrucken" class="breit ab grund" style="padding-bottom:0">
+  <p class="ober">{t('Gratis für Eltern', 'Free for parents', 'Gratis para familias')}</p><h2>{t('Zum Ausdrucken, ganz ohne Bildschirm.', 'Printables, no screen needed.', 'Para imprimir, sin pantalla.')}</h2>
+  {druckkarten(l)}
+</section>
+
 <section id="haltung" class="breit ab"><div class="haltung">
   <div>
     <p class="ober">{t('Unsere Haltung', 'What we believe', 'Nuestra postura')}</p>
@@ -240,6 +282,7 @@ def startseite(l):
   <div style="margin:0 auto"><div class="ring"><img src="{p}img/logo.webp" alt=""><b>MaWiSys</b></div></div>
 </div></section>
 
+{spendenkarte(l)}
 <section id="grosse" class="gross"><div class="breit ab">
   <p class="ober">{t('Für Große', 'For grown-ups', 'Para mayores')}</p>
   <h2>{t('Knobeln und Action für Jugendliche und Erwachsene', 'Puzzles and action for teens and adults', 'Ingenio y acción para jóvenes y adultos')}</h2>
@@ -280,6 +323,7 @@ def pferdehof(l):
     <p class="lauf">{t('Sechs Pferde, ein Hof und jeden Tag etwas zu tun. Dein Kind füttert, tränkt, kratzt Hufe aus, wäscht und striegelt. Jeder Handgriff wird vorgesprochen und mit einer Hand gezeigt.', 'Six horses, one farm and something to do every day. Your child feeds, waters, picks out hooves, washes and grooms. Every step is spoken and shown by a hand.', 'Seis caballos, una granja y algo que hacer cada día. Tu hijo les da de comer y de beber, limpia los cascos, lava y cepilla. Cada paso se explica con voz y lo muestra una mano.')}</p>
     <div class="ziel"><b>{t('Lernziel', 'Learning goal', 'Objetivo')}</b><p>{t('Verantwortung für ein Tier übernehmen und wissen, was ein Pferd jeden Tag braucht.', 'Taking responsibility for an animal and knowing what a horse needs every day.', 'Hacerse responsable de un animal y saber qué necesita un caballo cada día.')}</p></div>
     <div class="reihe"><a class="btn dunkel" href="{store('pf', l)}">{t('Im App Store', 'App Store', 'App Store')}</a><a class="btn rand" href="{GP}">{t('Bei Google Play', 'Google Play', 'Google Play')}</a></div>
+    {qr(l, 'pf')}
   </div>
   <div class="schau p">{film(l)}</div>
 </section>
@@ -300,6 +344,7 @@ def pferdehof(l):
   </div>
   <div class="feld c bald" style="margin-top:24px"><h3>{t('Bald im Spiel', 'Coming soon', 'Próximamente')}</h3><p>{t('Daran arbeiten wir gerade. Das ist noch nicht im Spiel:', 'We are working on this. It is not in the game yet:', 'Estamos trabajando en ello. Todavía no está en el juego:')}</p><ul class="liste">{''.join(f'<li>{x}</li>' for x in t(['Kutsche fahren, mit Anspannen', 'Zähne putzen und pflegen beim Pferd', 'Fragerunden rund ums Pferd', 'Das Pferd satteln und durch den Stall hinausführen'], ['Driving a carriage, including harnessing', 'Looking after a horse’s teeth', 'Question rounds all about horses', 'Saddling the horse and leading it out through the stable'], ['Conducir un carruaje y enganchar el caballo', 'Cuidar los dientes del caballo', 'Rondas de preguntas sobre caballos', 'Ensillar el caballo y sacarlo del establo']))}</ul></div>
 </div></section>
+<section class="breit ab grund" style="padding-bottom:0"><p class="ober">{t('Gratis für Eltern', 'Free for parents', 'Gratis para familias')}</p><h2>{t('Pferde zum Ausdrucken', 'Horses to print', 'Caballos para imprimir')}</h2>{druckkarten(l, ('pflegeplan', 'ausmalbilder'))}</section>
 <section class="breit ab grund"><h2>{t('Fragen von Eltern', 'Questions from parents', 'Preguntas de las familias')}</h2>{fragen(alle_fragen(l))}</section>'''
     seite(l, 'pferdehof.html', t(*PF) + ' – MaWiSys', t('Pferde pflegen, ausreiten und voltigieren: ein ruhiges Spiel für Kinder von 4 bis 8 Jahren. Ohne Werbung, ohne Abo.', 'Caring for horses, riding and vaulting: a calm game for children aged 4 to 8. No ads, no subscription.', 'Cuidar caballos, pasear y hacer volteo: un juego tranquilo para niños de 4 a 8 años. Sin anuncios ni suscripción.'), c)
 
@@ -335,6 +380,7 @@ def schlaubergen(l):
     <p class="lauf">{t('Ein Dorf mit 18 Häusern und Plätzen, und in jedem steckt ein eigenes Lernspiel. Dein Kind zählt Brezen, liest die Uhr, teilt Taschengeld ein und lernt Erste Hilfe. Die Aufgaben werden vorgelesen und passen sich von selbst an.', 'A village with 18 houses and places, each with its own learning game. Your child counts pretzels, tells the time, plans pocket money and learns first aid. The tasks are read aloud and adapt by themselves.', 'Un pueblo con 18 casas y lugares, y en cada uno hay un juego distinto. Tu hijo cuenta pretzels, lee la hora, organiza la paga y aprende primeros auxilios. Las tareas se leen en voz alta y se adaptan solas.')}</p>
     <div class="ziel"><b>{t('Lernziel', 'Learning goal', 'Objetivo')}</b><p>{t('Sicher zählen und rechnen und mit Geld umgehen. Fehler werden freundlich erklärt, nie bestraft.', 'Counting and calculating with confidence and handling money. Mistakes are explained kindly, never punished.', 'Contar y calcular con seguridad y manejar dinero. Los errores se explican con cariño, nunca se castigan.')}</p></div>
     <div class="reihe"><a class="btn dunkel" href="{store('sb', l)}">{t('Im App Store', 'App Store', 'App Store')}</a></div>
+    {qr(l, 'sb')}
   </div>
   <div class="schau s">{bild(l, 'sb-dorf', gal[0][1][I[l]], faul=False)}</div>
 </section>
@@ -355,8 +401,140 @@ def schlaubergen(l):
   </div>
   <div class="feld c bald" style="margin-top:24px"><h3>{t('Bald im Spiel', 'Coming soon', 'Próximamente')}</h3><p>{t('Daran arbeiten wir gerade. Das ist noch nicht im Spiel:', 'We are working on this. It is not in the game yet:', 'Estamos trabajando en ello. Todavía no está en el juego:')}</p><ul class="liste"><li>{t('Ein Restaurant, in dem Kinder Tischmanieren üben', 'A restaurant where children practise table manners', 'Un restaurante donde practicar buenos modales en la mesa')}</li></ul></div>
 </div></section>
+<section class="breit ab grund" style="padding-bottom:0"><p class="ober">{t('Gratis für Eltern', 'Free for parents', 'Gratis para familias')}</p><h2>{t('Rechnen, malen, basteln', 'Maths, colouring, crafts', 'Cuentas, dibujos y manualidades')}</h2>{druckkarten(l, ('rechenblatt', 'tiere', 'figuren'))}</section>
 <section class="breit ab grund"><h2>{t('Fragen von Eltern', 'Questions from parents', 'Preguntas de las familias')}</h2>{fragen(alle_fragen(l))}</section>'''
     seite(l, 'schlaubergen.html', t(*SB) + ' – MaWiSys', t('Zählen, rechnen, Uhr lesen und mit Geld umgehen: ein Dorf voller Lernspiele für Kinder von 4 bis 8 Jahren. Ohne Werbung, ohne Abo.', 'Counting, maths, telling the time and handling money: a village full of learning games for children aged 4 to 8. No ads, no subscription.', 'Contar, calcular, leer la hora y manejar dinero: un pueblo lleno de juegos para niños de 4 a 8 años. Sin anuncios ni suscripción.'), c)
+
+# ---------------------------------------------------------------- Spiele für Große
+# Altersfreigabe: nachgesehen in der Google Play Console am 29.12.2026 (USK, PEGI). Bilder: bau/spielbilder.py
+GR = {
+ 'kw': dict(datei='kawumm', name=('Kawumm! Bomben-Labyrinth', 'Kawumm! Bomb &amp; Maze Game', 'Kawumm! Laberinto de bombas'), usk=6, pegi=7, quer=0,
+   fuer=('Für Jugendliche und Erwachsene', 'For teens and adults', 'Para jóvenes y adultos'),
+   text=('Leg Bomben, spreng Kisten und sei der letzte Roboter auf dem Feld. 100 Level in 10 Welten warten, am Ende jeder Welt ein Boss mit Krone. Wer mag, tritt im freien Spiel gegen drei Roboter an.',
+         'Place bombs, blow up crates and be the last robot standing. There are 100 levels in 10 worlds, each ending with a boss wearing a crown. If you like, take on three robots in free play.',
+         'Pon bombas, vuela cajas y sé el último robot en pie. Te esperan 100 niveles en 10 mundos, con un jefe con corona al final de cada uno. Y en el juego libre te enfrentas a tres robots.'),
+   geld=('Alle 100 Level sind kostenlos. Werbevideos gibt es nur, wenn du selbst eines für Münzen startest. Münzen und ein Münzverdoppler lassen sich kaufen, ohne Abo.', 'All 100 levels are free. There are video ads only when you start one for coins yourself. Coins and a coin doubler can be bought, no subscription.', 'Los 100 niveles son gratis. Solo hay anuncios en vídeo si tú inicias uno para conseguir monedas. Se pueden comprar monedas y un duplicador, sin suscripción.'),
+   bild=[('Explosionen im Bomben-Labyrinth', 'Explosions in the bomb maze', 'Explosiones en el laberinto'), ('Kampf gegen einen Boss mit Krone', 'Fighting a boss with a crown', 'Combate contra un jefe con corona'), ('Die Neon-Stadt, eine der zehn Welten', 'Neon City, one of the ten worlds', 'La ciudad de neón, uno de los diez mundos'), ('Bonusrunde mit Münzregen', 'Bonus round with coin rain', 'Ronda extra con lluvia de monedas'), ('Levelkarte mit drei Sternen je Level', 'Level map with three stars per level', 'Mapa de niveles con tres estrellas por nivel')]),
+ 'bo': dict(datei='boxbert', name=('Boxbert: Kisten-Rätsel', 'Boxbert: Box Logic Puzzle', 'Boxbert: Puzzle de lógica'), usk=0, pegi=3, quer=0,
+   fuer=('Zum Knobeln für alle', 'Brain teasers for everyone', 'Para pensar, para todos'),
+   text=('Boxbert ist ein Gabelstapler mit Köpfchen: Er schiebt jede Kiste auf ihre Markierung, ziehen kann er nicht. Los geht es mit 120 lösbaren Rätseln, alle 14 Tage kommen zehn neue dazu. Mit dem Level-Editor baust du eigene Rätsel und teilst sie als Code.',
+         'Boxbert is a forklift with brains: he pushes every crate onto its marker, but he can’t pull. It starts with 120 solvable puzzles, and ten new ones arrive every 14 days. In the level editor you build your own puzzles and share them as a code.',
+         'Boxbert es una carretilla con cabeza: empuja cada caja hasta su marca, pero no puede tirar de ellas. Empieza con 120 puzles con solución y cada 14 días llegan diez nuevos. En el editor creas tus propios puzles y los compartes con un código.'),
+   geld=('36 Level sind kostenlos. Weitere Hallen gibt es einzeln oder im Komplettpaket, ohne Abo. Boxbert ist ohne Werbung und erfasst keine Daten.', '36 levels are free. More halls are available individually or as a complete bundle, no subscription. Boxbert has no ads and collects no data.', '36 niveles son gratis. Hay más naves por separado o en un paquete completo, sin suscripción. Boxbert no tiene anuncios ni recopila datos.'),
+   bild=[('Kisten schieben am Hafen', 'Pushing crates at the harbour', 'Empujar cajas en el puerto'), ('Ein Rätsel in der Lagerhalle', 'A puzzle in the warehouse', 'Un puzle en el almacén'), ('Der Golfplatz mit Wasser und Bunkern', 'The golf course with water and bunkers', 'El campo de golf con agua y búnkeres'), ('Hilde und Boxbert erzählen eine Geschichte', 'Hilde and Boxbert tell a story', 'Hilde y Boxbert cuentan una historia'), ('Eigene Level bauen im Editor', 'Building your own levels in the editor', 'Crear niveles propios en el editor')]),
+ 'go': dict(datei='golemball', name=('Golemball: Retro Ballspiel', 'Golemball: Brick Breaker', 'Golemball: Juego de bolas'), usk=6, pegi=3, quer=0,
+   fuer=('Retro-Spaß für Groß und Klein', 'Retro fun for all ages', 'Diversión retro para grandes y pequeños'),
+   text=('Lenk die Planke mit dem Finger, schick den Ball gegen die Mauer und räum Level für Level ab. 210 Level in vier Welten, jedes mit eigenem Bild aus Ziegeln. Am Ende jeder Welt wartet ein Golem mit Ziegelrüstung.',
+         'Steer the paddle with your finger, send the ball into the wall and clear level after level. There are 210 levels in four worlds, each one a picture made of bricks. A golem in brick armour waits at the end of every world.',
+         'Mueve la pala con el dedo, lanza la bola contra el muro y despeja nivel tras nivel. Hay 210 niveles en cuatro mundos, cada uno con su dibujo de ladrillos. Al final de cada mundo espera un gólem con armadura de ladrillos.'),
+   geld=('Die ersten 10 Level sind kostenlos, die Vollversion kaufst du einmalig, ohne Abo. Werbevideos gibt es nur, wenn du selbst eines für eine Belohnung startest.', 'The first 10 levels are free; you buy the full version once, no subscription. There are video ads only when you start one for a reward yourself.', 'Los 10 primeros niveles son gratis; la versión completa se compra una sola vez, sin suscripción. Solo hay anuncios en vídeo si tú inicias uno a cambio de una recompensa.'),
+   bild=[('Kampf gegen den ersten Golem', 'Fighting the first golem', 'Combate contra el primer gólem'), ('Eine Pyramide aus Ziegeln', 'A pyramid made of bricks', 'Una pirámide de ladrillos'), ('Die Unterwelt, eine der vier Welten', 'The Underworld, one of the four worlds', 'El inframundo, uno de los cuatro mundos'), ('Bonusrunde mit Brockis Rad', 'Bonus round with Brocki’s wheel', 'Ronda extra con la ruleta de Brocki'), ('Duell gegen Brocki', 'Duel against Brocki', 'Duelo contra Brocki')]),
+ 'ga': dict(datei='gassenfaeuste', name=('Gassenfäuste: Kampfspiel', 'Gassenfäuste: Fighting Game', 'Gassenfäuste: Juego de peleas'), usk=12, pegi=7, quer=1,
+   fuer=('Für Jugendliche und Erwachsene, kein Kinderspiel', 'For teens and adults, not a children’s game', 'Para jóvenes y adultos, no es un juego infantil'),
+   text=('Die Stahlhunde haben eure Boxhalle zerlegt, jetzt holt ihr sie euch: vom Hafen bis in die letzte U-Bahn. Zwölf Kämpfer mit eigenem Stil, fünf Missionen und fünf Bosse, im Stil alter Spielautomaten. Allein oder zu zweit an einem Gerät. Enthält Comic-Gewalt.',
+         'The Steel Dogs trashed your boxing gym, now you take the fight to them: from the harbour to the last train of the night. Twelve fighters with their own style, five missions and five bosses, in the spirit of old arcade machines. Solo or for two on one device. Contains cartoon violence.',
+         'Los Steel Dogs han destrozado vuestro gimnasio y ahora os toca a vosotros: del puerto al último metro de la noche. Doce luchadores con su propio estilo, cinco misiones y cinco jefes, al estilo de las viejas máquinas arcade. Solo o entre dos en un dispositivo. Contiene violencia de cómic.'),
+   geld=('Mission 1 ist kostenlos, die Vollversion kaufst du einmalig, ohne Abo. Ohne Kauf kannst du nach einem K. o. freiwillig ein Werbevideo ansehen und weiterkämpfen. Ein Kostüm-Paket gibt es extra.', 'Mission 1 is free; you buy the full version once, no subscription. Without a purchase you can choose to watch a video ad after a knockout and keep fighting. A costume pack is sold separately.', 'La misión 1 es gratis; la versión completa se compra una sola vez, sin suscripción. Sin comprar, puedes ver voluntariamente un anuncio en vídeo tras un KO y seguir luchando. Hay un paquete de trajes aparte.'),
+   bild=[('Kampf am Hafen bei Sonnenuntergang', 'Fight at the harbour at sunset', 'Pelea en el puerto al atardecer'), ('Mission im Stadion', 'Mission in the stadium', 'Misión en el estadio'), ('Zu zweit an einem Gerät', 'Two players on one device', 'Dos jugadores en un dispositivo'), ('Kampf in der U-Bahn-Station', 'Fight in the underground station', 'Pelea en la estación de metro'), ('Das Titelbild', 'The title screen', 'La pantalla de título')]),
+}
+def grosses(l, k):
+    t = lambda *a: a[I[l]]; p = '' if l == 'de' else '../'; g = GR[k]; x = lambda n: g[n][I[l]]
+    def im(n, faul=True):
+        from PIL import Image
+        w, h = Image.open(W / f'img/{l}/{k}-{n}.webp').size
+        return f'<img src="{p}img/{l}/{k}-{n}.webp" width="{w}" height="{h}" alt="{html.escape(g["bild"][n-1][I[l]])}"' + (' loading="lazy"' if faul else '') + '>'
+    alter = t('Freigabe bei Google Play: USK ' + ('0' if g['usk'] == 0 else f'ab {g["usk"]}'), f'Google Play rating: PEGI {g["pegi"]}', f'Clasificación en Google Play: PEGI {g["pegi"]}')
+    c = f"""<div class="buehne2"><p class="brot breit"><a href="index.html#grosse">← {t('Alle Spiele', 'All games', 'Todos los juegos')}</a></p>
+<section class="spieltitel breit">
+  <div>
+    <div class="app"><img src="{p}img/ic-{g['datei']}.webp" alt=""><span>{x('fuer')}<br>{alter}</span></div>
+    <h1>{x('name')}</h1>
+    <p class="lauf">{x('text')}</p>
+    <div class="reihe"><a class="btn gelb" href="{store(k, l)}">{t('Im App Store', 'App Store', 'App Store')}</a><a class="btn hell" href="{GOO % g['datei']}">{t('Bei Google Play', 'Google Play', 'Google Play')}</a></div>
+    {qr(l, k)}
+  </div>
+  <div class="gb{' quer' if g['quer'] else ''}">{im(1, False)}</div>
+</section></div>
+<section class="weiss"><div class="breit ab">
+  <p class="ober">{t('Bilder aus dem Spiel', 'Pictures from the game', 'Imágenes del juego')}</p><h2>{t('So sieht es aus', 'What it looks like', 'Así es el juego')}</h2>
+  <div class="galerie hoch{' quer' if g['quer'] else ''}" tabindex="0" role="group" aria-label="{t('Bilder, zum Wischen', 'Pictures, swipe', 'Imágenes, desliza')}">{''.join(f'<figure>{im(n)}<figcaption>{g["bild"][n-1][I[l]]}</figcaption></figure>' for n in range(2, 6))}</div>
+  <p class="klein">{t('Echte Bilder aus dem Spiel, auf Handy und iPad.', 'Real pictures from the game, on phone and iPad.', 'Imágenes reales del juego, en móvil y iPad.')}</p>
+</div></section>
+<section class="breit ab grund"><div class="zwei" style="margin-top:0">
+  <div class="feld a"><h3>{t('Was kostet es?', 'What does it cost?', '¿Cuánto cuesta?')}</h3><p>{x('geld')}</p></div>
+  <div class="feld b"><h3>{t('Gut zu wissen', 'Good to know', 'Bueno saberlo')}</h3><p>{t('Läuft auf iPhone, iPad, Android-Handys und Android-Tablets, auch ohne Internet und ohne Konto. Sprachen: Deutsch, Englisch und Spanisch.', 'Runs on iPhone, iPad, Android phones and Android tablets, also without internet and without an account. Languages: English, German and Spanish.', 'Funciona en iPhone, iPad, móviles y tabletas Android, también sin internet y sin cuenta. Idiomas: español, inglés y alemán.')}</p><p><a href="hilfe.html#{g['datei']}">{t('Hilfe zum Spiel', 'Help with the game', 'Ayuda con el juego')}</a> · <a href="datenschutz.html#{g['datei']}">{t('Datenschutz', 'Privacy', 'Privacidad')}</a> · <a href="neuigkeiten.html#{g['datei']}">{t('Neuigkeiten', 'News', 'Novedades')}</a></p></div>
+</div></section>"""
+    satz = re.match(r'.*?[.](?= |$)', x('text'))[0]
+    seite(l, g['datei'] + '.html', x('name') + ' – MaWiSys', satz + ' ' + t('Für Handy und Tablet, auch offline.', 'For phone and tablet, offline too.', 'Para móvil y tableta, también sin conexión.'), c)
+
+# ---------------------------------------------------------------- Zum Ausdrucken
+def ausdrucken(l):
+    t = lambda *a: a[I[l]]
+    ab = lambda o, h, x, n, k: f'<section class="{k}"><div class="breit ab"><p class="ober">{o}</p><h2>{h}</h2><p class="lauf" style="margin-top:14px;max-width:720px">{x}</p>{druckkarten(l, n)}</div></section>'
+    c = f"""<p class="brot breit"><a href="index.html">← {t('Startseite', 'Home', 'Inicio')}</a></p>
+<section class="breit" style="padding-top:26px;padding-bottom:50px">
+  <p class="schild">{t('Gratis für Eltern', 'Free for parents', 'Gratis para familias')}</p>
+  <h1>{t('Zum Ausdrucken', 'Printables', 'Para imprimir')}</h1>
+  <p class="lauf" style="margin-top:18px;font-size:20px;max-width:720px">{t('Etwas für den Küchentisch: Pferde und Tiere ausmalen, einen Pflege-Plan abhaken, rechnen und Figuren basteln. Ohne Anmeldung, auf A4 und bis auf die Figuren in Schwarz-Weiß, damit es wenig Tinte braucht.', 'Something for the kitchen table: colour in horses and animals, tick off a care plan, do sums and make characters. No sign-up, on A4 and, apart from the characters, in black and white to save ink.', 'Algo para la mesa de la cocina: colorear caballos y animales, marcar un plan de cuidados, hacer cuentas y recortar figuras. Sin registro, en A4 y, salvo las figuras, en blanco y negro para gastar poca tinta.')}</p>
+</section>
+{ab(t(*PF), t('Rund ums Pferd', 'All about horses', 'Todo sobre caballos'), t('Der Plan zeigt, was ein Pferd jeden Tag braucht. Auf den Ausmalbildern sind Hella und Fernanda an Orten aus dem Spiel zu sehen.', 'The plan shows what a horse needs every day. The colouring pages show Hella and Fernanda in places from the game.', 'El plan muestra lo que un caballo necesita cada día. Los dibujos muestran a Hella y Fernanda en lugares del juego.'), ('pflegeplan', 'ausmalbilder'), 'weiss')}
+{ab('Schlaubergen', t('Rechnen, malen, basteln', 'Maths, colouring, crafts', 'Cuentas, dibujos y manualidades'), t('Die Rechenblätter haben zwei Stufen: Ida zählt und rechnet bis 10, Wasti bis 20 und mit Geld. Dazu gibt es beide zum Ausmalen und in Farbe zum Ausschneiden.', 'The maths sheets have two levels: Ida counts and calculates up to 10, Wasti up to 20 and with money. Both are also there to colour in, and in colour to cut out.', 'Las fichas tienen dos niveles: Ida cuenta y calcula hasta 10; Wasti, hasta 20 y con dinero. Además, los dos para colorear y, en color, para recortar.'), ('rechenblatt', 'tiere', 'figuren'), 'grund')}
+<section class="breit" style="padding-bottom:20px"><p class="klein">{t('Zuhause, in Kita und Schule dürft ihr alles kostenlos ausdrucken, kopieren und weitergeben. Bitte nicht verkaufen.', 'At home, in nursery and at school you may print, copy and share everything for free. Please don’t sell it.', 'En casa, en la guardería y en el colegio podéis imprimir, copiar y compartir todo gratis. Por favor, no lo vendáis.')}</p></section>
+{spendenkarte(l)}"""
+    seite(l, 'ausdrucken.html', t('Zum Ausdrucken: Pferde und Rechnen – MaWiSys', 'Printables: horses and maths – MaWiSys', 'Para imprimir: caballos y cuentas – MaWiSys'), t('Kostenlose Vorlagen für Kinder: Ausmalbilder, Figuren zum Ausschneiden, Pflege-Plan fürs Pferd und Rechenblätter bis 20. Ohne Anmeldung.', 'Free printables for children: colouring pages, cut-out characters, a horse care plan and maths sheets up to 20. No sign-up.', 'Fichas gratis para niños: dibujos para colorear, figuras para recortar, plan de cuidados del caballo y cuentas hasta 20. Sin registro.'), c)
+
+# ---------------------------------------------------------------- Entwickler unterstützen (freiwillig, nur für Erwachsene)
+HERZ = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 21C5 15 2 11 2 7.500A5 5 0 0 1 12 6a5 5 0 0 1 10 1.500C22 11 19 15 12 21z"/></svg>'
+def spendenkarte(l):
+    if not MITSPENDE: return ''
+    t = lambda *a: a[I[l]]
+    return f'''<section class="breit" style="padding-top:20px;padding-bottom:50px"><div class="spende"><div><p class="ober">{t('Für Eltern', 'For parents', 'Para familias')}</p><h2>{t('Gefällt euch, was wir machen?', 'Do you like what we make?', '¿Os gusta lo que hacemos?')}</h2><p class="lauf">{t('Die Vorlagen sind und bleiben kostenlos. Wer möchte, kann den Entwickler freiwillig unterstützen.', 'The printables are free and stay free. If you like, you can support the developer voluntarily.', 'Las fichas son y seguirán siendo gratis. Quien quiera puede apoyar al desarrollador de forma voluntaria.')}</p></div><a class="btn dunkel" href="unterstuetzen.html">{HERZ}{t('Spende für den Entwickler', 'Donate to the developer', 'Donar al desarrollador')}</a></div></section>'''
+def unterstuetzen(l):
+    ziel = W / 'unterstuetzen.html' if l == 'de' else W / l / 'unterstuetzen.html'
+    if not MITSPENDE: ziel.unlink(missing_ok=True); return
+    t = lambda *a: a[I[l]]
+    knopf = f'<a class="btn gelb" href="{SPENDE}" rel="noopener">{HERZ}{t("Mit PayPal spenden", "Donate with PayPal", "Donar con PayPal")}</a>' if SPENDE else f'<span class="btn gelb">{HERZ}{t("Mit PayPal spenden", "Donate with PayPal", "Donar con PayPal")}</span><p class="klein">{t("Vorschau: Der Bezahl-Link fehlt noch.", "Preview: the payment link is still missing.", "Vista previa: falta el enlace de pago.")}</p>'
+    feld = lambda k, h, x: f'<div class="feld {k}"><h3>{h}</h3><p>{x}</p></div>'
+    c = f'''<p class="brot breit"><a href="index.html">← {t('Startseite', 'Home', 'Inicio')}</a></p>
+<section class="breit" style="padding-top:26px;padding-bottom:40px">
+  <p class="schild">{t('Nur für Erwachsene', 'For adults only', 'Solo para adultos')}</p>
+  <h1>{t('Spende für den Entwickler', 'Donate to the developer', 'Donar al desarrollador')}</h1>
+  <p class="lauf" style="margin-top:18px;font-size:20px;max-width:720px">{t('Hinter MaWiSys steht ein einzelner Entwickler: Marco aus Augsburg. Wenn euch die Spiele oder die Vorlagen zum Ausdrucken gefallen, könnt ihr seine Arbeit freiwillig unterstützen. Den Betrag bestimmt ihr selbst.', 'Behind MaWiSys is a single developer: Marco from Augsburg, Germany. If you like the games or the printables, you can support his work voluntarily. You choose the amount.', 'Detrás de MaWiSys hay un solo desarrollador: Marco, de Augsburgo (Alemania). Si os gustan los juegos o las fichas para imprimir, podéis apoyar su trabajo de forma voluntaria. La cantidad la decidís vosotros.')}</p>
+  <div style="margin-top:28px">{knopf}</div>
+</section>
+<section class="weiss"><div class="breit ab"><h2>{t('Gut zu wissen', 'Good to know', 'Conviene saber')}</h2><div class="drei">
+{feld('a', t('Ganz freiwillig', 'Entirely voluntary', 'Totalmente voluntario'), t('Alle Vorlagen auf dieser Seite bleiben kostenlos, auch ohne Spende. In den Spielen ändert sich durch eine Spende nichts, sie schaltet auch keine Vollversion frei.', 'All printables on this site stay free, with or without a donation. A donation changes nothing in the games and does not unlock a full version.', 'Todas las fichas de esta página siguen siendo gratis, con o sin donación. Una donación no cambia nada en los juegos ni desbloquea la versión completa.'))}
+{feld('b', t('Keine Spendenquittung', 'No tax receipt', 'Sin certificado fiscal'), t('MaWiSys ist kein gemeinnütziger Verein. Die Unterstützung geht direkt an den Entwickler und lässt sich nicht von der Steuer absetzen.', 'MaWiSys is not a charity. Your support goes directly to the developer and is not tax-deductible.', 'MaWiSys no es una entidad benéfica. El apoyo va directamente al desarrollador y no desgrava.'))}
+{feld('c', t('So läuft es ab', 'How it works', 'Cómo funciona'), t('Der Knopf öffnet die Seite von PayPal, bezahlt wird dort. Es gilt die Datenschutzerklärung von PayPal. Bitte liebe Kinder: Das ist nur etwas für Erwachsene.', 'The button opens the PayPal website and you pay there. PayPal’s privacy policy applies. Dear children: this is only for grown-ups.', 'El botón abre la página de PayPal y el pago se hace allí. Se aplica la política de privacidad de PayPal. Queridos niños: esto es solo para mayores.'))}
+</div></div></section>'''
+    seite(l, 'unterstuetzen.html', t('Spende für den Entwickler – MaWiSys', 'Donate to the developer – MaWiSys', 'Donar al desarrollador – MaWiSys'), t('Die Arbeit an den Spielen und Druckvorlagen von MaWiSys freiwillig unterstützen.', 'Voluntarily support the work on the MaWiSys games and printables.', 'Apoya de forma voluntaria el trabajo en los juegos y las fichas de MaWiSys.'), c)
+
+# ---------------------------------------------------------------- Neuigkeiten
+# Nur Versionen eintragen, die im Store live sind. Neueste zuerst. (Version, wo, (de, en, es))
+DEZ = ('Dezember 2026', 'December 2026', 'Diciembre de 2026')
+NEU = [
+ ('pferdehof', 'pferdehof', PF, [
+   ('2.3.3', 'a', ('Die Hindernisse und Satteldecken sind neu gestaltet, im Winter liegt Schnee darauf. Beim Turnier tragen die Pferde festliche Zöpfe. Alles passt besser auf kleine Handys und große Tablets.', 'The jumps and saddle pads have a new look, with snow on the jumps in winter. Horses wear festive braids at the show. Everything fits better on small phones and large tablets.', 'Los obstáculos y los sudaderos tienen un nuevo aspecto, con nieve en los obstáculos en invierno. En el concurso, los caballos lucen trenzas festivas. Todo se adapta mejor a móviles pequeños y tabletas grandes.')),
+   ('2.3.2', 'ag', ('Die Reiterkinder sind jetzt richtig gemalt, mit Gesicht, Reitjacke, Stiefeln und sechs Frisuren. Die Pferde gehen, traben und galoppieren viel natürlicher.', 'The riders are now fully painted, with a face, riding jacket, boots and six hairstyles. The horses walk, trot and canter much more naturally.', 'Los jinetes ahora están pintados de verdad, con cara, chaqueta, botas y seis peinados. Los caballos van al paso, al trote y al galope con mucha más naturalidad.')),
+   ('2.3.1', 'ag', ('Text und Stimme lassen sich getrennt einstellen, zum Beispiel deutscher Text mit spanischer Stimme. Jedes Pferd begrüßt dich einmal am Tag auf seine eigene Art.', 'Text and voice can be set separately, for example English text with a Spanish voice. Each horse greets you once a day in its own way.', 'El texto y la voz se ajustan por separado, por ejemplo texto en español con voz en inglés. Cada caballo te saluda una vez al día a su manera.'))]),
+ ('schlaubergen', 'schlaubergen', ('Schlaubergen',) * 3, [
+   ('1.7.0', 'a', ('Die Tiere bewegen beim Sprechen den Mund und blinzeln auch in ihren Häusern. An der Hotelrezeption begrüßt dich ein neu gemaltes Alpaka. Ein Lautsprecher-Knopf schaltet den Ton auf jeder Seite aus und an.', 'The animals move their mouths when they talk and blink inside their houses too. A newly painted alpaca welcomes you at the hotel. A speaker button turns the sound off and on on every screen.', 'Los animales mueven la boca al hablar y también parpadean en sus casas. En el hotel te recibe una alpaca recién dibujada. Un botón de altavoz apaga y enciende el sonido en cada pantalla.')),
+   ('1.6.2', 'a', ('Neu im Elternbereich: der Lernstand zeigt, was dein Kind schon gut kann und was es noch übt. Wastis Naschstand ist jetzt für alle kostenlos.', 'New in the parents’ area: the learning report shows what your child already does well and what still needs practice. Wasti’s Sweet Shop is now free for everyone.', 'Novedad en el área para padres: el progreso muestra lo que tu hijo ya domina y lo que aún practica. El puesto de dulces de Wasti ahora es gratis para todos.')),
+   ('1.6.0', 'a', ('Die Eisbahn ist da: Läufer zählen, Paare bilden, Runden ausrechnen und aufeinander achten. Im Winter ist das ganze Dorf verschneit.', 'The ice rink is here: count skaters, make pairs, work out laps and look out for each other. In winter the whole village is covered in snow.', 'Llega la pista de hielo: contar patinadores, formar parejas, calcular vueltas y cuidar de los demás. En invierno todo el pueblo está nevado.'))]),
+ ('kawumm', 'kawumm', ('Kawumm!',) * 3, [('1.1.0', 'a', ('Jetzt auch für das iPad, mit größeren Anzeigen und Knöpfen. Kettenreaktionen werden angezeigt. Neues App-Symbol.', 'Now available for iPad, with larger displays and buttons. Chain reactions get a callout. New app icon.', 'Ahora también para iPad, con indicadores y botones más grandes. Se muestran las reacciones en cadena. Nuevo icono.'))]),
+ ('boxbert', 'boxbert', ('Boxbert',) * 3, [('1.1.0', 'a', ('Jetzt auch für das iPad, mit größerer Schrift, größeren Knöpfen und größerem Spielfeld.', 'Now available for iPad, with larger text, buttons and playing field.', 'Ahora también para iPad, con texto, botones y tablero más grandes.'))]),
+ ('golemball', 'golemball', ('Golemball',) * 3, [('1.0.1', 'a', ('Neues App-Symbol und neues Startbild.', 'New app icon and new launch screen.', 'Nuevo icono y nueva pantalla de inicio.'))]),
+ ('gassenfaeuste', 'gassenfaeuste', ('Gassenfäuste',) * 3, [('1.1.0', 'a', ('Jetzt auch für das iPad, mit voller Bildbreite. Neues App-Symbol. Das Bildschirmwackeln beachtet die Einstellung „Bewegung reduzieren“.', 'Now available for iPad, using the full screen width. New app icon. Screen shake respects the Reduce Motion setting.', 'Ahora también para iPad, a pantalla completa. Nuevo icono. El temblor de pantalla respeta el ajuste «Reducir movimiento».'))]),
+]
+def neuigkeiten(l):
+    t = lambda *a: a[I[l]]; p = '' if l == 'de' else '../'
+    WO = {'a': 'App Store', 'ag': t('App Store und Google Play', 'App Store and Google Play', 'App Store y Google Play')}
+    def block(d, ic, n, v): return f'<section id="{d}" class="neu"><div class="app"><img src="{p}img/ic-{ic}.webp" alt=""><div><h2>{n[I[l]]}</h2><a href="{d}.html">{t("Zum Spiel", "About the game", "Ver el juego")}</a></div></div><ol>' + ''.join(f'<li><h3>Version {a}</h3>'.replace('Version', t('Version', 'Version', 'Versión')) + f'<small>{WO[w]} · {DEZ[I[l]]}</small><p>{x[I[l]]}</p></li>' for a, w, x in v) + '</ol></section>'
+    c = f"""<p class="brot breit"><a href="index.html">← {t('Startseite', 'Home', 'Inicio')}</a></p>
+<section class="breit" style="padding-top:26px;padding-bottom:40px"><h1>{t('Neuigkeiten', 'News', 'Novedades')}</h1><p class="lauf" style="margin-top:16px;font-size:20px;max-width:720px">{t('Was in den letzten Updates dazugekommen ist. Hier steht nur, was ihr schon laden könnt.', 'What the latest updates brought. Only things you can already download are listed here.', 'Lo que han traído las últimas actualizaciones. Aquí solo aparece lo que ya se puede descargar.')}</p></section>
+<div class="breit neues">{''.join(block(*x) for x in NEU)}
+<p class="klein">{t('Bei Google Play haben die Spiele teils andere Versionsnummern, und Updates kommen dort manchmal etwas später an.', 'On Google Play some games have different version numbers, and updates sometimes arrive there a little later.', 'En Google Play algunos juegos tienen otros números de versión y las actualizaciones a veces llegan un poco más tarde.')}</p></div>"""
+    seite(l, 'neuigkeiten.html', t('Neuigkeiten – MaWiSys', 'News – MaWiSys', 'Novedades – MaWiSys'), t('Die letzten Updates aller Spiele von MaWiSys: was neu ist und wo es das schon gibt.', 'The latest updates of all MaWiSys games: what is new and where it is available.', 'Las últimas actualizaciones de todos los juegos de MaWiSys: qué hay de nuevo y dónde está disponible.'), c)
 
 # ---------------------------------------------------------------- Hilfe und Datenschutz (Deutsch ist die Vorlage)
 BLOCK = re.compile(r'<(p|h2|h3|li|address|span)\b([^>]*)>(.*?)</\1>', re.S)
@@ -392,5 +570,7 @@ def textseiten(l):
 {d}</div>''')
 
 if __name__ == '__main__':
-    for l in L: startseite(l); pferdehof(l); schlaubergen(l); textseiten(l)
-    print('fertig: 5 Seiten in 3 Sprachen')
+    for l in L:
+        startseite(l); pferdehof(l); schlaubergen(l); textseiten(l); ausdrucken(l); unterstuetzen(l); neuigkeiten(l)
+        for k in GR: grosses(l, k)
+    print('fertig:', 12 if MITSPENDE else 11, 'Seiten in 3 Sprachen')
