@@ -13,4 +13,24 @@
     k.addEventListener('click', function () { if (v.paused) v.play(); else v.pause(); });
     zeig();
   });
+
+  // Pferderätsel: nichts wird gespeichert, falsche Antworten werden nur blass
+  document.querySelectorAll('.raetsel').forEach(function (q) {
+    var d = JSON.parse(q.dataset.r), n = 0, bild = q.querySelector('img'), nr = q.querySelector('.nr'), wahl = q.querySelector('.wahl'), a = q.querySelector('.antwort'), w = q.querySelector('.naechstes');
+    var bilder = d.b.map(function (u) { return u; });
+    function frage() {
+      var f = d.f[n]; bild.src = bilder[f[0]]; nr.textContent = d.nr + ' ' + (n + 1) + ' ' + d.von + ' ' + d.f.length; a.textContent = ''; w.hidden = true; wahl.innerHTML = '';
+      f[1].forEach(function (k) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn rand'; b.textContent = d.r[k];
+        b.addEventListener('click', function () {
+          if (k !== f[0]) { b.classList.add('leise'); b.disabled = true; a.textContent = d.nein; return; }
+          b.classList.add('gut'); wahl.querySelectorAll('button').forEach(function (x) { x.disabled = true; if (x !== b) x.classList.add('leise'); });
+          var ende = n === d.f.length - 1; a.textContent = d.gut + d.r[k] + '.' + (ende ? ' ' + d.ende : ''); w.textContent = ende ? d.neu : d.weiter; w.hidden = false; w.focus({ preventScroll: true });
+        });
+        wahl.appendChild(b);
+      });
+    }
+    w.addEventListener('click', function () { n = (n + 1) % d.f.length; frage(); var e = wahl.querySelector('button'); if (e) e.focus({ preventScroll: true }); });
+    frage();
+  });
 })();
