@@ -20,7 +20,7 @@
 19|Solo si tú eliges ver un vídeo, por ejemplo para continuar tras el fin de la partida o para probar un diseño gratis durante 30 minutos.
 20|¿Pasa mi partida a un dispositivo nuevo?
 21|La partida está solo en tu dispositivo. Recuperas lo comprado en el dispositivo nuevo con «Restaurar compras».
-22|En el menú principal, en «Ajustes de privacidad». En el iPhone, además, en Ajustes → Privacidad y seguridad → Rastreo.
+22|En el menú principal, en «Ajustes de privacidad».
 23|Boxbert
 24|Rompecabezas de cajas · <a href="datenschutz.html#boxbert">Privacidad de Boxbert</a>
 25|Abre la selección de niveles con «Nivel», luego «Tienda», y toca «Restaurar compras», con el mismo ID de Apple o la misma cuenta de Google que en la compra.
@@ -91,7 +91,7 @@
 90|Quien juega sin comprar puede ver voluntariamente un breve anuncio en vídeo tras un K.O. para seguir jugando. Para ello la app usa Google AdMob, un servicio de Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanda. Solo hay anuncios si tú inicias un vídeo.
 91|<strong>Datos tratados:</strong> identificador de publicidad del dispositivo (IDFA o ID de publicidad de Android), dirección IP, información del dispositivo y de la app (modelo, sistema operativo, idioma), interacciones con los anuncios y datos de diagnóstico del servicio publicitario.
 92|<strong>Finalidad:</strong> mostrar anuncios, evitar fraudes, medir el alcance y, solo con tu consentimiento, personalizar los anuncios.
-93|<strong>Consentimiento:</strong> Al empezar por primera vez, la app pide tu consentimiento con el diálogo de Google. En el iPhone, Apple pregunta además si la app puede rastrearte en otras apps. Sin consentimiento solo se muestran anuncios no personalizados. La base jurídica es tu consentimiento (art. 6.1.a RGPD, § 25, apdo. 1 TDDDG).
+93|<strong>Consentimiento:</strong> Al empezar por primera vez, la app pide tu consentimiento con el diálogo de Google. A partir de la versión 1.1.2, Gassenfäuste solo muestra anuncios no personalizados y no te rastrea en otras apps. En versiones anteriores, Apple pregunta además en el iPhone si la app puede rastrearte en otras apps. Sin consentimiento solo se muestran anuncios no personalizados. La base jurídica es tu consentimiento (art. 6.1.a RGPD, § 25, apdo. 1 TDDDG).
 94|<strong>Revocación:</strong> en cualquier momento en las opciones del juego, en los ajustes de privacidad, y en los ajustes de rastreo de tu dispositivo.
 95|<strong>Terceros países:</strong> Google puede transferir datos a EE. UU. Google LLC está certificada en el Marco de Privacidad de Datos UE-EE. UU. (decisión de adecuación de la Comisión Europea del 10 de julio de 2023).
 96|Más información: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Cómo usa Google los datos de apps asociadas</a> · <a href="https://policies.google.com/privacy" rel="noopener">Política de privacidad de Google</a>.
@@ -99,26 +99,29 @@
 98|La versión web carga fuentes de Google Fonts; al hacerlo se transmite tu dirección IP a Google (art. 6.1.f RGPD). La versión web no contiene anuncios ni compras. El juego contiene violencia de dibujos animados.
 99|Compras: versión completa, paquete completo, diseños y una propina voluntaria.
 100|Puedes ver voluntariamente un breve anuncio en vídeo, por ejemplo para continuar tras el fin de la partida o para probar un diseño durante 30 minutos. Para ello la app usa Google AdMob, un servicio de Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanda. Solo hay anuncios si tú inicias un vídeo.
-101|<strong>Revocación:</strong> en cualquier momento en el menú principal del juego, en «Ajustes de privacidad», y en los ajustes de rastreo de tu dispositivo.
-102|sin anuncios
-103|sin recopilación de datos
-104|Boxbert no contiene anuncios, herramientas de análisis ni rastreadores. Aparte de la consulta de tus compras en la App Store o Google Play (véase arriba), ninguna información sale de tu dispositivo.
-105|Compras: duplicador de monedas, paquetes de monedas. Las frases habladas usan la voz del dispositivo; no se me envía ningún dato.
-106|Puedes ver voluntariamente un breve anuncio en vídeo para duplicar las monedas de un nivel o conseguir monedas gratis. Para ello la app usa Google AdMob, un servicio de Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanda. Solo hay anuncios si tú inicias un vídeo.
-107|<strong>Revocación:</strong> en cualquier momento en la ayuda del juego, en los ajustes de privacidad, y en los ajustes de rastreo de tu dispositivo.
-108|un pago único
-109|Establos Prado del Sol (en alemán «Pferdehof Sonnenalm», en inglés «Sunny Meadow Stables») es un juego para niños de 4 a 8 años. No recopila datos personales.
-110|La partida, el idioma y los ajustes (por ejemplo, el tiempo de juego por día) están solo en el dispositivo y no se transmiten.
-111|Sin anuncios, sin identificador de publicidad, sin herramientas de análisis, sin rastreadores, sin cuenta de usuario.
-112|Compras: lo único que se puede comprar es la versión completa, con un pago único. Está en el área para padres, detrás de una cuenta. La compra la gestionan Google Play o Apple (véase «Compras en el juego» arriba); no recibo datos de pago.
-113|La app no se conecta a internet por sí misma y no pide permisos (ni ubicación, ni cámara, ni micrófono, ni contactos).
-114|Las instrucciones usan la voz del dispositivo o grabaciones incluidas; no se me envía ningún dato.
-115|El área para padres está protegida por una cuenta matemática.
-116|una compra en el área para padres
-117|Schlaubergen: Mates y más (en alemán «Schlaubergen Rechnen und mehr», en inglés «Schlaubergen: Math and More», antes «Panadería de Números») es un juego para aprender para niños de 4 a 8 años. No recopila datos personales.
-118|Sin anuncios, sin cuenta de usuario, sin herramientas de análisis, sin rastreadores. Hay un solo enlace al exterior: valorar el juego, en el área protegida para padres, abre la App Store o Google Play.
-119|El juego funciona sin conexión a internet; solo hace falta para comprar la versión completa y para restaurar la compra. La partida y los ajustes (grupo de edad, nivel, pegatinas) están solo en el dispositivo.
-120|Las tareas se leen con grabaciones incluidas. Si falta una grabación, el juego usa la voz integrada del dispositivo. Que yo sepa, nada sale del dispositivo; rigen los ajustes de voz de Apple o Google.
-121|Hay una sola compra: la versión completa (pago único, sin suscripción). Está en el área para padres y la gestionan por completo Apple o Google. No recibo nombres ni datos de pago. El juego solo consulta a la tienda si se ha comprado la versión completa y lo recuerda en el dispositivo.
-122|Tus derechos
-123|Tienes derecho de acceso (art. 15 RGPD), rectificación (art. 16), supresión (art. 17), limitación del tratamiento (art. 18), portabilidad (art. 20) y oposición (art. 21), y a retirar tu consentimiento en cualquier momento con efecto para el futuro (art. 7.3). Como yo no guardo datos personales tuyos, dirígete también directamente a Google, Apple o GitHub por los datos que ellos tengan. Si borras un juego, se borran también todos sus datos en tu dispositivo. Puedes presentar una reclamación ante una autoridad de protección de datos (art. 77 RGPD), por ejemplo la oficina bávara BayLDA, Promenade 18, 91522 Ansbach, Alemania.
+101|<strong>Finalidad:</strong> mostrar anuncios, evitar fraudes y medir el alcance. Golemball solo muestra anuncios no personalizados.
+102|<strong>Consentimiento:</strong> Al empezar por primera vez, la app pide tu consentimiento con el diálogo de Google. Golemball no te rastrea en otras apps, por eso en el iPhone Apple tampoco lo pregunta. La base jurídica es tu consentimiento (art. 6.1.a RGPD, § 25, apdo. 1 TDDDG).
+103|<strong>Revocación:</strong> en cualquier momento en el menú principal del juego, en «Ajustes de privacidad».
+104|sin anuncios
+105|sin recopilación de datos
+106|Boxbert no contiene anuncios, herramientas de análisis ni rastreadores. Aparte de la consulta de tus compras en la App Store o Google Play (véase arriba), ninguna información sale de tu dispositivo.
+107|Compras: duplicador de monedas, paquetes de monedas. Las frases habladas usan la voz del dispositivo; no se me envía ningún dato.
+108|Puedes ver voluntariamente un breve anuncio en vídeo para duplicar las monedas de un nivel o conseguir monedas gratis. Para ello la app usa Google AdMob, un servicio de Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanda. Solo hay anuncios si tú inicias un vídeo.
+109|<strong>Consentimiento:</strong> Al empezar por primera vez, la app pide tu consentimiento con el diálogo de Google. En el iPhone, Apple pregunta además si la app puede rastrearte en otras apps. Sin consentimiento solo se muestran anuncios no personalizados. La base jurídica es tu consentimiento (art. 6.1.a RGPD, § 25, apdo. 1 TDDDG).
+110|<strong>Revocación:</strong> en cualquier momento en la ayuda del juego, en los ajustes de privacidad, y en los ajustes de rastreo de tu dispositivo.
+111|un pago único
+112|Establos Prado del Sol (en alemán «Pferdehof Sonnenalm», en inglés «Sunny Meadow Stables») es un juego para niños de 4 a 8 años. No recopila datos personales.
+113|La partida, el idioma y los ajustes (por ejemplo, el tiempo de juego por día) están solo en el dispositivo y no se transmiten.
+114|Sin anuncios, sin identificador de publicidad, sin herramientas de análisis, sin rastreadores, sin cuenta de usuario.
+115|Compras: lo único que se puede comprar es la versión completa, con un pago único. Está en el área para padres, detrás de una cuenta. La compra la gestionan Google Play o Apple (véase «Compras en el juego» arriba); no recibo datos de pago.
+116|La app no se conecta a internet por sí misma y no pide permisos (ni ubicación, ni cámara, ni micrófono, ni contactos).
+117|Las instrucciones usan la voz del dispositivo o grabaciones incluidas; no se me envía ningún dato.
+118|El área para padres está protegida por una cuenta matemática.
+119|una compra en el área para padres
+120|Schlaubergen: Mates y más (en alemán «Schlaubergen Rechnen und mehr», en inglés «Schlaubergen: Math and More», antes «Panadería de Números») es un juego para aprender para niños de 4 a 8 años. No recopila datos personales.
+121|Sin anuncios, sin cuenta de usuario, sin herramientas de análisis, sin rastreadores. Hay un solo enlace al exterior: valorar el juego, en el área protegida para padres, abre la App Store o Google Play.
+122|El juego funciona sin conexión a internet; solo hace falta para comprar la versión completa y para restaurar la compra. La partida y los ajustes (grupo de edad, nivel, pegatinas) están solo en el dispositivo.
+123|Las tareas se leen con grabaciones incluidas. Si falta una grabación, el juego usa la voz integrada del dispositivo. Que yo sepa, nada sale del dispositivo; rigen los ajustes de voz de Apple o Google.
+124|Hay una sola compra: la versión completa (pago único, sin suscripción). Está en el área para padres y la gestionan por completo Apple o Google. No recibo nombres ni datos de pago. El juego solo consulta a la tienda si se ha comprado la versión completa y lo recuerda en el dispositivo.
+125|Tus derechos
+126|Tienes derecho de acceso (art. 15 RGPD), rectificación (art. 16), supresión (art. 17), limitación del tratamiento (art. 18), portabilidad (art. 20) y oposición (art. 21), y a retirar tu consentimiento en cualquier momento con efecto para el futuro (art. 7.3). Como yo no guardo datos personales tuyos, dirígete también directamente a Google, Apple o GitHub por los datos que ellos tengan. Si borras un juego, se borran también todos sus datos en tu dispositivo. Puedes presentar una reclamación ante una autoridad de protección de datos (art. 77 RGPD), por ejemplo la oficina bávara BayLDA, Promenade 18, 91522 Ansbach, Alemania.

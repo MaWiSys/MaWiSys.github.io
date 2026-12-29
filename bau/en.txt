@@ -20,7 +20,7 @@
 19|Only when you choose a video yourself, for example to continue after a game over or to try a design free for 30 minutes.
 20|Does my progress move to a new device?
 21|Your progress is stored only on your device. You get purchased content back on the new device with “Restore purchases”.
-22|In the main menu under “Privacy settings”. On iPhone also under Settings → Privacy &amp; Security → Tracking.
+22|In the main menu under “Privacy settings”.
 23|Boxbert
 24|Box puzzle · <a href="datenschutz.html#boxbert">Privacy for Boxbert</a>
 25|Open the level selection via “Level”, then “Shop”, and tap “Restore purchases”, signed in with the same Apple ID or Google account as when you bought it.
@@ -91,7 +91,7 @@
 90|If you play without a purchase, you can choose to watch a short ad video after a knockout in order to continue. For this the app uses Google AdMob, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Ads appear only when you start a video yourself.
 91|<strong>Data processed:</strong> advertising ID of the device (IDFA or Android advertising ID), IP address, device and app information (model, operating system, language), interactions with ads and diagnostic data of the ad service.
 92|<strong>Purpose:</strong> delivering ads, preventing fraud, measuring reach and, only with your consent, personalising ads.
-93|<strong>Consent:</strong> At the first start the app asks for your consent using Google’s consent dialog. On iPhone, Apple also asks whether the app may track you across apps. Without consent only non-personalised ads are shown. The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG).
+93|<strong>Consent:</strong> At the first start the app asks for your consent using Google’s consent dialog. From version 1.1.2, Gassenfäuste only shows non-personalised ads and does not track you across other apps. In older versions, Apple also asks on iPhone whether the app may track you across apps. Without consent only non-personalised ads are shown. The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG).
 94|<strong>Withdrawal:</strong> at any time in the game in the options under “More”, in the privacy settings, and in the tracking settings of your device.
 95|<strong>Third country:</strong> Google may transfer data to the USA. Google LLC is certified under the EU-US Data Privacy Framework (adequacy decision of the European Commission of 10 July 2023).
 96|More information: <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses data from partner apps</a> · <a href="https://policies.google.com/privacy" rel="noopener">Google privacy policy</a>.
@@ -99,26 +99,29 @@
 98|The web version loads fonts from Google Fonts; your IP address is transmitted to Google in the process (Art. 6(1)(f) GDPR). The web version contains no ads and no purchases. The game contains cartoon violence.
 99|Purchases: full version, complete bundle, designs and an optional tip.
 100|You can choose to watch a short ad video, for example to continue after a game over or to try a design for 30 minutes. For this the app uses Google AdMob, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Ads appear only when you start a video yourself.
-101|<strong>Withdrawal:</strong> at any time in the main menu of the game under “Privacy settings”, and in the tracking settings of your device.
-102|no ads
-103|no data collection
-104|Boxbert contains no ads, no analytics tools and no trackers. Apart from checking your purchases with the App Store or Google Play (see above), no information leaves your device.
-105|Purchases: coin doubler, coin packs. The spoken lines use your device’s speech output; no data is sent to me.
-106|You can choose to watch a short ad video to double the coins of a level or to get free coins. For this the app uses Google AdMob, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Ads appear only when you start a video yourself.
-107|<strong>Withdrawal:</strong> at any time in the help section of the game under “Privacy settings”, and in the tracking settings of your device.
-108|one single purchase
-109|Sunny Meadow Stables (German “Pferdehof Sonnenalm”, Spanish “Establos Prado del Sol”) is a game for children aged 4 to 8. It collects no personal data.
-110|Progress, language and settings (for example playing time per day) are stored only on the device and are not transmitted.
-111|No ads, no advertising ID, no analytics tools, no trackers, no user account.
-112|Purchases: the only possible purchase is a one-time full version. It is in the parents’ area behind a maths question. The purchase is handled by Google Play or Apple (see “In-app purchases” above); I receive no payment data.
-113|The app does not connect to the internet on its own and asks for no permissions (no location, no camera, no microphone, no contacts).
-114|The spoken instructions use the device’s speech output or recordings included in the app; no data is sent to me.
-115|The parents’ area is protected by a maths question.
-116|one purchase in the parents’ area
-117|Schlaubergen: Math and More (German “Schlaubergen Rechnen und mehr”, Spanish “Schlaubergen: Mates y más”, formerly “Number Bakery”) is a learning game for children aged 4 to 8. It collects no personal data.
-118|No ads, no user account, no analytics tools, no trackers. There is a single link to the outside: “Rate the game” in the protected parents’ area opens the App Store or Google Play.
-119|The game runs without an internet connection; one is needed only to buy the full version and to restore that purchase. Progress and settings (age group, level, stickers) are stored only on the device.
-120|The tasks are read aloud using recordings included in the app. If a recording is missing for a sentence, the game uses the device’s built-in speech output. To my knowledge nothing leaves the device in the process; the speech settings of Apple or Google apply.
-121|There is a single purchase: the full version (one-time, no subscription). It is in the parents’ area and is handled entirely by Apple or Google. I receive neither names nor payment data. The game only asks the store whether the full version has been bought and remembers this on the device.
-122|Your rights
-123|You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21), and the right to withdraw consent at any time with effect for the future (Art. 7(3)). As I store no personal data about you myself, please also contact Google, Apple or GitHub directly about data held by them. If you delete a game, all game data on your device is deleted too. You can lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example the Bavarian State Office for Data Protection Supervision (BayLDA), Promenade 18, 91522 Ansbach, Germany.
+101|<strong>Purpose:</strong> delivering ads, preventing fraud and measuring reach. Golemball only shows non-personalised ads.
+102|<strong>Consent:</strong> At the first start the app asks for your consent using Google’s consent dialog. Golemball does not track you across other apps, so on iPhone Apple does not ask about it either. The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG).
+103|<strong>Withdrawal:</strong> at any time in the main menu of the game under “Privacy settings”.
+104|no ads
+105|no data collection
+106|Boxbert contains no ads, no analytics tools and no trackers. Apart from checking your purchases with the App Store or Google Play (see above), no information leaves your device.
+107|Purchases: coin doubler, coin packs. The spoken lines use your device’s speech output; no data is sent to me.
+108|You can choose to watch a short ad video to double the coins of a level or to get free coins. For this the app uses Google AdMob, a service of Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Ads appear only when you start a video yourself.
+109|<strong>Consent:</strong> At the first start the app asks for your consent using Google’s consent dialog. On iPhone, Apple also asks whether the app may track you across apps. Without consent only non-personalised ads are shown. The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG).
+110|<strong>Withdrawal:</strong> at any time in the help section of the game under “Privacy settings”, and in the tracking settings of your device.
+111|one single purchase
+112|Sunny Meadow Stables (German “Pferdehof Sonnenalm”, Spanish “Establos Prado del Sol”) is a game for children aged 4 to 8. It collects no personal data.
+113|Progress, language and settings (for example playing time per day) are stored only on the device and are not transmitted.
+114|No ads, no advertising ID, no analytics tools, no trackers, no user account.
+115|Purchases: the only possible purchase is a one-time full version. It is in the parents’ area behind a maths question. The purchase is handled by Google Play or Apple (see “In-app purchases” above); I receive no payment data.
+116|The app does not connect to the internet on its own and asks for no permissions (no location, no camera, no microphone, no contacts).
+117|The spoken instructions use the device’s speech output or recordings included in the app; no data is sent to me.
+118|The parents’ area is protected by a maths question.
+119|one purchase in the parents’ area
+120|Schlaubergen: Math and More (German “Schlaubergen Rechnen und mehr”, Spanish “Schlaubergen: Mates y más”, formerly “Number Bakery”) is a learning game for children aged 4 to 8. It collects no personal data.
+121|No ads, no user account, no analytics tools, no trackers. There is a single link to the outside: “Rate the game” in the protected parents’ area opens the App Store or Google Play.
+122|The game runs without an internet connection; one is needed only to buy the full version and to restore that purchase. Progress and settings (age group, level, stickers) are stored only on the device.
+123|The tasks are read aloud using recordings included in the app. If a recording is missing for a sentence, the game uses the device’s built-in speech output. To my knowledge nothing leaves the device in the process; the speech settings of Apple or Google apply.
+124|There is a single purchase: the full version (one-time, no subscription). It is in the parents’ area and is handled entirely by Apple or Google. I receive neither names nor payment data. The game only asks the store whether the full version has been bought and remembers this on the device.
+125|Your rights
+126|You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and objection (Art. 21), and the right to withdraw consent at any time with effect for the future (Art. 7(3)). As I store no personal data about you myself, please also contact Google, Apple or GitHub directly about data held by them. If you delete a game, all game data on your device is deleted too. You can lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example the Bavarian State Office for Data Protection Supervision (BayLDA), Promenade 18, 91522 Ansbach, Germany.
