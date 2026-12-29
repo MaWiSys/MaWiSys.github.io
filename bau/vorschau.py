@@ -21,7 +21,7 @@ body{{margin:0;width:1200px;height:630px;background:#F2F9FF;overflow:hidden;posi
     from bauen import GR, PF, SB, I
     E={'pferdehof':(PF,('Verantwortung für ein Tier übernehmen.<br>4 bis 8 Jahre, ohne Werbung.','Taking responsibility for an animal.<br>Ages 4 to 8, no ads.','Hacerse responsable de un animal.<br>De 4 a 8 años, sin anuncios.'),'ic-pferdehof',('pf-pflege','pf-volti'),0),
        'schlaubergen':(('Schlaubergen',)*3,('Rechnen, Uhr, Geld und mehr.<br>4 bis 8 Jahre, ohne Werbung.','Maths, telling the time, money and more.<br>Ages 4 to 8, no ads.','Mates, la hora, el dinero y más.<br>De 4 a 8 años, sin anuncios.'),'ic-schlaubergen',('sb-dorf','sb-uhr'),0),
-       'ausdrucken':(('Zum Ausdrucken','Printables','Para imprimir'),('Pferde ausmalen, Pflege-Plan, Rechnen bis 20.<br>Gratis, ohne Anmeldung.','Horses to colour, care plan, maths up to 20.<br>Free, no sign-up.','Caballos para colorear, plan de cuidados, cuentas.<br>Gratis, sin registro.'),'',('druck-ausmalbilder','druck-rechenblatt'),0),
+       'ausdrucken':(('Zum Ausdrucken','Printables','Para imprimir'),('Pferde ausmalen, Sparplan, Rechnen bis 20.<br>Gratis, ohne Anmeldung.','Horses to colour, savings plan, maths up to 20.<br>Free, no sign-up.','Caballos para colorear, plan de ahorro, cuentas.<br>Gratis, sin registro.'),'',('druck-ausmalbilder','druck-rechenblatt'),0),
        'neuigkeiten':(('Neuigkeiten','News','Novedades'),('Was in den letzten Updates dazugekommen ist.','What the latest updates brought.','Lo que han traído las últimas actualizaciones.'),'',('pf-hof','sb-dorf'),0)}
     for k,g0 in GR.items(): E[g0['datei']]=(g0['name'],g0['fuer'],'ic-'+g0['datei'],(k+'-1',) if g0['quer'] else (k+'-1',k+'-2'),1)
     for n,(ti,un,ic,bi,dunkel) in E.items():

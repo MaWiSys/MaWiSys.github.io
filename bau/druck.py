@@ -26,25 +26,6 @@ def seite(l, titel, unter, inhalt, spiel, kopf=''):
     t = ('Kostenlos zum Ausdrucken und Weitergeben. mawisys.github.io', 'Free to print and share. mawisys.github.io', 'Gratis para imprimir y compartir. mawisys.github.io')[L.index(l)]
     return f'<div class="s">{kopf}<h1>{titel}</h1><p class="un">{unter}</p>{inhalt}<div class="fuss"><span>{spiel} · MaWiSys</span><span>{t}</span></div></div>'
 
-def pflegeplan(l):
-    t = lambda *a: a[L.index(l)]; B = lambda n: f'<img src="{U}/bau/druck/{n}.png">'
-    H = {'herz': '<path d="M12 21C5 15 2 11 2 7.500A5 5 0 0 1 12 6a5 5 0 0 1 10 1.500C22 11 19 15 12 21z"/>', 'auge': '<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3.500"/>', 'gabel': '<path d="M12 22V10M6 3v5q0 3 3 3h6q3 0 3-3V3M10 3v7M14 3v7"/>', 'weide': '<path d="M1 20h22M4 20V9l2-2 2 2v11M16 20V9l2-2 2 2v11M8 12h8M8 16h8"/>'}
-    S = lambda n: f'<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" style="width:15mm;height:13mm;flex:none">{H[n]}</svg>'
-    Z = [(B('ding_eimer_voll'), t('Frisches Wasser', 'Fresh water', 'Agua fresca'), t('immer da, Eimer oder Tränke sauber', 'always there, bucket or trough clean', 'siempre, con el cubo o bebedero limpio')),
-         (B('ding_heu'), t('Heu', 'Hay', 'Heno'), t('über den Tag verteilt, mehrmals', 'several times, spread over the day', 'varias veces, repartido durante el día')),
-         (B('tool_hufkratzer'), t('Hufe auskratzen', 'Pick out the hooves', 'Limpiar los cascos'), t('alle vier, Steinchen raus', 'all four, stones out', 'los cuatro, sin piedrecitas')),
-         (B('ding_buerste'), t('Putzen und striegeln', 'Brush and groom', 'Cepillar'), t('dabei nach kleinen Wunden schauen', 'and look out for small wounds', 'y mirar si hay pequeñas heridas')),
-         (S('weide'), t('Raus und bewegen', 'Out and moving', 'Salir y moverse'), t('am liebsten mit anderen Pferden', 'best of all with other horses', 'mejor con otros caballos')),
-         (S('gabel'), t('Stall ausmisten', 'Muck out the stable', 'Limpiar la cuadra'), t('trockenes, sauberes Stroh', 'dry, clean straw', 'paja seca y limpia')),
-         (S('auge'), t('Genau hinschauen', 'Take a close look', 'Mirar con atención'), t('Frisst es? Ist es munter? Läuft es gut?', 'Is it eating? Lively? Walking well?', '¿Come? ¿Está alegre? ¿Camina bien?'))]
-    T = t('Mo Di Mi Do Fr Sa So', 'Mo Tu We Th Fr Sa Su', 'L M X J V S D').split()
-    tab = '<table><tr><th style="text-align:left">' + t('Jeden Tag', 'Every day', 'Cada día') + '</th>' + ''.join(f'<th style="width:12.500mm">{x}</th>' for x in T) + '</tr>' + ''.join(f'<tr><td class="t"><div class="z">{b}<div><b>{n}</b><small>{x}</small></div></div></td>' + '<td><span class="k"></span></td>' * 7 + '</tr>' for b, n, x in Z) + '</table>'
-    li = lambda *x: '<ul>' + ''.join(f'<li>{i}</li>' for i in x) + '</ul>'
-    unten = f'''<div class="zw"><div class="f"><h2>{t('Ab und zu, mit Fachleuten', 'Now and then, with experts', 'De vez en cuando, con expertos')}</h2>{li(*t(('Hufschmied oder Hufpflege: meist alle 6 bis 8 Wochen', 'Tierarzt: Impfungen und Zähne nachsehen lassen'), ('Farrier or hoof care: usually every 6 to 8 weeks', 'Vet: vaccinations and a look at the teeth'), ('Herrador: normalmente cada 6 a 8 semanas', 'Veterinario: vacunas y revisión de los dientes')))}</div>
-<div class="f"><h2>{t('Das gehört nicht ins Pferd', 'Not for horses', 'Esto no es para caballos')}</h2>{li(*t(('Schokolade und Süßigkeiten', 'Rasenschnitt aus dem Mäher', 'Fremde Pferde nie füttern, ohne zu fragen'), ('Chocolate and sweets', 'Grass cuttings from the mower', 'Never feed other people’s horses without asking'), ('Chocolate y dulces', 'Césped recién cortado de la máquina', 'Nunca des de comer a un caballo ajeno sin preguntar')))}</div></div>'''
-    return seite(l, t('Was braucht ein Pferd jeden Tag?', 'What does a horse need every day?', '¿Qué necesita un caballo cada día?'), t('Dein Pflege-Plan für eine Woche. Hak ab, was erledigt ist: beim echten Pferd, beim Spielzeugpferd oder im Spiel.', 'Your care plan for one week. Tick off what is done: with a real horse, a toy horse or in the game.', 'Tu plan de cuidados para una semana. Marca lo que ya está hecho: con un caballo de verdad, de juguete o en el juego.'),
-                 f'<p class="name"><span>{t("Name des Pferdes", "Horse’s name", "Nombre del caballo")}:</span><span>{t("Woche", "Week", "Semana")}:</span></p>' + tab + unten, t(*PF))
-
 def schrift(text, x, y, gr, breit, art='DejaVu Serif', strich=8):
     """Schrift zum Ausmalen: weiße Buchstaben mit schwarzem Umriss, Maße in Bildpunkten des Bildes (1638 x 2457)."""
     return f'<text x="{x}" y="{y}" text-anchor="middle" textLength="{breit}" lengthAdjust="spacingAndGlyphs" style="font:800 {gr}px {art};paint-order:stroke" fill="#fff" stroke="#111" stroke-width="{strich*2}" stroke-linejoin="round">{text}</text>'
@@ -57,10 +38,10 @@ def ausmalen(l):
     he = t('Hella, der Haflinger', 'Hella the Haflinger', 'Hella, la haflinger'); fe = t('Fernanda, die Friesin', 'Fernanda the Friesian', 'Fernanda, la frisona')
     logo = schrift(t(*PF), 819, 200, 150, 1480)   # Schriftzug des Spiels im Himmel, wo Platz ist
     return ''.join(malseite(l, b, n, x, t(*PF), logo if b in ('hella_2', 'fernanda_2') else '') for b, n, x in (
-        ('hella_1', he, t('Hella steht auf unserem Hof. Haflinger sind goldbraun und haben eine helle Mähne.', 'Hella is standing in our yard. Haflingers are golden brown with a pale mane.', 'Hella está en nuestro patio. Los haflinger son castaño dorado y tienen la crin clara.')),
+        ('hella_1', he, t('Hella steht auf unserem Hof.', 'Hella is standing in our yard.', 'Hella está en nuestro patio.')),
         ('hella_2', he, t('Hella galoppiert über die Koppel.', 'Hella is cantering across the paddock.', 'Hella galopa por el prado.')),
         ('hella_3', he, t('Ein Bild von Hella zum Aufhängen.', 'A picture of Hella to hang on the wall.', 'Un retrato de Hella para colgar.')),
-        ('fernanda_1', fe, t('Fernanda in ihrer Box. Friesen sind meistens ganz schwarz. Male sie, wie du magst!', 'Fernanda in her box. Friesians are usually all black. Colour her any way you like!', 'Fernanda en su cuadra. Los frisones suelen ser negros. ¡Píntala como quieras!')),
+        ('fernanda_1', fe, t('Fernanda in ihrer Box. Male sie, wie du magst!', 'Fernanda in her box. Colour her any way you like!', 'Fernanda en su cuadra. ¡Píntala como quieras!')),
         ('fernanda_2', fe, t('Fernanda trabt über den Springplatz.', 'Fernanda is trotting across the jumping field.', 'Fernanda trota por la pista de saltos.')),
         ('fernanda_3', fe, t('Ein Bild von Fernanda zum Aufhängen.', 'A picture of Fernanda to hang on the wall.', 'Un retrato de Fernanda para colgar.'))))
 
@@ -161,8 +142,8 @@ if __name__ == '__main__':
         b = p.chromium.launch(); g = b.new_page()
         for l in L:
             z = W / 'druck' / l; z.mkdir(parents=True, exist_ok=True)
-            for n, f in (('pflegeplan', pflegeplan), ('ausmalbilder', ausmalen), ('tiere', tiermalen), ('figuren', figuren), ('rechenblatt', rechnen), ('sparplan', sparplan), ('dorf', dorf)):
-                h = W / 'bau' / '_druck.html'; ti = {'pflegeplan': 'Pflegeplan', 'ausmalbilder': 'Ausmalbilder', 'rechenblatt': 'Rechenblatt', 'tiere': 'Ausmalbilder Schlaubergen', 'figuren': 'Figuren zum Ausschneiden', 'sparplan': 'Sparplan', 'dorf': 'Schlaubergen zum Ausmalen'}[n]
+            for n, f in (('ausmalbilder', ausmalen), ('tiere', tiermalen), ('figuren', figuren), ('rechenblatt', rechnen), ('sparplan', sparplan), ('dorf', dorf)):
+                h = W / 'bau' / '_druck.html'; ti = {'ausmalbilder': 'Ausmalbilder', 'rechenblatt': 'Rechenblatt', 'tiere': 'Ausmalbilder Schlaubergen', 'figuren': 'Figuren zum Ausschneiden', 'sparplan': 'Sparplan', 'dorf': 'Schlaubergen zum Ausmalen'}[n]
                 h.write_text(f'<!doctype html><html lang="{l}"><meta charset="utf-8"><title>MaWiSys {ti}</title><style>{CSS}</style>{f(l)}'); g.goto(h.as_uri()); g.wait_for_timeout(300)
                 ue = g.evaluate("()=>[...document.querySelectorAll('.s')].map(s=>{const f=s.querySelector('.fuss').getBoundingClientRect(),r=s.getBoundingClientRect();return Math.round(r.bottom-f.bottom)})")
                 if min(ue) < 25: print('ZU VOLL', l, n, ue)
