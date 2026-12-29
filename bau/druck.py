@@ -136,25 +136,15 @@ def figuren(l):
                    f'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3mm 4mm;margin-top:4mm">{zellen}</div>', 'Schlaubergen')
     return o
 
-# ---- Taschengeld (Beträge: Deutsches Jugendinstitut, Expertise „Taschengeld und Gelderziehung“, September 2025; Liste in bauen.py)
-from bauen import TG, betrag
-def taschengeld(l):
+# ---- Sparplan (ohne Beträge und Ratschläge, Wunsch Marco 29.12.2026)
+def sparplan(l):
     t = lambda *a: a[L.index(l)]; tier = f'<img class="tier" src="{U}/bau/druck/wasti.png">'
     linie = lambda x, w='': f'<span style="{w}">{x}</span>'
     kreis = ''.join(f'<span style="display:grid;place-items:center;width:25mm;height:25mm;border:1.600pt solid #111;outline:.9pt solid #111;outline-offset:-2.600mm;border-radius:50%;font:800 17pt/1 B">{k}</span>' for k in range(1, 13))
     plan = f'''<p class="name" style="margin-right:38mm"><span>{t('Name', 'Name', 'Nombre')}:</span></p>
-<p class="name" style="margin-top:7mm"><span>{t('Mein Taschengeld', 'My pocket money', 'Mi paga')}:</span><span>{t('Immer am', 'Every', 'Cada')}:</span></p>
-<div class="f" style="margin-top:7mm;height:114mm;display:flex;flex-direction:column"><h2>{t('Darauf spare ich', 'I am saving for', 'Estoy ahorrando para')}</h2><p style="font-size:11.500pt;color:#444">{t('Male deinen Wunsch in das Feld.', 'Draw your wish in the box.', 'Dibuja tu deseo en el recuadro.')}</p><p class="name" style="margin-top:auto"><span style="flex:0 0 58mm;border:0;white-space:nowrap">{t('Es kostet', 'It costs', 'Cuesta')}: <i style="display:inline-block;width:24mm;border-bottom:1.400pt solid #111">&nbsp;</i> €</span><span style="flex:1;border:0;white-space:nowrap">{t('Ich lege jede Woche zurück', 'I put aside every week', 'Cada semana guardo')}: <i style="display:inline-block;width:20mm;border-bottom:1.400pt solid #111">&nbsp;</i> €</span></p></div>
+<div class="f" style="margin-top:7mm;height:124mm;display:flex;flex-direction:column"><h2>{t('Darauf spare ich', 'I am saving for', 'Estoy ahorrando para')}</h2><p style="font-size:11.500pt;color:#444">{t('Male deinen Wunsch in das Feld.', 'Draw your wish in the box.', 'Dibuja tu deseo en el recuadro.')}</p><p class="name" style="margin-top:auto"><span style="flex:0 0 58mm;border:0;white-space:nowrap">{t('Es kostet', 'It costs', 'Cuesta')}: <i style="display:inline-block;width:24mm;border-bottom:1.400pt solid #111">&nbsp;</i> €</span><span style="flex:1;border:0;white-space:nowrap">{t('Ich lege jede Woche zurück', 'I put aside every week', 'Cada semana guardo')}: <i style="display:inline-block;width:20mm;border-bottom:1.400pt solid #111">&nbsp;</i> €</span></p></div>
 <div class="f" style="margin-top:6mm"><h2>{t('Zwölf Wochen sparen', 'Twelve weeks of saving', 'Doce semanas ahorrando')}</h2><p style="font-size:11.500pt;color:#444">{t('Male für jede Woche, in der du etwas zurückgelegt hast, eine Münze aus.', 'Colour in one coin for every week you put something aside.', 'Colorea una moneda por cada semana en la que hayas guardado algo.')}</p><div style="display:grid;grid-template-columns:repeat(6,25mm);justify-content:space-between;gap:4mm 0;margin-top:4mm">{kreis}</div></div>'''
-    o = seite(l, t('Mein Sparplan mit Wasti', 'My savings plan with Wasti', 'Mi plan de ahorro con Wasti'), t('Für Kinder, die ihr erstes Taschengeld bekommen', 'For children with their first pocket money', 'Para niños con su primera paga'), plan, 'Schlaubergen', tier)
-    J = lambda a: (a[L.index(l)] if isinstance(a, tuple) else a) + t(' Jahre', ' years', ' años')
-    tab = '<table style="font-size:15.500pt">' + f'<tr><th style="text-align:left">{t("Alter", "Age", "Edad")}</th><th>{t("Empfehlung", "Suggested amount", "Recomendación")}</th><th>{t("Wie oft", "How often", "Frecuencia")}</th><th>{t("Bei uns", "In our family", "En casa")}</th></tr>' + ''.join(f'<tr><td class="t" style="padding:4.300mm 3mm"><b>{J(a)}</b></td><td>{betrag(l, x, y)}</td><td>{t("jede Woche", "every week", "cada semana") if w == "w" else t("jeden Monat", "every month", "cada mes")}</td><td style="width:42mm"></td></tr>' for a, x, y, w in TG) + '</table>'
-    R = t(('Fester Tag: Das Geld kommt immer pünktlich, ohne dass dein Kind fragen muss.', 'Dein Kind entscheidet selbst, wofür es das Geld ausgibt. Auch ein Fehlkauf ist eine Erfahrung.', 'Taschengeld ist kein Lohn und keine Strafe. Es wird nicht gekürzt.', 'Einmal im Jahr, zum Beispiel am Geburtstag, sprecht ihr neu über die Höhe.'),
-          ('A fixed day: the money always arrives on time, without your child having to ask.', 'Your child decides what to spend it on. A bad buy is a lesson too.', 'Pocket money is neither a wage nor a punishment. It is not cut.', 'Once a year, on a birthday for example, talk about the amount again.'),
-          ('Un día fijo: el dinero llega siempre puntual, sin que tu hijo tenga que pedirlo.', 'Tu hijo decide en qué lo gasta. Equivocarse también enseña.', 'La paga no es un sueldo ni un castigo. No se recorta.', 'Una vez al año, por ejemplo en su cumpleaños, volved a hablar de la cantidad.'))
-    o += seite(l, t('Wie viel Taschengeld ist richtig?', 'How much pocket money is right?', '¿Cuánta paga es adecuada?'), t('Zum Aufhängen am Kühlschrank', 'To hang on the fridge', 'Para colgar en la nevera'), '<div style="height:6mm"></div>' + tab +
-        f'<p style="margin-top:3mm;font-size:10.500pt;color:#444">{t("Beträge: Empfehlung des Deutschen Jugendinstituts, September 2025, für Deutschland. Es sind Richtwerte, keine Vorschrift.", "Amounts: recommendation of the German Youth Institute (DJI), September 2025, for Germany. They are a guide, not a rule.", "Cantidades: recomendación del Instituto Alemán de la Juventud (DJI), septiembre de 2025, para Alemania. Son orientativas, no obligatorias.")}</p>' +
-        f'<div class="f" style="margin-top:8mm;padding:6mm 7mm"><h2 style="font-size:18pt">{t("Vier Regeln, die sich bewährt haben", "Four rules that work well", "Cuatro reglas que funcionan")}</h2><ul style="font-size:15.500pt">{"".join(f"<li style=margin-top:3.500mm>{x}</li>" for x in R)}</ul></div>', 'Schlaubergen')
+    o = seite(l, t('Mein Sparplan mit Wasti', 'My savings plan with Wasti', 'Mi plan de ahorro con Wasti'), t('Für alle, die auf etwas Schönes sparen', 'For everyone saving up for something nice', 'Para quien ahorra para algo bonito'), plan, 'Schlaubergen', tier)
     return o
 
 def dorf(l):
@@ -171,8 +161,8 @@ if __name__ == '__main__':
         b = p.chromium.launch(); g = b.new_page()
         for l in L:
             z = W / 'druck' / l; z.mkdir(parents=True, exist_ok=True)
-            for n, f in (('pflegeplan', pflegeplan), ('ausmalbilder', ausmalen), ('tiere', tiermalen), ('figuren', figuren), ('rechenblatt', rechnen), ('taschengeld', taschengeld), ('dorf', dorf)):
-                h = W / 'bau' / '_druck.html'; ti = {'pflegeplan': 'Pflegeplan', 'ausmalbilder': 'Ausmalbilder', 'rechenblatt': 'Rechenblatt', 'tiere': 'Ausmalbilder Schlaubergen', 'figuren': 'Figuren zum Ausschneiden', 'taschengeld': 'Taschengeld', 'dorf': 'Schlaubergen zum Ausmalen'}[n]
+            for n, f in (('pflegeplan', pflegeplan), ('ausmalbilder', ausmalen), ('tiere', tiermalen), ('figuren', figuren), ('rechenblatt', rechnen), ('sparplan', sparplan), ('dorf', dorf)):
+                h = W / 'bau' / '_druck.html'; ti = {'pflegeplan': 'Pflegeplan', 'ausmalbilder': 'Ausmalbilder', 'rechenblatt': 'Rechenblatt', 'tiere': 'Ausmalbilder Schlaubergen', 'figuren': 'Figuren zum Ausschneiden', 'sparplan': 'Sparplan', 'dorf': 'Schlaubergen zum Ausmalen'}[n]
                 h.write_text(f'<!doctype html><html lang="{l}"><meta charset="utf-8"><title>MaWiSys {ti}</title><style>{CSS}</style>{f(l)}'); g.goto(h.as_uri()); g.wait_for_timeout(300)
                 ue = g.evaluate("()=>[...document.querySelectorAll('.s')].map(s=>{const f=s.querySelector('.fuss').getBoundingClientRect(),r=s.getBoundingClientRect();return Math.round(r.bottom-f.bottom)})")
                 if min(ue) < 25: print('ZU VOLL', l, n, ue)

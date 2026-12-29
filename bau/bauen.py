@@ -16,9 +16,6 @@ AS = {'pf': 'https://apps.apple.com/%sapp/id6837782602', 'sb': 'https://apps.app
 PREIS_SB = ('Einführungspreis im deutschen App Store: 2,99 € bis 31. Januar 2027, danach 4,99 €.',
             'Introductory price in the German App Store: €2.99 until 31 January 2027, then €4.99.',
             'Precio de lanzamiento en la App Store alemana: 2,99 € hasta el 31 de enero de 2027, después 4,99 €.')
-# Taschengeld: Deutsches Jugendinstitut, Expertise „Taschengeld und Gelderziehung“, September 2025, https://www.dji.de/themen/jugend/taschengeld.html (geprüft 29.12.2026). w = Woche, m = Monat
-TG = [(('unter 6', 'under 6', 'menos de 6'), 1, 2, 'w'), ('6–7', 2, 3, 'w'), ('8–9', 3, 4, 'w'), ('10–11', 15, 25, 'm'), ('12–13', 20, 30, 'm'), ('14–15', 25, 45, 'm'), ('16–17', 40, 60, 'm')]
-def betrag(l, a, b): return f'€{a} to €{b}' if l == 'en' else f'{a} {"a" if l == "es" else "bis"} {b} €'
 GOO = 'https://play.google.com/store/apps/details?id=de.winsauer.%s'
 GP = GOO % 'pferdehof'
 # Freiwillige Unterstützung: hier den Bezahl-Link von Marco eintragen (z. B. PayPal). Leer = Seite und Knöpfe fehlen ganz.
@@ -109,7 +106,6 @@ def seite(l, name, titel, text, inhalt, extra=''):
     </div>
     <nav aria-label="{t('Hilfe und Rechtliches', 'Help and legal', 'Ayuda y avisos legales')}">
       <a href="ausdrucken.html">{t('Zum Ausdrucken', 'Printables', 'Para imprimir')}</a>
-      <a href="taschengeld.html">{t('Taschengeld-Tabelle', 'Pocket money table', 'Tabla de paga')}</a>
       <a href="neuigkeiten.html">{t('Neuigkeiten', 'News', 'Novedades')}</a>
 {f'''      <a href="unterstuetzen.html">{t('Entwickler unterstützen', 'Support the developer', 'Apoyar al desarrollador')}</a>
 ''' if MITSPENDE else ''}      <a href="hilfe.html">{t('Hilfe zu den Spielen', 'Help with the games', 'Ayuda con los juegos')}</a>
@@ -155,7 +151,7 @@ DRUCK = [('pflegeplan', ('Pflege-Plan', 'Care plan', 'Plan de cuidados'), ('Was 
          ('rechenblatt', ('Rechenblätter', 'Maths sheets', 'Fichas de cuentas'), ('Stufe 1 mit Ida bis 10, Stufe 2 mit Wasti bis 20 und mit Geld.', 'Level 1 with Ida up to 10, level 2 with Wasti up to 20 and with money.', 'Nivel 1 con Ida hasta 10, nivel 2 con Wasti hasta 20 y con dinero.'), 2),
          ('tiere', ('Tiere zum Ausmalen', 'Animals to colour', 'Animales para colorear'), ('Ida an der Backstube und Wasti am Naschstand.', 'Ida at the bakery and Wasti at his Sweet Shop.', 'Ida en la panadería y Wasti en su puesto de dulces.'), 4),
          ('figuren', ('Figuren zum Ausschneiden', 'Cut-out characters', 'Figuras para recortar'), ('Ida und Wasti in Farbe zum Aufstellen, dazu vier Plätze für eigene Tiere.', 'Ida and Wasti in colour to stand up, plus four spaces for your own animals.', 'Ida y Wasti en color para poner de pie y cuatro huecos para tus animales.'), 1),
-         ('taschengeld', ('Taschengeld-Plan', 'Pocket money plan', 'Plan de paga'), ('Sparplan mit Wasti für Kinder und die Taschengeld-Tabelle für Eltern.', 'Savings plan with Wasti for children and the pocket money table for parents.', 'Plan de ahorro con Wasti para niños y la tabla de paga para las familias.'), 2),
+         ('sparplan', ('Sparplan mit Wasti', 'Savings plan with Wasti', 'Plan de ahorro con Wasti'), ('Einen Wunsch malen und zwölf Wochen lang Münzen ausmalen.', 'Draw a wish and colour in coins for twelve weeks.', 'Dibuja un deseo y colorea monedas durante doce semanas.'), 1),
          ('dorf', ('Das ganze Dorf', 'The whole village', 'Todo el pueblo'), ('Schlaubergen mit fünf Tieren im Querformat, für alle, die gern lange malen.', 'Schlaubergen with five animals in landscape format, for children who love to colour for a long time.', 'Schlaubergen con cinco animales en formato horizontal, para quien disfruta coloreando con calma.'), 1)]
 def druckkarten(l, nur=None):
     t = lambda *a: a[I[l]]; p = '' if l == 'de' else '../'
@@ -280,7 +276,7 @@ def startseite(l):
 
 <section id="ausdrucken" class="breit ab grund" style="padding-bottom:0">
   <p class="ober">{t('Gratis für Eltern', 'Free for parents', 'Gratis para familias')}</p><h2>{t('Zum Ausdrucken, ganz ohne Bildschirm.', 'Printables, no screen needed.', 'Para imprimir, sin pantalla.')}</h2>
-  {druckkarten(l, ('ausmalbilder', 'dorf', 'taschengeld'))}
+  {druckkarten(l, ('ausmalbilder', 'dorf', 'sparplan'))}
   <p style="margin-top:26px"><a class="btn rand" href="ausdrucken.html">{t(f'Alle {len(DRUCK)} Vorlagen ansehen', f'See all {len(DRUCK)} printables', f'Ver las {len(DRUCK)} fichas')}</a></p>
 </section>
 
@@ -412,7 +408,7 @@ def schlaubergen(l):
   </div>
   <div class="feld c bald" style="margin-top:24px"><h3>{t('Bald im Spiel', 'Coming soon', 'Próximamente')}</h3><p>{t('Daran arbeiten wir gerade. Das ist noch nicht im Spiel:', 'We are working on this. It is not in the game yet:', 'Estamos trabajando en ello. Todavía no está en el juego:')}</p><ul class="liste"><li>{t('Ein Restaurant, in dem Kinder Tischmanieren üben', 'A restaurant where children practise table manners', 'Un restaurante donde practicar buenos modales en la mesa')}</li></ul></div>
 </div></section>
-<section class="breit ab grund" style="padding-bottom:0"><p class="ober">{t('Gratis für Eltern', 'Free for parents', 'Gratis para familias')}</p><h2>{t('Rechnen, malen, basteln', 'Maths, colouring, crafts', 'Cuentas, dibujos y manualidades')}</h2>{druckkarten(l, ('dorf', 'taschengeld', 'rechenblatt', 'tiere', 'figuren'))}</section>
+<section class="breit ab grund" style="padding-bottom:0"><p class="ober">{t('Gratis für Eltern', 'Free for parents', 'Gratis para familias')}</p><h2>{t('Rechnen, malen, basteln', 'Maths, colouring, crafts', 'Cuentas, dibujos y manualidades')}</h2>{druckkarten(l, ('dorf', 'sparplan', 'rechenblatt', 'tiere', 'figuren'))}</section>
 <section class="breit ab grund"><h2>{t('Fragen von Eltern', 'Questions from parents', 'Preguntas de las familias')}</h2>{fragen(alle_fragen(l))}</section>'''
     seite(l, 'schlaubergen.html', t(*SB) + ' – MaWiSys', t('Zählen, rechnen, Uhr lesen und mit Geld umgehen: ein Dorf voller Lernspiele für Kinder von 4 bis 8 Jahren. Ohne Werbung, ohne Abo.', 'Counting, maths, telling the time and handling money: a village full of learning games for children aged 4 to 8. No ads, no subscription.', 'Contar, calcular, leer la hora y manejar dinero: un pueblo lleno de juegos para niños de 4 a 8 años. Sin anuncios ni suscripción.'), c)
 
@@ -489,7 +485,7 @@ def ausdrucken(l):
   <p class="lauf" style="margin-top:18px;font-size:20px;max-width:720px">{t('Etwas für den Kühlschrank: Pferde und Tiere ausmalen, einen Pflege-Plan abhaken, rechnen und Figuren basteln. Ohne Anmeldung, auf A4 und bis auf die Figuren in Schwarz-Weiß, damit es wenig Tinte braucht.', 'Something for the fridge door: colour in horses and animals, tick off a care plan, do sums and make characters. No sign-up, on A4 and, apart from the characters, in black and white to save ink.', 'Algo para la puerta de la nevera: colorear caballos y animales, marcar un plan de cuidados, hacer cuentas y recortar figuras. Sin registro, en A4 y, salvo las figuras, en blanco y negro para gastar poca tinta.')}</p>
 </section>
 {ab(t(*PF), t('Rund ums Pferd', 'All about horses', 'Todo sobre caballos'), t('Der Plan zeigt, was ein Pferd jeden Tag braucht. Auf den Ausmalbildern sind Hella und Fernanda an Orten aus dem Spiel zu sehen.', 'The plan shows what a horse needs every day. The colouring pages show Hella and Fernanda in places from the game.', 'El plan muestra lo que un caballo necesita cada día. Los dibujos muestran a Hella y Fernanda en lugares del juego.'), ('pflegeplan', 'ausmalbilder'), 'weiss')}
-{ab('Schlaubergen', t('Rechnen, malen, basteln', 'Maths, colouring, crafts', 'Cuentas, dibujos y manualidades'), t('Die Rechenblätter haben zwei Stufen: Ida zählt und rechnet bis 10, Wasti bis 20 und mit Geld. Dazu gibt es beide zum Ausmalen und in Farbe zum Ausschneiden.', 'The maths sheets have two levels: Ida counts and calculates up to 10, Wasti up to 20 and with money. Both are also there to colour in, and in colour to cut out.', 'Las fichas tienen dos niveles: Ida cuenta y calcula hasta 10; Wasti, hasta 20 y con dinero. Además, los dos para colorear y, en color, para recortar.'), ('dorf', 'taschengeld', 'rechenblatt', 'tiere', 'figuren'), 'grund')}
+{ab('Schlaubergen', t('Rechnen, malen, basteln', 'Maths, colouring, crafts', 'Cuentas, dibujos y manualidades'), t('Die Rechenblätter haben zwei Stufen: Ida zählt und rechnet bis 10, Wasti bis 20 und mit Geld. Dazu gibt es beide zum Ausmalen und in Farbe zum Ausschneiden.', 'The maths sheets have two levels: Ida counts and calculates up to 10, Wasti up to 20 and with money. Both are also there to colour in, and in colour to cut out.', 'Las fichas tienen dos niveles: Ida cuenta y calcula hasta 10; Wasti, hasta 20 y con dinero. Además, los dos para colorear y, en color, para recortar.'), ('dorf', 'sparplan', 'rechenblatt', 'tiere', 'figuren'), 'grund')}
 <section class="breit" style="padding-bottom:20px"><p class="klein">{t('Zuhause, in Kita und Schule dürft ihr alles kostenlos ausdrucken, kopieren und weitergeben. Bitte nicht verkaufen.', 'At home, in nursery and at school you may print, copy and share everything for free. Please don’t sell it.', 'En casa, en la guardería y en el colegio podéis imprimir, copiar y compartir todo gratis. Por favor, no lo vendáis.')}</p></section>
 {spendenkarte(l)}"""
     seite(l, 'ausdrucken.html', t('Zum Ausdrucken: Pferde und Rechnen – MaWiSys', 'Printables: horses and maths – MaWiSys', 'Para imprimir: caballos y cuentas – MaWiSys'), t('Kostenlose Vorlagen für Kinder: Ausmalbilder, Figuren zum Ausschneiden, Pflege-Plan fürs Pferd und Rechenblätter bis 20. Ohne Anmeldung.', 'Free printables for children: colouring pages, cut-out characters, a horse care plan and maths sheets up to 20. No sign-up.', 'Fichas gratis para niños: dibujos para colorear, figuras para recortar, plan de cuidados del caballo y cuentas hasta 20. Sin registro.'), c)
@@ -537,35 +533,7 @@ NEU = [
  ('golemball', 'golemball', ('Golemball',) * 3, [('1.0.1', 'a', ('Neues App-Symbol und neues Startbild.', 'New app icon and new launch screen.', 'Nuevo icono y nueva pantalla de inicio.'))]),
  ('gassenfaeuste', 'gassenfaeuste', ('Gassenfäuste',) * 3, [('1.1.0', 'a', ('Jetzt auch für das iPad, mit voller Bildbreite. Neues App-Symbol. Das Bildschirmwackeln beachtet die Einstellung „Bewegung reduzieren“.', 'Now available for iPad, using the full screen width. New app icon. Screen shake respects the Reduce Motion setting.', 'Ahora también para iPad, a pantalla completa. Nuevo icono. El temblor de pantalla respeta el ajuste «Reducir movimiento».'))]),
 ]
-def taschengeld(l):
-    t = lambda *a: a[I[l]]; p = '' if l == 'de' else '../'
-    J = lambda a: (a[I[l]] if isinstance(a, tuple) else a) + t(' Jahre', ' years', ' años')
-    zeilen = ''.join(f'<tr{" class=klein4" if k < 3 else ""}><th scope="row">{J(a)}</th><td>{betrag(l, x, y)}</td><td>{t("pro Woche", "per week", "semanal") if w == "w" else t("pro Monat", "per month", "mensual")}</td></tr>' for k, (a, x, y, w) in enumerate(TG))
-    regeln = t([('Ein fester Tag', 'Das Geld kommt immer am selben Tag, ohne dass dein Kind danach fragen muss.'), ('Dein Kind entscheidet', 'Es darf auch etwas kaufen, das du unnötig findest. Aus einem Fehlkauf lernt es mehr als aus einem Verbot.'), ('Kein Lohn, keine Strafe', 'Taschengeld gibt es unabhängig von Noten, Mithilfe und Streit.'), ('Einmal im Jahr neu reden', 'Am Geburtstag schaut ihr gemeinsam, ob der Betrag noch passt.')],
-               [('A fixed day', 'The money always arrives on the same day, without your child having to ask.'), ('Your child decides', 'They may also buy something you find unnecessary. A bad buy teaches more than a ban.'), ('No wage, no punishment', 'Pocket money does not depend on marks, chores or arguments.'), ('Talk again once a year', 'On their birthday, check together whether the amount still fits.')],
-               [('Un día fijo', 'El dinero llega siempre el mismo día, sin que tu hijo tenga que pedirlo.'), ('Tu hijo decide', 'También puede comprar algo que a ti te parezca innecesario. De una mala compra se aprende más que de una prohibición.'), ('Ni sueldo ni castigo', 'La paga no depende de las notas, de ayudar en casa ni de las discusiones.'), ('Hablar de nuevo una vez al año', 'En su cumpleaños, mirad juntos si la cantidad sigue siendo adecuada.')])
-    F = t([('Ab wann bekommt mein Kind Taschengeld?', 'Spätestens zum Schulstart mit sechs oder sieben Jahren, so rät es das Deutsche Jugendinstitut. Wer früher anfangen möchte, beginnt mit einem kleinen Betrag.'), ('Wöchentlich oder monatlich?', 'Bis etwa zehn Jahre jede Woche, weil ein Monat für kleine Kinder kaum zu überblicken ist. Danach einmal im Monat.'), ('Bar oder aufs Konto?', 'Am Anfang bar. Münzen kann man anfassen, zählen und in Gläser sortieren.'), ('Müssen Eltern Taschengeld zahlen?', 'Die Tabelle ist eine Empfehlung, keine Vorschrift. Wichtiger als die Höhe ist, dass das Geld regelmäßig kommt und zu eurer Familie passt.')],
-          [('When should my child start getting pocket money?', 'By the time they start school at six or seven, says the German Youth Institute. If you want to start earlier, begin with a small amount.'), ('Weekly or monthly?', 'Weekly until about age ten, because a month is hard for young children to grasp. After that, once a month.'), ('Cash or bank account?', 'Cash at first. Coins can be touched, counted and sorted into jars.'), ('Do parents have to pay pocket money?', 'The table is a recommendation, not a rule. What matters more than the amount is that the money arrives regularly and suits your family.')],
-          [('¿Cuándo empezar con la paga?', 'Como muy tarde al empezar el colegio, con seis o siete años, según el Instituto Alemán de la Juventud. Si quieres empezar antes, hazlo con una cantidad pequeña.'), ('¿Cada semana o cada mes?', 'Cada semana hasta los diez años más o menos, porque un mes es difícil de abarcar para los pequeños. Después, una vez al mes.'), ('¿En efectivo o en cuenta?', 'Al principio en efectivo. Las monedas se pueden tocar, contar y repartir en botes.'), ('¿Es obligatorio dar paga?', 'La tabla es una recomendación, no una norma. Más importante que la cantidad es que llegue con regularidad y encaje en vuestra familia.')])
-    c = f'''<p class="brot breit"><a href="index.html">← {t('Startseite', 'Home', 'Inicio')}</a></p>
-<section class="breit geldkopf"><div>
-  <p class="schild">{t('Für Eltern', 'For parents', 'Para familias')}</p>
-  <h1>{t('Taschengeld-Tabelle: Wie viel ist richtig?', 'Pocket money: how much is right?', 'La paga: ¿cuánto es adecuado?')}</h1>
-  <p class="lauf" style="margin-top:18px;font-size:20px;max-width:680px">{t('Die Beträge für jedes Alter auf einen Blick, nach der aktuellen Empfehlung des Deutschen Jugendinstituts. Dazu vier einfache Regeln und ein Sparplan zum Ausdrucken.', 'Amounts for every age at a glance, following the current recommendation of the German Youth Institute for families in Germany. Plus four simple rules and a savings plan to print.', 'Las cantidades por edad de un vistazo, según la recomendación actual del Instituto Alemán de la Juventud para familias en Alemania. Además, cuatro reglas sencillas y un plan de ahorro para imprimir.')}</p></div>
-  <img class="geldwasti" src="{p}img/tiere/wasti.webp" alt="{t('Waschbär Wasti', 'Wasti the raccoon', 'El mapache Wasti')}">
-</section>
-<section class="weiss"><div class="breit ab" style="padding-top:56px">
-  <table class="geldtab"><caption class="nurlesen">{t('Taschengeld nach Alter', 'Pocket money by age', 'Paga por edad')}</caption><thead><tr><th scope="col">{t('Alter', 'Age', 'Edad')}</th><th scope="col">{t('Taschengeld', 'Pocket money', 'Paga')}</th><th scope="col">{t('Wie oft', 'How often', 'Frecuencia')}</th></tr></thead><tbody>{zeilen}</tbody></table>
-  <p class="klein" style="max-width:720px">{t('Quelle: Deutsches Jugendinstitut, Expertise „Taschengeld und Gelderziehung“, September 2025. Es sind Richtwerte, keine Vorschrift.', 'Source: German Youth Institute (DJI), report “Taschengeld und Gelderziehung”, September 2025. These are guide values, not rules.', 'Fuente: Instituto Alemán de la Juventud (DJI), informe «Taschengeld und Gelderziehung», septiembre de 2025. Son valores orientativos, no normas.')} <a href="https://www.dji.de/themen/jugend/taschengeld.html">{t('Zur Quelle', 'Go to the source', 'Ver la fuente')}</a></p>
-</div></section>
-<section class="breit ab"><h2>{t('Vier Regeln, die helfen', 'Four rules that help', 'Cuatro reglas que ayudan')}</h2><div class="regeln">{''.join(f'<div class="feld {"abab"[k]}"><h3>{a}</h3><p>{b}</p></div>' for k, (a, b) in enumerate(regeln))}</div></section>
-<section class="weiss"><div class="breit ab"><p class="ober">{t('Gratis für Eltern', 'Free for parents', 'Gratis para familias')}</p><h2>{t('Zum Ausdrucken und zum Üben', 'To print and to practise', 'Para imprimir y practicar')}</h2>{druckkarten(l, ('taschengeld', 'rechenblatt'))}
-  <div class="feld b" style="margin-top:28px"><h3>{t('Mit Wasti am Naschstand üben', 'Practise with Wasti at the Sweet Shop', 'Practicar con Wasti en el puesto de dulces')}</h3><p>{t('In unserem Lernspiel Schlaubergen kaufen Kinder bei Waschbär Wasti mit ihrem Taschengeld ein und sparen auf etwas Größeres. Der Naschstand ist kostenlos, ohne Werbung und ohne Anmeldung.', 'In our learning game Schlaubergen, children shop with their pocket money at Wasti the raccoon’s stall and save up for something bigger. The Sweet Shop is free, with no ads and no sign-up.', 'En nuestro juego Schlaubergen, los niños compran con su paga en el puesto del mapache Wasti y ahorran para algo más grande. El puesto de dulces es gratis, sin anuncios ni registro.')}</p><div class="reihe" style="margin-top:20px"><a class="btn dunkel" href="{store('sb', l)}">{t('Im App Store', 'App Store', 'App Store')}</a><a class="btn rand" href="schlaubergen.html">{t('Mehr erfahren', 'Learn more', 'Más información')}</a></div></div>
-</div></section>
-<section class="breit ab grund"><h2>{t('Fragen von Eltern', 'Questions from parents', 'Preguntas de las familias')}</h2>{fragen(F)}</section>'''
-    seite(l, 'taschengeld.html', t('Taschengeld-Tabelle 2027: Wie viel in welchem Alter? – MaWiSys', 'Pocket money by age: a table for parents – MaWiSys', 'Tabla de paga por edad – MaWiSys'), t('Wie viel Taschengeld in welchem Alter? Die aktuelle Empfehlung des Deutschen Jugendinstituts als Tabelle, vier Regeln und ein Sparplan zum Ausdrucken, kostenlos.', 'How much pocket money at what age? The current recommendation of the German Youth Institute as a table, four rules and a free savings plan to print.', '¿Cuánta paga a cada edad? La recomendación actual del Instituto Alemán de la Juventud en una tabla, cuatro reglas y un plan de ahorro gratis para imprimir.'), c)
-
-SEITEN = ['index.html', 'pferdehof.html', 'schlaubergen.html', 'taschengeld.html', 'ausdrucken.html', 'neuigkeiten.html', 'kawumm.html', 'boxbert.html', 'golemball.html', 'gassenfaeuste.html', 'hilfe.html', 'datenschutz.html']
+SEITEN = ['index.html', 'pferdehof.html', 'schlaubergen.html', 'ausdrucken.html', 'neuigkeiten.html', 'kawumm.html', 'boxbert.html', 'golemball.html', 'gassenfaeuste.html', 'hilfe.html', 'datenschutz.html']
 def seitenliste():
     """sitemap.xml und robots.txt: die Liste aller Seiten für Google und andere Suchmaschinen"""
     adr = lambda s, n: ADR + ('' if s == 'de' else s + '/') + ('' if n == 'index.html' else n)
@@ -619,7 +587,7 @@ def textseiten(l):
 
 if __name__ == '__main__':
     for l in L:
-        startseite(l); pferdehof(l); schlaubergen(l); textseiten(l); ausdrucken(l); unterstuetzen(l); taschengeld(l); neuigkeiten(l)
+        startseite(l); pferdehof(l); schlaubergen(l); textseiten(l); ausdrucken(l); unterstuetzen(l); neuigkeiten(l)
         for k in GR: grosses(l, k)
     seitenliste()
-    print('fertig:', 13 if MITSPENDE else 12, 'Seiten in 3 Sprachen')
+    print('fertig:', 12 if MITSPENDE else 11, 'Seiten in 3 Sprachen')
