@@ -128,7 +128,7 @@ def bild(l, n, alt, kl='bild', faul=True):
 
 def film(l):
     p = '' if l == 'de' else '../'
-    a = ('Hella galoppiert mit einem Kind im Sattel über die Abendwiese', 'Hella canters across the evening meadow with a child in the saddle', 'Hella galopa por el prado al atardecer con un niño en la silla')[I[l]]
+    a = ('Hella galoppiert mit einem Kind im Sattel über die Abendwiese und springt über einen Baumstamm', 'Hella canters across the evening meadow with a child in the saddle and jumps over a log', 'Hella galopa por el prado al atardecer con un niño en la silla y salta un tronco')[I[l]]
     h = ('Film anhalten oder abspielen', 'Pause or play the clip', 'Pausar o reproducir el vídeo')[I[l]]
     return f'''<video class="film" muted loop playsinline autoplay preload="metadata" width="480" height="840" poster="{p}img/ausritt.webp" aria-label="{a}"><source src="{p}img/ausritt.mp4" type="video/mp4"><img src="{p}img/ausritt.webp" alt="{a}"></video>
     <button class="halt" type="button" aria-pressed="false" aria-label="{h}"><svg class="p1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="p2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>'''
