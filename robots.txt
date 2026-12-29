@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mawisys.github.io/sitemap.xml

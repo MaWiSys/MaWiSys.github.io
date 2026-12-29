@@ -9,3 +9,5 @@
 | Bildchen im Pflege-Plan und Rechenblatt (`bau/druck/ding_*`, `tool_*`, `ida.png`, `wasti.png`) | Eigene Spielbilder aus Pferdehof und Schlaubergen in Grautönen; Brezen, Semmeln, Münzen selbst gezeichnet | eigene |
 | QR-Codes in `img/qr/` | Selbst erzeugt mit `bau/qr.py` (OpenCV, Apache-Lizenz 2.0), kein Online-Dienst | eigene |
 | Figuren zum Ausschneiden (`bau/druck/figur_ida.jpg`, `figur_wasti.jpg`) | Eigene Tierfiguren von Schlaubergen (`game/art/figuren/`) | eigene |
+| Schlaubergen-Logo in Farbe (`img/*/logo-schlaubergen.webp`) und zum Ausmalen (`bau/druck/dorf.png`) | Am 29.12.2026 mit ChatGPT aus den eigenen Figuren und dem Dorfplatz von Schlaubergen erstellt (Entscheidung Marco); Untertitel in Englisch und Spanisch ergänzt mit `bau/logobild.py` | eigene, mit KI erstellt |
+| Beträge der Taschengeld-Tabelle | Deutsches Jugendinstitut, Expertise „Taschengeld und Gelderziehung“, September 2025, auf der Seite genannt und verlinkt; Texte selbst geschrieben | Quelle genannt |
