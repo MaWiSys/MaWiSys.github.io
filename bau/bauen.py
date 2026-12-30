@@ -23,9 +23,9 @@ GP = GOO % 'pferdehof'
 SPENDE = ''
 # Malbücher bei Amazon: Link erst eintragen, wenn das Buch wirklich zu kaufen ist. Ohne Link bleibt es unsichtbar. Vorschau: BUCHVORSCHAU=1
 BUCH = [('pferdehof', '', ('Mein Pferde-Malbuch', 'My horse colouring book', 'Mi libro de caballos para colorear'),
-         ('Pferde vom Pferdehof Sonnenalm zum Ausmalen, dazu Labyrinthe, Punkte-Rätsel und Seiten zum Selbermalen. 36 Seiten in A4.', 'Horses from the game to colour in, plus mazes, dot-to-dot puzzles and pages for your own drawings. 36 pages, A4.', 'Caballos del juego para colorear, laberintos, dibujos de unir puntos y páginas para dibujar. 36 páginas en A4.')),
+         ('37 große Ausmalbilder rund um den Pferdehof Sonnenalm, dazu 14 Rätsel, ein Steckbrief und eine Urkunde. 64 Seiten in A4.', '37 large colouring pictures from the horse farm in the game, plus 14 puzzles, a horse profile to fill in and a certificate. 64 pages, A4.', '37 dibujos grandes para colorear de la granja de caballos del juego, 14 acertijos, una ficha para rellenar y un diploma. 64 páginas en A4.')),
         ('schlaubergen', '', ('Mein Mal- und Rätselbuch', 'My colouring and puzzle book', 'Mi libro de dibujos y acertijos'),
-         ('22 Ausmalbilder mit elf Freunden aus Schlaubergen und 22 Rätsel zum Zählen und Rechnen. Lösungen hinten im Buch. 50 Seiten in A4.', '22 pictures of eleven friends from Schlaubergen to colour in and 22 counting and maths puzzles. Answers at the back. 50 pages, A4.', '22 dibujos de once amigos de Schlaubergen para colorear y 22 acertijos para contar y calcular. Soluciones al final. 50 páginas en A4.'))]
+         ('22 Ausmalbilder mit elf Freunden aus Schlaubergen und 22 Rätsel zum Zählen und Rechnen bis 20, dazu 5 Extra-Bilder, 5 Extra-Rätsel und eine Urkunde. 64 Seiten in A4.', '22 pictures of eleven friends from Schlaubergen to colour in and 22 counting and maths puzzles up to 20, plus 5 extra pictures, 5 extra puzzles and a certificate. 64 pages, A4.', '22 dibujos de once amigos de Schlaubergen para colorear y 22 acertijos para contar y calcular hasta 20, además de 5 dibujos y 5 acertijos extra y un diploma. 64 páginas en A4.'))]
 BUCH_PREIS = '9,99 €'
 def buchda(): return [b for b in BUCH if b[1] or os.environ.get('BUCHVORSCHAU')]
 def buecher(l, nur=None):
@@ -33,7 +33,7 @@ def buecher(l, nur=None):
     if not b: return ''
     knopf = lambda u: f'<a class="btn dunkel" href="{u}" rel="noopener">{t("Bei Amazon", "On Amazon", "En Amazon")}</a>' if u else f'<span class="btn dunkel">{t("Bei Amazon", "On Amazon", "En Amazon")}</span>'
     k = ''.join(f'<div class="buch"><img src="{p}img/buch-{n}.webp" width="560" height="792" alt="{x[I[l]]}" loading="lazy"><div><h3>{x[I[l]]}</h3><p>{y[I[l]]}</p><p class="klein">{t(f"Taschenbuch, ab 4 Jahren, {BUCH_PREIS}", "Paperback in German, ages 4 and up", "Libro en alemán, a partir de 4 años")}</p>{knopf(u)}</div></div>' for n, u, x, y in b)
-    return f'''<section class="breit ab" id="malbuch"><p class="ober">{t("Als Buch", "As a book", "En libro")}</p><h2>{t("Noch mehr zum Ausmalen", "Even more to colour in", "Aún más para colorear")}</h2><div class="buecher">{k}</div><p class="klein" style="margin-top:16px">{t("Bilder mit KI erstellt.", "Pictures created with AI.", "Imágenes creadas con IA.")}</p></section>'''
+    return f'''<section class="breit ab" id="malbuch"><p class="ober">{t("Als Buch", "As a book", "En libro")}</p><h2>{t("Noch mehr zum Ausmalen", "Even more to colour in", "Aún más para colorear")}</h2><div class="buecher">{k}</div><p class="klein" style="margin-top:16px">{t("Bilder und Texte mit KI erstellt.", "Pictures and texts created with AI.", "Imágenes y textos creados con IA.")}</p></section>'''
 MITSPENDE = bool(SPENDE or os.environ.get('VORSCHAU'))
 # Seiten ohne Links nach außen (außer Store-Knöpfen) und Seiten der Spiele für Große
 KIND = ('pferdehof.html', 'schlaubergen.html', 'ausdrucken.html')
