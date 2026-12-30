@@ -2,7 +2,7 @@
 """Baut die Webseite in Deutsch, Englisch und Spanisch.
 Aufruf: python3 bau/bauen.py   (schreibt *.html im Hauptordner sowie in en/ und es/)
 Texte: hier, dazu bau/hilfe.html und bau/datenschutz.html (Deutsch) mit bau/en.txt und bau/es.txt (Übersetzung je Absatz)."""
-import re, os, pathlib, html
+import json, re, os, pathlib, html
 W = pathlib.Path(__file__).resolve().parent.parent
 B = W / 'bau'
 ADR = 'https://mawisys.github.io/'
@@ -179,7 +179,8 @@ MALEN = {'pf': [('hella-hof', ('Hella auf dem Hof', 'Hella in the yard', 'Hella 
                 ('wasti-naschstand', ('Wasti am Naschstand', 'Wasti at the sweet shop', 'Wasti en su puesto')), ('wasti-sparen', ('Wasti spart', 'Wasti saving money', 'Wasti ahorrando'))]}
 def bilderwand(l, k):
     p = '' if l == 'de' else '../'
-    return '<div class="malwand">' + ''.join(f'<a{" class=" + chr(34) + "quer" + chr(34) if n == "dorf" else ""} href="{p}druck/{l}/{n}.pdf"><img src="{p}img/{l}/mal-{n}.webp" width="{860 if n == "dorf" else 420}" height="{668 if n == "dorf" else 625}" alt="" loading="lazy"><b>{x[I[l]]}</b></a>' for n, x in MALEN[k]) + '</div>'
+    t = lambda *a: a[I[l]]; q = lambda n: n == 'dorf'
+    return '<div class="malwand">' + ''.join(f'<div{" class=" + chr(34) + "quer" + chr(34) if q(n) else ""}><a class="zumalen" href="malen.html#{n}"><img src="{p}img/{l}/mal-{n}.webp" width="{860 if q(n) else 420}" height="{668 if q(n) else 625}" alt="" loading="lazy"><b>{x[I[l]]}</b></a><span class="wahl"><a class="los" href="malen.html#{n}" aria-label="{x[I[l]]}: {t("ausmalen", "colour in", "colorear")}">{t("Ausmalen", "Colour in", "Colorear")}</a><a href="{p}druck/{l}/{n}.pdf" aria-label="{x[I[l]]}: {t("drucken", "print", "imprimir")}">{t("Drucken", "Print", "Imprimir")}</a></span></div>' for n, x in MALEN[k]) + '</div>'
 def druckkarten(l, nur=None):
     t = lambda *a: a[I[l]]; p = '' if l == 'de' else '../'
     return '<div class="druck">' + ''.join(f'<a href="{p}druck/{l}/{n}.pdf"><img src="{p}img/{l}/druck-{n}.webp" width="{702 if n == "dorf" else 496}" height="{496 if n == "dorf" else 702}" alt="" loading="lazy"><span><b>{ti[I[l]]}</b><span>{x[I[l]]}</span><i>PDF, A4, {s} {t("Seite" if s == 1 else "Seiten", "page" if s == 1 else "pages", "página" if s == 1 else "páginas")}</i></span></a>' for n, ti, x, s in (sorted((d for d in DRUCK if d[0] in nur), key=lambda d: nur.index(d[0])) if nur else DRUCK)) + '</div>'
@@ -498,6 +499,51 @@ def grosses(l, k):
     satz = re.match(r'.*?[.](?= |$)', x('text'))[0]
     seite(l, g['datei'] + '.html', x('name') + ' – MaWiSys', satz + ' ' + t('Für Handy und Tablet, auch offline.', 'For phone and tablet, offline too.', 'Para móvil y tableta, también sin conexión.'), c)
 
+# ---------------------------------------------------------------- Ausmalen am Bildschirm (malen.html#<bild>, Linienbilder aus bau/malbilder.py)
+def malen(l):
+    t = lambda *a: a[I[l]]; p = '' if l == 'de' else '../'
+    ic = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
+    art = lambda a, x, d, an=False: f'<button type="button" data-art="{a}" aria-pressed="{"true" if an else "false"}">{ic(d)}<span>{x}</span></button>'
+    tat = lambda a, x, d: f'<button type="button" id="{a}">{ic(d)}<span>{x}</span></button>'
+    STIFT = '<path d="M4 20l1-5L16 4l4 4L9 19z" /><path d="M14 6l4 4"/>'
+    toene = [('#E5322D', 'Rot', 'Red', 'Rojo'), ('#F58220', 'Orange', 'Orange', 'Naranja'), ('#FFCF33', 'Gelb', 'Yellow', 'Amarillo'), ('#F4DDA0', 'Blond', 'Blond', 'Rubio'), ('#9BD14B', 'Hellgrün', 'Light green', 'Verde claro'), ('#2E9E4A', 'Grün', 'Green', 'Verde'),
+             ('#25B7B0', 'Türkis', 'Turquoise', 'Turquesa'), ('#7CC8F5', 'Hellblau', 'Light blue', 'Azul claro'), ('#2566C8', 'Blau', 'Blue', 'Azul'), ('#8A4FC7', 'Lila', 'Purple', 'Morado'), ('#F48FC1', 'Rosa', 'Pink', 'Rosa'), ('#D6267B', 'Pink', 'Hot pink', 'Fucsia'),
+             ('#F6C9A3', 'Beige', 'Beige', 'Beis'), ('#C98B4B', 'Hellbraun', 'Light brown', 'Marrón claro'), ('#7A4A22', 'Braun', 'Brown', 'Marrón'), ('#A9AFB8', 'Grau', 'Grey', 'Gris'), ('#5B626D', 'Dunkelgrau', 'Dark grey', 'Gris oscuro'), ('#26262B', 'Schwarz', 'Black', 'Negro')]
+    daten = json.dumps({'bilder': {n: x[I[l]] for k in ('pf', 'sb') for n, x in MALEN[k]}, 'pfad': f'{p}img/{l}/', 'fehler': t('Das Bild lässt sich gerade nicht laden.', 'The picture can’t be loaded right now.', 'El dibujo no se puede cargar ahora.'),
+        'neu': t('Alles löschen und neu anfangen?', 'Clear everything and start again?', '¿Borrar todo y empezar de nuevo?'), 'weg': t('Dein Bild ist noch nicht gesichert. Trotzdem zurück?', 'Your picture has not been saved yet. Go back anyway?', 'Tu dibujo aún no está guardado. ¿Volver de todos modos?')}, ensure_ascii=False)
+    h = f"""<!doctype html>
+<html lang="{l}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{t('Ausmalen – MaWiSys', 'Colouring – MaWiSys', 'Colorear – MaWiSys')}</title>
+<meta name="description" content="{t('Pferde und Tiere direkt am Bildschirm ausmalen, mit Finger oder Stift. Kostenlos und ohne Anmeldung.', 'Colour in horses and animals right on the screen, with a finger or stylus. Free, no sign-up.', 'Colorea caballos y animales en la pantalla, con el dedo o un lápiz digital. Gratis y sin registro.')}">
+<link rel="canonical" href="{ADR}{'' if l == 'de' else l + '/'}malen.html">
+{''.join(f'<link rel="alternate" hreflang="{s}" href="{ADR}{"" if s == "de" else s + "/"}malen.html">' + chr(10) for s in L)}<meta name="theme-color" content="#F2F9FF">
+<link rel="icon" href="{p}logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{p}logo/apple-touch-icon.png">
+<link rel="stylesheet" href="{p}malen.css">
+</head>
+<body>
+<main>
+<header><a id="heim" href="ausdrucken.html">{ic('<path d="M15 5l-7 7 7 7"/>')}<span>{t('Alle Bilder', 'All pictures', 'Todos')}</span></a><h1 id="titel">{t('Ausmalen', 'Colouring', 'Colorear')}</h1></header>
+<div id="platz"><div id="blatt"><canvas id="farbe"></canvas><img id="linie" alt="" draggable="false"></div></div>
+<div id="kasten">
+<div class="gruppe arten" role="group" aria-label="{t('Werkzeug', 'Tool', 'Herramienta')}">{art('stift', t('Stift', 'Pen', 'Lápiz'), STIFT, True)}{art('zauber', t('Zauberstift', 'Magic pen', 'Mágico'), '<path d="M3 21l11-11 2 2L5 23z" transform="translate(0 -2)"/><path d="M18 2l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>')}{art('eimer', t('Farbeimer', 'Fill', 'Cubo'), '<path d="M4 12l8-8 8 8-7 7a2 2 0 0 1-3 0z"/><path d="M4 12h16"/><path d="M21 16c1 2 1.500 2.500 1.500 3.500a1.500 1.500 0 0 1-3 0c0-1 .5-1.500 1.500-3.500z"/>')}{art('radierer', t('Radierer', 'Eraser', 'Goma'), '<path d="M8 20l-5-5 11-11 7 7-9 9z"/><path d="M9 9l7 7"/><path d="M12 20h9"/>')}</div>
+<div class="gruppe dicken" role="group" aria-label="{t('Strichdicke', 'Thickness', 'Grosor')}">{''.join(f'<button type="button" data-dick="{d}" aria-pressed="{"true" if d == 34 else "false"}" aria-label="{x}"><i style="width:{g}px;height:{g}px"></i></button>' for d, g, x in ((14, 9, t('Dünn', 'Thin', 'Fino')), (34, 17, t('Mittel', 'Medium', 'Medio')), (72, 28, t('Dick', 'Thick', 'Grueso'))))}</div>
+<div class="gruppe toene" role="group" aria-label="{t('Farbe', 'Colour', 'Color')}">{''.join(f'<button type="button" data-ton="{x[0]}" aria-pressed="false" aria-label="{x[1 + I[l]]}" style="background:{x[0]}"></button>' for x in toene)}</div>
+<div class="gruppe taten">{tat('zurueck', t('Zurück', 'Undo', 'Deshacer'), '<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6"/>')}{tat('neu', t('Neu', 'New', 'Nuevo'), '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>')}{tat('sichern', t('Sichern', 'Save', 'Guardar'), '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>')}{tat('drucken', t('Drucken', 'Print', 'Imprimir'), '<path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7z"/>')}</div>
+</div>
+</main>
+<dialog id="frage"><p id="fragetext"></p><div><button type="button" id="nein">{t('Weitermalen', 'Keep colouring', 'Seguir')}</button><button type="button" id="ja">{t('Ja', 'Yes', 'Sí')}</button></div></dialog>
+<img id="druckbild" alt="">
+<script>window.MALEN = {daten};</script>
+<script src="{p}malen.js"></script>
+</body>
+</html>
+"""
+    (W / 'malen.html' if l == 'de' else W / l / 'malen.html').write_text(h)
+
 # ---------------------------------------------------------------- Zum Ausdrucken
 def ausdrucken(l):
     t = lambda *a: a[I[l]]
@@ -509,9 +555,9 @@ def ausdrucken(l):
   <p class="schild">{t('Gratis für Eltern', 'Free for parents', 'Gratis para familias')}</p>
   <h1>{t('Zum Ausdrucken', 'Printables', 'Para imprimir')}</h1>
   <p class="lauf" style="margin-top:18px;font-size:20px;max-width:720px">{t('Etwas für den Kühlschrank: Pferde und Tiere ausmalen, rechnen, Figuren und eine Uhr basteln. Ohne Anmeldung, auf A4 und bis auf die Figuren in Schwarz-Weiß, damit es wenig Tinte braucht.', 'Something for the fridge door: colour in horses and animals, do sums, make characters and a clock. No sign-up, on A4 and, apart from the characters, in black and white to save ink.', 'Algo para la puerta de la nevera: colorear caballos y animales, hacer cuentas y recortar figuras y un reloj. Sin registro, en A4 y, salvo las figuras, en blanco y negro para gastar poca tinta.')}</p>
-  <p class="klein" style="margin-top:14px;max-width:720px">{t('<b>Kein Drucker da?</b> Auf dem iPad geht das Ausmalen auch am Bildschirm: Bild antippen, Bildschirmfoto machen, auf die kleine Vorschau tippen und mit dem Finger oder dem Apple Pencil malen.', '<b>No printer?</b> You can also colour in on an iPad: tap a picture, take a screenshot, tap the small preview and draw with your finger or Apple Pencil.', '<b>¿Sin impresora?</b> En el iPad también se puede colorear en la pantalla: toca un dibujo, haz una captura, toca la miniatura y pinta con el dedo o con el Apple Pencil.')}</p>
+  <p class="lauf" style="margin-top:14px;max-width:720px">{t('<b>Neu: gleich am Bildschirm ausmalen.</b> Tippt auf ein Bild und malt los, mit dem Finger oder dem Apple Pencil.', '<b>New: colour in on screen.</b> Tap a picture and start, with a finger or Apple Pencil.', '<b>Nuevo: colorear en la pantalla.</b> Toca un dibujo y empieza, con el dedo o con el Apple Pencil.')}</p>
 </section>
-{ab(t(*PF), t('Pferde zum Ausmalen', 'Horses to colour', 'Caballos para colorear'), t('Hella und Fernanda aus dem Spiel. Tippt auf ein Bild, dann öffnet es sich zum Ausdrucken.', 'Hella and Fernanda from the game. Tap a picture to open it for printing.', 'Hella y Fernanda, del juego. Toca un dibujo para abrirlo e imprimirlo.'), bilderwand(l, 'pf') + alle('ausmalbilder', 6), 'weiss', t('Hella und Fernanda gibt es auch als Spiel. Gratis testen:', 'Hella and Fernanda also star in a game. Try it for free:', 'Hella y Fernanda también tienen su juego. Pruébalo gratis:'), f'<a class="btn dunkel" href="{store("pf", l)}">{ap}</a><a class="btn rand" href="{GP}">{go}</a>')}
+{ab(t(*PF), t('Pferde zum Ausmalen', 'Horses to colour', 'Caballos para colorear'), t('Hella und Fernanda aus dem Spiel. Tippt auf ein Bild und malt es gleich hier aus, oder druckt es.', 'Hella and Fernanda from the game. Tap a picture to colour it in right here, or print it.', 'Hella y Fernanda, del juego. Toca un dibujo para colorearlo aquí mismo o imprímelo.'), bilderwand(l, 'pf') + alle('ausmalbilder', 6), 'weiss', t('Hella und Fernanda gibt es auch als Spiel. Gratis testen:', 'Hella and Fernanda also star in a game. Try it for free:', 'Hella y Fernanda también tienen su juego. Pruébalo gratis:'), f'<a class="btn dunkel" href="{store("pf", l)}">{ap}</a><a class="btn rand" href="{GP}">{go}</a>')}
 {ab('Schlaubergen', t('Rechnen, malen, basteln', 'Maths, colouring, crafts', 'Cuentas, dibujos y manualidades'), t('Die Rechenblätter haben zwei Stufen: Ida zählt und rechnet bis 10, Wasti bis 20 und mit Geld. Dazu gibt es beide zum Ausmalen, in Farbe zum Ausschneiden und eine Uhr zum Basteln.', 'The maths sheets have two levels: Ida counts and calculates up to 10, Wasti up to 20 and with money. Both are also there to colour in and in colour to cut out, and there is a clock to make.', 'Las fichas tienen dos niveles: Ida cuenta y calcula hasta 10; Wasti, hasta 20 y con dinero. Además, los dos para colorear y, en color, para recortar, y un reloj para montar.'), bilderwand(l, 'sb') + druckkarten(l, ('uhr', 'rechenblatt', 'sparplan', 'figuren')), 'grund', t('Ida und Wasti gibt es auch als Spiel. Gratis testen, für iPhone und iPad:', 'Ida and Wasti also star in a game. Try it for free on iPhone and iPad:', 'Ida y Wasti también tienen su juego. Pruébalo gratis en iPhone y iPad:'), f'<a class="btn dunkel" href="{store("sb", l)}">{ap}</a>')}
 {buecher(l)}
 <section class="breit" style="padding-bottom:20px"><p class="klein">{t('Die Vorlagen von dieser Seite: Zuhause, in Kita und Schule dürft ihr alles kostenlos ausdrucken, kopieren und weitergeben. Bitte nicht verkaufen.', 'The printables on this page: at home, in nursery and at school you may print, copy and share everything for free. Please don’t sell it.', 'Las fichas de esta página: en casa, en la guardería y en el colegio podéis imprimir, copiar y compartir todo gratis. Por favor, no lo vendáis.')}</p></section>
@@ -564,7 +610,7 @@ NEU = [
    ('1.1.2', 'a', ('Die Menüs füllen jetzt den ganzen Bildschirm. Auf Tablets sind die Tasten größer, der Pause-Knopf liegt unten in der Mitte. Behoben: Der Zurück-Knopf verdeckte einen Erfolg.', 'Menus now fill the whole screen. On tablets the buttons are larger, with pause at the bottom centre. Fixed: the back button covered one of the achievements.', 'Los menús ocupan ahora toda la pantalla. En tabletas los botones son más grandes, con la pausa abajo en el centro. Corregido: el botón de volver tapaba uno de los logros.')),
    ('1.1.0', 'a', ('Jetzt auch für das iPad, mit voller Bildbreite. Neues App-Symbol. Das Bildschirmwackeln beachtet die Einstellung „Bewegung reduzieren“.', 'Now available for iPad, using the full screen width. New app icon. Screen shake respects the Reduce Motion setting.', 'Ahora también para iPad, a pantalla completa. Nuevo icono. El temblor de pantalla respeta el ajuste «Reducir movimiento».'))]),
 ]
-SEITEN = ['index.html', 'pferdehof.html', 'schlaubergen.html', 'ausdrucken.html', 'neuigkeiten.html', 'kawumm.html', 'boxbert.html', 'golemball.html', 'gassenfaeuste.html', 'hilfe.html', 'datenschutz.html']
+SEITEN = ['index.html', 'pferdehof.html', 'schlaubergen.html', 'ausdrucken.html', 'malen.html', 'neuigkeiten.html', 'kawumm.html', 'boxbert.html', 'golemball.html', 'gassenfaeuste.html', 'hilfe.html', 'datenschutz.html']
 def seitenliste():
     """sitemap.xml und robots.txt: die Liste aller Seiten für Google und andere Suchmaschinen"""
     adr = lambda s, n: ADR + ('' if s == 'de' else s + '/') + ('' if n == 'index.html' else n)
@@ -618,7 +664,7 @@ def textseiten(l):
 
 if __name__ == '__main__':
     for l in L:
-        startseite(l); pferdehof(l); schlaubergen(l); textseiten(l); ausdrucken(l); unterstuetzen(l); neuigkeiten(l)
+        startseite(l); pferdehof(l); schlaubergen(l); textseiten(l); ausdrucken(l); malen(l); unterstuetzen(l); neuigkeiten(l)
         for k in GR: grosses(l, k)
     seitenliste()
     print('fertig:', 12 if MITSPENDE else 11, 'Seiten in 3 Sprachen')

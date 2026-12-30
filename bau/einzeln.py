@@ -5,8 +5,7 @@ import pathlib, subprocess
 from pypdf import PdfReader, PdfWriter
 from PIL import Image
 W = pathlib.Path(__file__).resolve().parent.parent
-SEITEN = {'ausmalbilder': ('hella-hof', 'hella-koppel', 'hella-rahmen', 'fernanda-box', 'fernanda-springplatz', 'fernanda-rahmen'),
-          'tiere': ('ida-backstube', 'ida-teig', 'wasti-naschstand', 'wasti-sparen')}
+from einzeln_namen import SEITEN
 for l in ('de', 'en', 'es'):
     for pdf, namen in SEITEN.items():
         q = PdfReader(W / f'druck/{l}/{pdf}.pdf'); assert len(q.pages) == len(namen), (l, pdf)

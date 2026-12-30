@@ -1,0 +1,29 @@
+/* Ausmalen am Bildschirm (malen.html). Eigene kleine Datei, damit die Malfläche den ganzen Bildschirm bekommt. */
+@font-face{font-family:Baloo;src:url(schrift/baloo-2.woff2) format("woff2");font-weight:400 800}@font-face{font-family:Nunito;src:url(schrift/nunito.woff2) format("woff2");font-weight:200 1000}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%}
+body{font-family:Nunito,sans-serif;color:#12325B;background:#DDF0FF;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+main{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{display:flex;align-items:center;gap:12px;padding:8px 12px 2px}h1{font:800 20px/1.1 Baloo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header a{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 14px 0 8px;background:#fff;border-radius:22px;color:inherit;text-decoration:none;font-weight:800;font-size:15px;white-space:nowrap}
+svg{width:24px;height:24px;flex:none}
+#platz{display:grid;place-items:center;min-height:0;min-width:0}
+#blatt{position:relative;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(18,50,91,.22);touch-action:none;cursor:crosshair;opacity:0;transition:opacity .2s}.bereit #blatt{opacity:1}
+#blatt canvas,#blatt img{position:absolute;inset:0;width:100%;height:100%;display:block}#blatt img{pointer-events:none}
+#kasten{background:#fff;border-radius:20px 20px 0 0;padding:8px 10px;display:grid;grid-template-columns:1fr auto;gap:8px 10px;box-shadow:0 -3px 14px rgba(18,50,91,.12)}
+.gruppe{display:flex;gap:6px;align-items:center}
+button{font:800 12px/1 Nunito,sans-serif;color:inherit;border:0;background:#EAF5FF;border-radius:14px;min-height:50px;cursor:pointer;touch-action:manipulation}
+.arten button,.taten button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px}.arten span,.taten span{white-space:nowrap}
+.arten [aria-pressed=true],.dicken [aria-pressed=true]{background:#12325B;color:#fff}
+.dicken button{width:38px;display:grid;place-items:center;padding:0}.dicken i{border-radius:50%;background:currentColor;display:block}
+.toene{grid-column:1/-1;display:grid;grid-template-columns:repeat(9,1fr);gap:6px}.toene button{min-height:0;height:36px;border-radius:12px;border:2px solid rgba(18,50,91,.18)}.toene [aria-pressed=true]{border:4px solid #12325B;box-shadow:inset 0 0 0 2px #fff}
+.taten{grid-column:1/-1}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #0B6BB5;outline-offset:2px}
+dialog{margin:auto;border:0;border-radius:24px;padding:24px;max-width:340px;text-align:center;color:inherit;font:800 20px/1.25 Baloo,sans-serif}dialog::backdrop{background:rgba(18,50,91,.45)}dialog div{display:flex;gap:10px;margin-top:18px}dialog button{flex:1;font-size:16px}#nein{background:#FFCF33}
+#druckbild{display:none}
+/* Tablet hochkant: alles etwas größer */
+@media (min-width:641px) and (orientation:portrait){#kasten{padding:12px 18px;gap:12px 16px}.toene button{height:46px}button{font-size:14px;min-height:60px}.dicken button{width:52px}h1{font-size:26px}}
+/* Quer: Werkzeug rechts neben dem Bild */
+@media (orientation:landscape){main{grid-template:auto minmax(0,1fr)/minmax(0,1fr) auto}#platz{grid-row:1/3}header{grid-column:2;max-width:330px}#kasten{grid-column:2;width:clamp(250px,32vw,330px);border-radius:20px 0 0 0;grid-template-columns:1fr;align-content:space-between;overflow-y:auto;gap:8px;touch-action:pan-y}.arten,.taten{display:grid;grid-template-columns:1fr 1fr}.dicken button{flex:1}.toene{grid-template-columns:repeat(6,1fr)}button{font-size:14px}}
+@media (orientation:landscape) and (min-height:600px){#kasten{align-content:center;gap:16px;padding:14px;border-radius:20px 0 0 20px;margin:8px 0 14px;align-self:center;max-height:100%}button{min-height:64px;font-size:15px}.toene{gap:8px}.toene button{height:46px}h1{font-size:22px}}
+@media (orientation:landscape) and (max-height:480px){button{min-height:40px}.arten button,.taten button{flex-direction:row;gap:6px;font-size:12px}svg{width:18px;height:18px}.toene{grid-template-columns:repeat(9,1fr)}.toene button{height:26px;border-radius:8px}#kasten{gap:6px;padding:6px 8px}header{padding:4px 8px}h1{font-size:16px}}
+@media print{@page{margin:10mm}html,body{position:static;height:auto;background:#fff;overflow:visible}main,dialog{display:none!important}#druckbild{display:block;max-width:100%;max-height:270mm;margin:0 auto}}
