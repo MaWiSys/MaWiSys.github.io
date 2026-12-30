@@ -52,8 +52,8 @@
 51|The spoken instructions are silent
 52|Check that sound is switched on in the game and on the device.
 53|No. Progress is stored only on your device.
-54|Schlaubergen: Math and More
-55|Maths, telling the time, money and first aid for children aged 4 to 8 · formerly “Number Bakery” · <a href="datenschutz.html#rechenbaeckerei">Privacy for Schlaubergen</a>
+54|Schlaubergen: Preschool &amp; More
+55|Maths, telling the time, money and first aid for children aged 4 to 8 · formerly “Math and More” and “Number Bakery” · <a href="datenschutz.html#rechenbaeckerei">Privacy for Schlaubergen</a>
 56|What is it about?
 57|In the village of Schlaubergen (Clever Hills in the English game), every house has its own learning game. In Ida the hedgehog’s bakery, children count baked goods, add up prices and give change; at the town hall they read the clock. The tasks get easier or harder by themselves. Mistakes are explained kindly and never punished.
 58|How do I set the age or level?
@@ -118,7 +118,7 @@
 117|The spoken instructions use the device’s speech output or recordings included in the app; no data is sent to me.
 118|The parents’ area is protected by a maths question.
 119|one purchase in the parents’ area
-120|Schlaubergen: Math and More (German “Schlaubergen Rechnen und mehr”, Spanish “Schlaubergen: Mates y más”, formerly “Number Bakery”) is a learning game for children aged 4 to 8. It collects no personal data.
+120|Schlaubergen: Preschool &amp; More (German “Schlaubergen: Vorschule &amp; mehr”, Spanish “Schlaubergen: Infantil y más”, formerly “Schlaubergen: Math and More” and “Number Bakery”) is a learning game for children aged 4 to 8. It collects no personal data.
 121|No ads, no user account, no analytics tools, no trackers. There is a single link to the outside: “Rate the game” in the protected parents’ area opens the App Store or Google Play.
 122|The game runs without an internet connection; one is needed only to buy the full version and to restore that purchase. Progress and settings (age group, level, stickers) are stored only on the device.
 123|The tasks are read aloud using recordings included in the app. If a recording is missing for a sentence, the game uses the device’s built-in speech output. To my knowledge nothing leaves the device in the process; the speech settings of Apple or Google apply.

@@ -52,8 +52,8 @@
 51|No se oyen las instrucciones
 52|Comprueba que el sonido esté activado en el juego y en el dispositivo.
 53|No. La partida está solo en tu dispositivo.
-54|Schlaubergen: Mates y más
-55|Mates, la hora, dinero y primeros auxilios para niños de 4 a 8 años · antes «Panadería de Números» · <a href="datenschutz.html#rechenbaeckerei">Privacidad de Schlaubergen</a>
+54|Schlaubergen: Infantil y más
+55|Mates, la hora, dinero y primeros auxilios para niños de 4 a 8 años · antes «Mates y más» y «Panadería de Números» · <a href="datenschutz.html#rechenbaeckerei">Privacidad de Schlaubergen</a>
 56|¿De qué trata?
 57|En el pueblo de Schlaubergen (Villa Lista en el juego en español), cada casa tiene su propio juego para aprender. En la panadería de la erizo Ida se cuentan panes, se suman precios y se da el cambio; en el ayuntamiento se lee el reloj. Las tareas se vuelven más fáciles o más difíciles por sí solas. Los errores se explican con cariño y nunca se castigan.
 58|¿Cómo ajusto la edad o el nivel?
@@ -118,7 +118,7 @@
 117|Las instrucciones usan la voz del dispositivo o grabaciones incluidas; no se me envía ningún dato.
 118|El área para padres está protegida por una cuenta matemática.
 119|una compra en el área para padres
-120|Schlaubergen: Mates y más (en alemán «Schlaubergen Rechnen und mehr», en inglés «Schlaubergen: Math and More», antes «Panadería de Números») es un juego para aprender para niños de 4 a 8 años. No recopila datos personales.
+120|Schlaubergen: Infantil y más (en alemán «Schlaubergen: Vorschule &amp; mehr», en inglés «Schlaubergen: Preschool &amp; More», antes «Schlaubergen: Mates y más» y «Panadería de Números») es un juego para aprender para niños de 4 a 8 años. No recopila datos personales.
 121|Sin anuncios, sin cuenta de usuario, sin herramientas de análisis, sin rastreadores. Hay un solo enlace al exterior: valorar el juego, en el área protegida para padres, abre la App Store o Google Play.
 122|El juego funciona sin conexión a internet; solo hace falta para comprar la versión completa y para restaurar la compra. La partida y los ajustes (grupo de edad, nivel, pegatinas) están solo en el dispositivo.
 123|Las tareas se leen con grabaciones incluidas. Si falta una grabación, el juego usa la voz integrada del dispositivo. Que yo sepa, nada sale del dispositivo; rigen los ajustes de voz de Apple o Google.
