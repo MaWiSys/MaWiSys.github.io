@@ -269,3 +269,5 @@ blockquote{margin:14px 0 0;font-family:'Baloo 2',sans-serif;font-weight:700;font
   footer nav,.fuss nav{gap:10px 24px}}
 .spielfilm .klein{margin-top:12px}
 @media (max-width:640px){#start+section .kachel p,#grosse .vier p{font-size:14px}}
+
+.zumspiel{margin-top:30px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}.zumspiel p{margin:0;font-size:19px}.zumspiel .reihe{margin:0}
