@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Macht aus den Ausmalbildern durchsichtige Linienbilder für malen.html: img/<sprache>/linie-<name>.webp (schwarze Linien, Rest durchsichtig).
+"""Macht aus den Ausmalbildern durchsichtige Linienbilder für malen.html: img/<sprache>/linie-<name>.webp (schwarze Linien, Rest durchsichtig),
+und die kleinen Bilder der Bilderwand: img/<sprache>/mal-<name>.webp (immer das ganze Bild, nichts abgeschnitten).
 Aufruf: python3 bau/malbilder.py   Braucht Playwright und Pillow, vorher bau/druck.py."""
 import io, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -20,6 +21,7 @@ with sync_playwright() as p:
             for i, n in enumerate(namen):
                 a = Image.open(io.BytesIO(g.locator('body>div').nth(i).screenshot())).convert('L'); assert a.size == (br, ho), a.size
                 x = Image.new('RGBA', a.size, (17, 17, 17, 0)); x.putalpha(ImageOps.invert(a).point(lambda v: 0 if v < 16 else v))
-                z = W / f'img/{l}/linie-{n}.webp'; x.save(z, lossless=True, method=6); print(l, n, z.stat().st_size // 1024, 'KB')
+                z = W / f'img/{l}/linie-{n}.webp'; x.save(z, lossless=True, method=6)
+                kl = (1200, 929) if f is dorf else (560, 840); a.resize(kl, Image.LANCZOS).save(W / f'img/{l}/mal-{n}.webp', quality=85, method=6); print(l, n, z.stat().st_size // 1024, 'KB')
             d.unlink(); g.close()
     b.close()
