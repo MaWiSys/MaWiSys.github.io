@@ -128,6 +128,48 @@ def sparplan(l):
     o = seite(l, t('Mein Sparplan mit Wasti', 'My savings plan with Wasti', 'Mi plan de ahorro con Wasti'), t('Für alle, die auf etwas Schönes sparen', 'For everyone saving up for something nice', 'Para quien ahorra para algo bonito'), plan, 'Schlaubergen', tier)
     return o
 
+# ---- Uhr zum Basteln (Zeigerfarben wie im Rathaus im Spiel: kurz rot, lang blau)
+def zifferblatt(r, minuten=True, zeit=None, zahl=None):
+    """Eine Uhr als SVG-Teil um den Punkt 0/0, Radius r in mm. zeit = (Stunde, Minute) zeichnet die Zeiger ein."""
+    from math import sin, cos, radians
+    P = lambda w, d: (d * sin(radians(w)), -d * cos(radians(w))); f = r / 80; zahl = zahl or 13 * f
+    o = f'<circle r="{r}" fill="#fff" stroke="#111" stroke-width="{1.2*f+.25}"/>'
+    aussen = 69 * f if minuten else 76 * f
+    if minuten: o += f'<circle r="{aussen}" fill="none" stroke="#111" stroke-width=".35"/>'
+    for m in range(60):
+        gross = m % 5 == 0
+        if not minuten and not gross: continue
+        a, b = P(m * 6, aussen), P(m * 6, aussen - (6 if gross else 3) * f)
+        o += f'<path d="M{a[0]:.2f} {a[1]:.2f}L{b[0]:.2f} {b[1]:.2f}" stroke="#111" stroke-width="{(1.3 if gross else .5)*f+.1:.2f}"/>'
+    txt = lambda x, y, g, s: f'<text x="{x:.2f}" y="{y + g*.35:.2f}" text-anchor="middle" style="font:800 {g:.2f}px B">{s}</text>'
+    for h in range(1, 13):
+        if minuten: o += txt(*P(h * 30, 74.6 * f), 6.2 * f, h * 5)
+        o += txt(*P(h * 30, (54 if minuten else 58) * f), zahl, h)
+    if zeit:
+        for w, d, b in (((zeit[0] % 12 + zeit[1] / 60) * 30, 25 * f, 7.5 * f), (zeit[1] * 6, 43 * f, 4.5 * f)):
+            x, y = P(w, d); o += f'<path d="M0 0L{x:.2f} {y:.2f}" stroke="#111" stroke-width="{b:.2f}" stroke-linecap="round"/>'
+    return o + f'<circle r="{(2.2 if minuten else 5)*f:.2f}" fill="{"#fff" if minuten else "#111"}" stroke="#111" stroke-width=".4"/>'
+def uhr(l):
+    t = lambda *a: a[L.index(l)]
+    tiere = ''.join(f'<image href="{U}/bau/druck/{n}.png" x="{x}" y="7" width="22" height="30" preserveAspectRatio="xMidYMax meet"/>' for n, x in (('ida', -26), ('wasti', 4)))
+    def zeiger(lang, name):   # liegender Pfeil mit Loch, ab dem Loch gemessen
+        return f'<path d="M-7 0a7 7 0 0 1 7-7h{lang-14}v-4.500L{lang} 0l-14 11.500V7H0a7 7 0 0 1-7-7z" fill="#fff" stroke="#111" stroke-width=".9" stroke-linejoin="round"/><circle r="2.200" fill="#fff" stroke="#111" stroke-width=".5"/><text x="{(lang-10)/2+1}" y="2" text-anchor="middle" style="font:700 5.600px B">{name}</text>'
+    s = lambda n, x: f'<p style="display:flex;gap:2mm;font-size:11.500pt;line-height:1.25"><b style="font:800 13pt/1.1 B">{n}.</b><span>{x}</span></p>'
+    s1 = f"""<svg viewBox="-91 -81.500 182 163" style="width:182mm;height:163mm;margin-top:3mm;flex:none">{zifferblatt(80)}{tiere}<circle r="2.200" fill="#fff" stroke="#111" stroke-width=".5"/></svg>
+<svg viewBox="0 0 182 25" style="width:182mm;height:25mm;margin-top:2mm;flex:none"><g transform="translate(18 12.500)">{zeiger(44, t('Stunde', 'hour', 'hora'))}</g><g transform="translate(92 12.500)">{zeiger(66, t('Minuten', 'minutes', 'minutos'))}</g></svg>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.500mm 7mm;margin-top:2.500mm">{s(1, t('Male die Uhr an: den kurzen Zeiger rot, den langen blau.', 'Colour in the clock: short hand red, long hand blue.', 'Colorea el reloj: la aguja corta roja y la larga azul.'))}{s(2, t('Klebe alles auf festes Papier und schneide es aus.', 'Glue everything onto card and cut it out.', 'Pégalo todo en cartulina y recórtalo.'))}{s(3, t('Ein Erwachsener sticht die drei Löcher in die Kreise.', 'Ask a grown-up to make the three holes in the circles.', 'Pide a un adulto que haga los tres agujeros en los círculos.'))}{s(4, t('Stecke die Zeiger mit einer Musterklammer fest. Fertig!', 'Fix the hands with a split pin. Done!', 'Sujeta las agujas con un encuadernador. ¡Listo!'))}</div>
+<p style="font-size:9.500pt;color:#444;margin-top:2mm">{t('Achtung: Die Klammer ist ein Kleinteil und gehört nicht in die Hände von Kindern unter 3 Jahren.', 'Warning: the split pin is a small part. Keep it away from children under 3.', 'Atención: el encuadernador es una pieza pequeña. Mantenlo fuera del alcance de menores de 3 años.')}</p>"""
+    u = lambda z, unten: f'<div style="text-align:center"><svg viewBox="-24 -24 48 48" style="width:48mm;height:48mm;display:block;margin:0 auto">{zifferblatt(23, False, z, 5.6)}</svg><p style="font:800 15pt/1.2 B;margin-top:1.500mm">{unten}</p></div>'
+    leer = f'<span style="display:inline-block;width:12mm;border-bottom:1.300pt solid #111">&nbsp;</span> : <span style="display:inline-block;width:12mm;border-bottom:1.300pt solid #111">&nbsp;</span>{t(" Uhr", "", "")}'
+    gitter = lambda x: f'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3mm 4mm;margin-top:1.500mm">{x}</div>'
+    voll = lambda h: t(f'{h} Uhr', f'{h} o’clock', f'Las {h}'); halb = lambda h: t(f'halb {h % 12 + 1}', f'half past {h}', f'Las {h} y media')
+    kasten = lambda n, h, i: f'<div class="a" style="padding-bottom:2.500mm"><h2><span class="nr">{n}</span>{h}</h2>{i}</div>'
+    s2 = f'<p class="name" style="margin-right:38mm"><span>{t("Name", "Name", "Nombre")}:</span></p>' + kasten(1, t('Wie spät ist es?', 'What time is it?', '¿Qué hora es?'), gitter(''.join(u(z, leer) for z in ((3, 0), (7, 0), (10, 0), (4, 30), (8, 30), (1, 30)))))
+    s2 += kasten(2, t('Zeichne die Zeiger ein', 'Draw the hands', 'Dibuja las agujas'), gitter(u(None, voll(5)) + u(None, voll(11)) + u(None, halb(6))))
+    s2 += f'<p style="margin-top:3mm;font-size:12pt"><b>{t("Tipp:", "Tip:", "Truco:")}</b> {t("Bei halb steht der lange Zeiger auf der 6. Der kurze steht genau zwischen zwei Zahlen.", "At half past, the long hand points to the 6. The short hand is exactly between two numbers.", "En las medias, la aguja larga señala el 6. La corta queda justo entre dos números.")}</p>'
+    tier = f'<img class="tier" src="{U}/bau/druck/wasti.png">'
+    return seite(l, t('Meine Uhr zum Basteln', 'Make your own clock', 'Mi reloj para recortar'), t('Mit Ida und Wasti die Uhr lernen', 'Learn to tell the time with Ida and Wasti', 'Aprende la hora con Ida y Wasti'), s1, 'Schlaubergen') + seite(l, t('Wie spät ist es?', 'What time is it?', '¿Qué hora es?'), t('Volle und halbe Stunden', 'Full hours and half hours', 'Horas en punto y medias'), s2, 'Schlaubergen', tier)
+
 def dorf(l):
     """Das Logo zum Ausmalen, A4 quer."""
     from logobild import schild
@@ -142,8 +184,8 @@ if __name__ == '__main__':
         b = p.chromium.launch(); g = b.new_page()
         for l in L:
             z = W / 'druck' / l; z.mkdir(parents=True, exist_ok=True)
-            for n, f in (('ausmalbilder', ausmalen), ('tiere', tiermalen), ('figuren', figuren), ('rechenblatt', rechnen), ('sparplan', sparplan), ('dorf', dorf)):
-                h = W / 'bau' / '_druck.html'; ti = {'ausmalbilder': 'Ausmalbilder', 'rechenblatt': 'Rechenblatt', 'tiere': 'Ausmalbilder Schlaubergen', 'figuren': 'Figuren zum Ausschneiden', 'sparplan': 'Sparplan', 'dorf': 'Schlaubergen zum Ausmalen'}[n]
+            for n, f in (('ausmalbilder', ausmalen), ('tiere', tiermalen), ('figuren', figuren), ('rechenblatt', rechnen), ('sparplan', sparplan), ('uhr', uhr), ('dorf', dorf)):
+                h = W / 'bau' / '_druck.html'; ti = {'ausmalbilder': 'Ausmalbilder', 'rechenblatt': 'Rechenblatt', 'tiere': 'Ausmalbilder Schlaubergen', 'figuren': 'Figuren zum Ausschneiden', 'sparplan': 'Sparplan', 'uhr': 'Uhr zum Basteln', 'dorf': 'Schlaubergen zum Ausmalen'}[n]
                 h.write_text(f'<!doctype html><html lang="{l}"><meta charset="utf-8"><title>MaWiSys {ti}</title><style>{CSS}</style>{f(l)}'); g.goto(h.as_uri()); g.wait_for_timeout(300)
                 ue = g.evaluate("()=>[...document.querySelectorAll('.s')].map(s=>{const f=s.querySelector('.fuss').getBoundingClientRect(),r=s.getBoundingClientRect();return Math.round(r.bottom-f.bottom)})")
                 if min(ue) < 25: print('ZU VOLL', l, n, ue)

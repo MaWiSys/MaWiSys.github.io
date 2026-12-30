@@ -19,3 +19,4 @@ def machen(name, url):
     (Z / f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n+8} {n+8}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h{n+8}v{n+8}H0z"/><path fill="#12325B" d="{w}"/></svg>'); print(name, n, 'gelesen:', t.count(url), 'von', len(t), url)
 for k, i in A.items(): machen(k + '-apple', f'https://apps.apple.com/app/id{i}')
 for k, i in G.items(): machen(k + '-google', f'https://play.google.com/store/apps/details?id=de.winsauer.{i}')
+machen('ausdrucken', 'https://mawisys.github.io/ausdrucken.html')   # für den Aushang (bau/aushang.py)
