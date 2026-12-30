@@ -9,7 +9,7 @@
   // weil GitHub dort nur die Anzahl zählt (bau/downloads.py). "omit" heißt: Cookies werden weder gesendet noch gespeichert.
   if (location.hostname === 'mawisys.github.io' && window.fetch) document.querySelectorAll('a[href$=".pdf"]').forEach(function (a) {
     a.addEventListener('click', function () {
-      var n = a.getAttribute('href').match(/druck\/(de|en|es)\/([a-z]+)\.pdf$/);
+      var n = a.getAttribute('href').match(/druck\/(de|en|es)\/([a-z-]+)\.pdf$/);
       if (n) fetch('https://github.com/MaWiSys/mawisys.github.io/releases/download/druckvorlagen/' + n[2] + '-' + n[1] + '.pdf', { mode: 'no-cors', credentials: 'omit', keepalive: true, cache: 'no-store', referrerPolicy: 'no-referrer' }).catch(function () {});
     });
   });
