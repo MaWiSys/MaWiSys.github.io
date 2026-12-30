@@ -81,7 +81,7 @@
 80|No automated decisions
 81|I do not carry out automated decision-making or profiling. I do not sell data.
 82|This website
-83|This site is provided by GitHub Pages (GitHub Inc., USA). When you open it, GitHub processes technically necessary data such as your IP address in order to deliver the page and protect it against attacks (Art. 6(1)(f) GDPR). The site sets no cookies, loads no fonts or scripts from third parties and does not measure visits.
+83|This site is provided by GitHub Pages (GitHub Inc., USA). When you open it, GitHub processes technically necessary data such as your IP address in order to deliver the page and protect it against attacks (Art. 6(1)(f) GDPR). The site sets no cookies, loads no fonts or scripts from third parties and does not measure visits. When you open a printable, your browser also requests the same file from the download area of GitHub (github.com) so that GitHub can count how often it has been downloaded. GitHub processes your IP address for this; no cookies are sent or stored. I only see the number, not who downloaded anything.
 84|Children
 85|Gassenfäuste, Golemball, Boxbert and Kawumm! are not specifically aimed at children under 13. Sunny Meadow Stables is made for children aged 4 to 8 and collects no personal data; purchases are only possible in the parents’ area (see <a href="#pferdehof">Sunny Meadow Stables</a>). Schlaubergen is made for children aged 4 to 8 and also collects no personal data; purchases are only possible in the parents’ area (see <a href="#rechenbaeckerei">Schlaubergen</a>).
 86|Purchases
