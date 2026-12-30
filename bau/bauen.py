@@ -41,6 +41,22 @@ GROSS = ('kawumm.html', 'boxbert.html', 'golemball.html', 'gassenfaeuste.html')
 
 def store(k, l): return AS[k] % ('de/' if l == 'de' else '')
 
+# Maschinenlesbare Angaben für Suchmaschinen (JSON-LD): Startseite = Anbieter, Spieleseiten = App mit Store-Links. Keine Bewertungen, solange es keine gibt.
+LD_APP = {'pferdehof.html': ('pf', 'pferdehof', 'iOS, Android'), 'schlaubergen.html': ('sb', '', 'iOS'), 'kawumm.html': ('kw', 'kawumm', 'iOS, Android'),
+          'golemball.html': ('go', 'golemball', 'iOS, Android'), 'boxbert.html': ('bo', 'boxbert', 'iOS, Android'), 'gassenfaeuste.html': ('ga', 'gassenfaeuste', 'iOS, Android')}
+def ld(l, name, titel, text, adresse):
+    wer = {'@type': 'Organization', 'name': 'MaWiSys', 'url': ADR}
+    if name == 'index.html':
+        d = dict(wer, **{'@context': 'https://schema.org', 'logo': ADR + 'logo/apple-touch-icon.png', 'email': 'mawisys.games@gmail.com',
+                         'sameAs': ['https://www.instagram.com/mawisys.games', 'https://www.youtube.com/@mawisysgames']})
+    elif name in LD_APP:
+        k, g, os_ = LD_APP[name]
+        links = [AS[k] % ('de/' if l == 'de' else '')] + ([GOO % g] if g else [])
+        d = {'@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': html.unescape(titel).split(' – ')[0], 'description': html.unescape(text),
+             'url': adresse, 'operatingSystem': os_, 'applicationCategory': 'GameApplication', 'inLanguage': ['de', 'en', 'es'],
+             'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}, 'installUrl': links[0], 'sameAs': links, 'author': wer}
+    else: return ''
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + '</script>\n'
 def seite(l, name, titel, text, inhalt, extra=''):
     t = lambda *a: a[I[l]]
     vs = 'vorschau-' + name[:-5] + '.jpg'; vs = vs if (W / 'img' / l / vs).exists() else 'vorschau.jpg'
@@ -57,7 +73,7 @@ def seite(l, name, titel, text, inhalt, extra=''):
 <title>{titel}</title>
 <meta name="description" content="{text}">
 <link rel="canonical" href="{adr(l)}">
-''' + ''.join(f'<link rel="alternate" hreflang="{s}" href="{adr(s)}">\n' for s in L) + f'''<link rel="alternate" hreflang="x-default" href="{adr('de')}">
+''' + ld(l, name, titel, text, adr(l)) + ''.join(f'<link rel="alternate" hreflang="{s}" href="{adr(s)}">\n' for s in L) + f'''<link rel="alternate" hreflang="x-default" href="{adr('de')}">
 <meta name="theme-color" content="#F2F9FF">
 <!-- Vorschau beim Teilen (WhatsApp, Instagram, Facebook, iMessage) -->
 <meta property="og:type" content="website">
