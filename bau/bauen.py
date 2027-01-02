@@ -555,7 +555,7 @@ def malen(l):
 <dialog id="frage"><p id="fragetext"></p><div><button type="button" id="nein">{t('Weitermalen', 'Keep colouring', 'Seguir')}</button><button type="button" id="ja">{t('Ja', 'Yes', 'Sí')}</button></div></dialog>
 <img id="druckbild" alt="">
 <script>window.MALEN = {daten};</script>
-<script src="{p}malen.js"></script>
+<script src="{p}malen.js?v=2"></script>
 </body>
 </html>
 """

@@ -6,6 +6,7 @@ import io, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from druck import W, L, CSS, ausmalen, tiermalen, dorf
 from einzeln_namen import SEITEN
+from luecken import schliessen
 from playwright.sync_api import sync_playwright
 from PIL import Image, ImageOps
 B, H = 1200, 1800   # hochkant; das Dorf quer 1800 breit
@@ -21,6 +22,7 @@ with sync_playwright() as p:
             for i, n in enumerate(namen):
                 a = Image.open(io.BytesIO(g.locator('body>div').nth(i).screenshot())).convert('L'); assert a.size == (br, ho), a.size
                 x = Image.new('RGBA', a.size, (17, 17, 17, 0)); x.putalpha(ImageOps.invert(a).point(lambda v: 0 if v < 16 else v))
+                x = schliessen(x, n)   # offene Stellen für den Farbeimer schließen
                 z = W / f'img/{l}/linie-{n}.webp'; x.save(z, lossless=True, method=6)
                 kl = (1200, 929) if f is dorf else (560, 840); a.resize(kl, Image.LANCZOS).save(W / f'img/{l}/mal-{n}.webp', quality=85, method=6); print(l, n, z.stat().st_size // 1024, 'KB')
             d.unlink(); g.close()

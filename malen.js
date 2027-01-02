@@ -3,7 +3,7 @@
   var D = window.MALEN, el = function (i) { return document.getElementById(i); };
   var name = location.hash.slice(1); if (!D.bilder[name]) name = Object.keys(D.bilder)[0];
   var blatt = el('blatt'), farbe = el('farbe'), linie = el('linie'), c = farbe.getContext('2d', { willReadFrequently: true });
-  var B, H, wand, art = 'stift', ton = '#E5322D', dick = 34, zurueck = [], bytes = 0, bemalt = false, bereit = false;
+  var B, H, wand, kern, nah, art = 'stift', ton = '#E5322D', dick = 34, zurueck = [], bytes = 0, bemalt = false, bereit = false;
   var vorher = document.createElement('canvas'), vc = vorher.getContext('2d', { willReadFrequently: true });
   var zelle = document.createElement('canvas'), zc = zelle.getContext('2d'), tupf = document.createElement('canvas'), tc = tupf.getContext('2d');
   document.title = D.bilder[name] + ' – MaWiSys'; el('titel').textContent = D.bilder[name];
@@ -13,6 +13,7 @@
     [farbe, vorher, zelle, tupf].forEach(function (k) { k.width = B; k.height = H; });
     tc.drawImage(linie, 0, 0); var d = tc.getImageData(0, 0, B, H).data; tc.clearRect(0, 0, B, H);
     wand = new Uint8Array(B * H); for (var i = 0; i < wand.length; i++) wand[i] = d[i * 4 + 3] > 110 ? 1 : 0;
+    engen();
     passend(); bereit = true; document.body.classList.add('bereit');
   };
   linie.onerror = function () { el('titel').textContent = D.fehler; };
@@ -23,6 +24,80 @@
   }
   addEventListener('resize', function () { if (B) passend(); });
   addEventListener('hashchange', function () { bemalt = false; location.reload(); });
+
+  // ---- Damit die Farbe nicht durch schmale Lücken ausläuft
+  // kern: freie Punkte, die mindestens ENG Punkte von jeder Linie entfernt sind. nah: freie Punkte dicht an einem Kern.
+  // Große Flächen füllt der Eimer nur so weit, wie der Kern reicht: An Durchgängen, die schmaler als etwa 9 Punkte sind, hört die Farbe auf.
+  var ENG = 4, GROSS = 0.015, KLEIN = 0.0012;
+  function engen() {
+    var n = B * H, a = new Uint8Array(n), b = new Uint8Array(n), t, i, x, y, o, g;
+    for (i = 0; i < n; i++) a[i] = wand[i] ? 0 : 1;
+    for (g = 0; g < ENG; g++) {   // schrumpfen, der Bildrand zählt als Linie
+      for (y = 0; y < H; y++) for (x = 0, o = y * B; x < B; x++, o++) b[o] = a[o] && x > 0 && y > 0 && x < B - 1 && y < H - 1 && a[o - 1] && a[o + 1] && a[o - B] && a[o + B] ? 1 : 0;
+      t = a; a = b; b = t;
+    }
+    kern = a; a = new Uint8Array(kern); b = new Uint8Array(n);
+    for (g = 0; g < ENG + 2; g++) {   // wieder wachsen, aber nur auf freier Fläche
+      for (y = 0; y < H; y++) for (x = 0, o = y * B; x < B; x++, o++) b[o] = a[o] || (!wand[o] && ((x > 0 && a[o - 1]) || (x < B - 1 && a[o + 1]) || (y > 0 && a[o - B]) || (y < H - 1 && a[o + B]))) ? 1 : 0;
+      t = a; a = b; b = t;
+    }
+    nah = a;
+  }
+  // Füllt von Punkt s aus alles, was "darf" erlaubt, und gibt die Liste der Punkte zurück (höchstens "hoechstens" werden gesammelt, gefüllt wird trotzdem fertig).
+  function fuellen(s, darf, ziel, wert, hoechstens) {
+    var st = [s], liste = [], o, x;
+    ziel[s] = wert;
+    while (st.length) {
+      o = st.pop(); if (liste.length <= hoechstens) liste.push(o); x = o % B;
+      if (x > 0 && !ziel[o - 1] && darf(o - 1)) { ziel[o - 1] = wert; st.push(o - 1); }
+      if (x < B - 1 && !ziel[o + 1] && darf(o + 1)) { ziel[o + 1] = wert; st.push(o + 1); }
+      if (o >= B && !ziel[o - B] && darf(o - B)) { ziel[o - B] = wert; st.push(o - B); }
+      if (o < B * H - B && !ziel[o + B] && darf(o + B)) { ziel[o + B] = wert; st.push(o + B); }
+    }
+    return liste;
+  }
+  function eng(m, s) {
+    var n = B * H, grenze = Math.round(KLEIN * n), i, o, x, y, g;
+    // nächsten Kern suchen (höchstens 60 Schritte weit)
+    function zumKern(von) {
+      if (kern[von]) return von;
+      var da = new Uint8Array(n), reihe = [von], naechste, tiefe = 0, p, q, k; da[von] = 1;
+      while (reihe.length && tiefe < 60) {
+        naechste = [];
+        for (i = 0; i < reihe.length; i++) {
+          p = reihe[i]; x = p % B;
+          for (k = 0; k < 4; k++) {
+            q = k === 0 ? p - 1 : k === 1 ? p + 1 : k === 2 ? p - B : p + B;
+            if ((k === 0 && x === 0) || (k === 1 && x === B - 1) || q < 0 || q >= n || da[q] || !m[q]) continue;
+            if (kern[q]) return q; da[q] = 1; naechste.push(q);
+          }
+        }
+        reihe = naechste; tiefe++;
+      }
+      return -1;
+    }
+    var start = s;
+    if (!nah[s]) {   // schmale Stelle: eigenes Feld, außer es ist winzig
+      var duenn = new Uint8Array(n), stueck = fuellen(s, function (p) { return m[p] && !nah[p]; }, duenn, 1, grenze);
+      if (stueck.length > grenze) return duenn;
+      start = zumKern(s); if (start < 0) return duenn;
+    } else { start = zumKern(s); if (start < 0) return m; }
+    var k = new Uint8Array(n), a = B, b = H, e = 0, f = 0;
+    fuellen(start, function (p) { return kern[p]; }, k, 1, 0);
+    for (y = 0, o = 0; y < H; y++) for (x = 0; x < B; x++, o++) if (k[o]) { if (x < a) a = x; if (x > e) e = x; if (y < b) b = y; if (y > f) f = y; }
+    for (g = 1; g <= ENG + 2; g++) {   // vom Kern bis an die Linien wachsen
+      a = Math.max(0, a - 1); b = Math.max(0, b - 1); e = Math.min(B - 1, e + 1); f = Math.min(H - 1, f + 1);
+      for (y = b; y <= f; y++) for (x = a, o = y * B + a; x <= e; x++, o++) if (!k[o] && !wand[o] && ((x > 0 && k[o - 1] && k[o - 1] <= g) || (x < B - 1 && k[o + 1] && k[o + 1] <= g) || (y > 0 && k[o - B] && k[o - B] <= g) || (y < H - 1 && k[o + B] && k[o + B] <= g))) k[o] = g + 1;
+    }
+    // kleine Reste (Spitzen, schmale Zipfel) gehören dazu, große bleiben eigene Felder
+    var gesehen = new Uint8Array(n), rest = function (p) { return m[p] && !k[p] && !nah[p]; }, nb = [0, 0, 0, 0], teil, j;
+    for (y = b; y <= f; y++) for (x = a, o = y * B + a; x <= e; x++, o++) {
+      if (!k[o] || k[o] === 255) continue;
+      nb[0] = x > 0 ? o - 1 : -1; nb[1] = x < B - 1 ? o + 1 : -1; nb[2] = y > 0 ? o - B : -1; nb[3] = y < H - 1 ? o + B : -1;
+      for (i = 0; i < 4; i++) { var q = nb[i]; if (q < 0 || gesehen[q] || !rest(q)) continue; teil = fuellen(q, rest, gesehen, 1, grenze); if (teil.length <= grenze) for (j = 0; j < teil.length; j++) k[teil[j]] = 255; }
+    }
+    return k;
+  }
 
   // ---- Fläche zwischen den Linien suchen
   function flaeche(x, y) {
@@ -39,6 +114,12 @@
       for (var i = l; i <= k; i++) m[z + i] = 1;
       if (l < a) a = l; if (k > e) e = k; if (q < b) b = q; if (q > f) f = q;
       [q - 1, q + 1].forEach(function (n) { if (n < 0 || n >= H) return; var zn = n * B, an = false; for (var i = l; i <= k; i++) { var frei = !wand[zn + i] && !m[zn + i]; if (frei && !an) s.push(i, n); an = frei; } });
+    }
+    // große Fläche: an schmalen Lücken aufhören
+    var zahl = 0; for (var u2 = b; u2 <= f; u2++) for (var v2 = a, o2 = u2 * B + a; v2 <= e; v2++, o2++) if (m[o2]) zahl++;
+    if (zahl >= GROSS * B * H) {
+      m = eng(m, y * B + x); a = B; b = H; e = 0; f = 0;
+      for (u2 = 0, o2 = 0; u2 < H; u2++) for (v2 = 0; v2 < B; v2++, o2++) if (m[o2]) { if (v2 < a) a = v2; if (v2 > e) e = v2; if (u2 < b) b = u2; if (u2 > f) f = u2; }
     }
     // drei Punkte unter die Linie wachsen lassen, damit kein weißer Rand bleibt
     a = Math.max(0, a - 3); b = Math.max(0, b - 3); e = Math.min(B - 1, e + 3); f = Math.min(H - 1, f + 3);
