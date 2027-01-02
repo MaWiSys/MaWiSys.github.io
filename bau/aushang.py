@@ -17,9 +17,9 @@ PF = SP('ic-pferdehof', 'Pferdehof Sonnenalm', 'Füttern, striegeln, Hufe pflege
 SB = SP('ic-schlaubergen', 'Schlaubergen', 'Zählen, rechnen, Uhr lesen, mit Geld umgehen: ein Dorf voller Lernspiele.', 'iPhone und iPad')
 def blatt(l, t, w, bild, breite=52): return f'<div class="blatt" style="left:{l}mm;top:{t}mm;width:{breite}mm;transform:rotate({w}deg)"><img src="{bild}"></div>'
 def aushang(kopf, satz, blaetter, spiele, zettel):
-    ab = f'<div><img src="{U}/img/qr/ausdrucken.svg"><span><b>{zettel}</b><br>mawisys.github.io</span></div>' * 8
+    ab = f'<div><img src="{U}/img/qr/ausdrucken.svg"><span><b>{zettel}</b><br>mawisys-games.de</span></div>' * 8
     return f'''<!doctype html><html lang="de"><meta charset="utf-8"><title>Aushang MaWiSys</title><style>{CSS}</style>
-<div class="oben"><h1>{kopf}</h1><p class="lauf">{satz}</p>{blaetter}<div class="qr"><img src="{U}/img/qr/ausdrucken.svg"><b>Hier gratis holen</b><span>Handykamera auf den Code halten oder<br>mawisys.github.io eintippen</span></div></div>
+<div class="oben"><h1>{kopf}</h1><p class="lauf">{satz}</p>{blaetter}<div class="qr"><img src="{U}/img/qr/ausdrucken.svg"><b>Hier gratis holen</b><span>Handykamera auf den Code halten oder<br>mawisys-games.de eintippen</span></div></div>
 <div class="unten"><h2>Dazu gibt es Lernspiele für Kinder von 4 bis 8 Jahren</h2><div class="spiele">{spiele}</div>
 <div class="streifen"><span>Kostenlos testen</span><span>Ohne Werbung</span><span>Ohne Abo</span></div>
 <p class="wer">Mehr Inhalte gibt es mit einem einmaligen Kauf im Elternbereich. Gemacht von Marco Winsauer (MaWiSys) aus Augsburg. Fragen: mawisys.games@gmail.com</p></div>

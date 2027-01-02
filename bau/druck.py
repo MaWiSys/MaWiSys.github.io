@@ -23,7 +23,7 @@ table{{border-collapse:collapse;width:100%;margin-top:5mm}}td,th{{border:1.1pt s
 .tier{{position:absolute;right:14mm;top:9mm;height:33mm;filter:none}}.loes i{{background:#eee}}'''
 
 def seite(l, titel, unter, inhalt, spiel, kopf=''):
-    t = ('Kostenlos zum Ausdrucken und Weitergeben. mawisys.github.io', 'Free to print and share. mawisys.github.io', 'Gratis para imprimir y compartir. mawisys.github.io')[L.index(l)]
+    t = ('Kostenlos zum Ausdrucken und Weitergeben. mawisys-games.de', 'Free to print and share. mawisys-games.de', 'Gratis para imprimir y compartir. mawisys-games.de')[L.index(l)]
     return f'<div class="s">{kopf}<h1>{titel}</h1><p class="un">{unter}</p>{inhalt}<div class="fuss"><span>{spiel} · MaWiSys</span><span>{t}</span></div></div>'
 
 def schrift(text, x, y, gr, breit, art='DejaVu Serif', strich=8):
