@@ -5,7 +5,7 @@ Texte: hier, dazu bau/hilfe.html und bau/datenschutz.html (Deutsch) mit bau/en.t
 import json, re, os, pathlib, html
 W = pathlib.Path(__file__).resolve().parent.parent
 B = W / 'bau'
-ADR = 'https://mawisys.github.io/'
+ADR = 'https://mawisys-games.de/'
 L = ('de', 'en', 'es'); I = {l: i for i, l in enumerate(L)}
 PF = ('Pferdehof Sonnenalm', 'Sunny Meadow Stables', 'Establos Prado del Sol')
 SB = ('Schlaubergen: Vorschule &amp; mehr', 'Schlaubergen: Preschool &amp; More', 'Schlaubergen: Infantil y más')
