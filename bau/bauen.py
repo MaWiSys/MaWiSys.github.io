@@ -675,7 +675,7 @@ def textseiten(l):
 {sp(*spiele, ('#impressum', t('Impressum', 'Legal notice', 'Aviso legal')), ('datenschutz.html', t('Datenschutz', 'Privacy', 'Privacidad')))}
 {h}</div>''')
     seite(l, 'datenschutz.html', t('Datenschutzerklärung – MaWiSys', 'Privacy policy – MaWiSys', 'Política de privacidad – MaWiSys'), t('Datenschutzerklärung für alle Spiele und die Webseite von MaWiSys.', 'Privacy policy for all MaWiSys games and this website.', 'Política de privacidad de todos los juegos y del sitio web de MaWiSys.'),
-          f'''<div class="text breit"><header><h1>{t('Datenschutz&shy;erklärung', 'Privacy policy', 'Política de privacidad')}</h1><p>{t('Stand: Dezember 2026', 'As of December 2026. The German version is authoritative.', 'Diciembre de 2026. La versión alemana es la que tiene validez.')}</p></header>
+          f'''<div class="text breit"><header><h1>{t('Datenschutz&shy;erklärung', 'Privacy policy', 'Política de privacidad')}</h1><p>{t('Stand: Januar 2027', 'As of January 2027. The German version is authoritative.', 'Enero de 2027. La versión alemana es la que tiene validez.')}</p></header>
 {sp(('#allgemein', t('Für alle Spiele', 'For all games', 'Para todos los juegos')), *spiele, ('#rechte', t('Deine Rechte', 'Your rights', 'Tus derechos')), ('hilfe.html', t('Hilfe', 'Help', 'Ayuda')))}
 {d}</div>''')
 
