@@ -43,7 +43,7 @@ section[id],div[id]{scroll-margin-top:18px}
 .menue div a:hover{background:var(--grund)}
 .menue div img{width:44px;height:44px;border-radius:11px;flex:none}
 .sprachen{display:flex;gap:4px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 2px 10px rgba(18,50,91,.12)}
-.sprachen a{min-width:42px;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;font-size:14px;color:var(--dunkel);text-decoration:none}
+.sprachen a{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:999px;font-weight:800;font-size:14px;color:var(--dunkel);text-decoration:none}
 .sprachen a[aria-current]{background:var(--dunkel);color:#fff}
 
 /* Titelbereich */
@@ -125,7 +125,7 @@ blockquote{margin:14px 0 0;font-family:'Baloo 2',sans-serif;font-weight:700;font
 .fuss{padding-top:80px;padding-bottom:50px}
 .fuss>div:first-child{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between}
 .fuss h2{font-size:clamp(31px,3.4vw,40px)}.fuss .lauf{margin-top:14px;font-size:18px}.fuss .reihe{margin-top:22px}
-.fuss nav{display:grid;gap:6px;align-content:start;font-weight:700;font-size:16px}.fuss nav a{padding:5px 0}
+.fuss nav{display:grid;gap:0;align-content:start;font-weight:700;font-size:16px}.fuss nav a{padding:9px 0}
 .band{margin-top:50px;padding:26px 32px;border-radius:28px;background:var(--dunkel);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:#D9E8FF}
 .band img{height:72px;width:auto;display:block}
 
@@ -156,7 +156,7 @@ blockquote{margin:14px 0 0;font-family:'Baloo 2',sans-serif;font-weight:700;font
 /* Hilfe und Datenschutz */
 .text{padding-bottom:40px;max-width:900px}
 .text header{padding:18px 0 24px}.text header p{margin-top:10px;color:var(--text);font-size:18px}
-.sprung{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.sprung a{padding:9px 16px;border-radius:999px;background:#fff;color:var(--dunkel);text-decoration:none;font-weight:700;font-size:15px}.sprung a:hover{background:var(--schlau)}
+.sprung{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.sprung a{padding:10px 16px;border-radius:999px;background:#fff;color:var(--dunkel);text-decoration:none;font-weight:700;font-size:15px}.sprung a:hover{background:var(--schlau)}
 .text section{margin-top:22px;padding:30px 32px;border-radius:28px;background:#fff}
 .text section h2{font-size:30px}.text section h3{font-family:'Nunito',sans-serif;font-size:18px;line-height:1.35;margin-top:22px;letter-spacing:0}
 .text section p,.text section li{color:var(--text)}.text section p{margin-top:8px}.text section ul{padding-left:22px;margin:10px 0 0}.text section li{margin-top:8px}
@@ -171,7 +171,7 @@ blockquote{margin:14px 0 0;font-family:'Baloo 2',sans-serif;font-weight:700;font
   .kopf{padding-top:14px;padding-bottom:14px;gap:10px}
   .marke{gap:9px}.marke i{width:46px;height:46px;border-radius:13px}.marke i img{width:33px;height:33px}.marke b{font-size:23px}.marke small{font-size:10px}
   .menue{font-size:15px}.menue div{position:fixed;left:18px;right:18px;top:78px;width:auto}
-  .sprachen{padding:3px;gap:0}.sprachen a{min-width:34px;min-height:38px;font-size:13px}
+  .sprachen{padding:3px;gap:0}.sprachen a{min-width:34px;min-height:44px;font-size:13px}
   .titel{padding-top:16px;padding-bottom:40px;gap:26px}.titel>div:first-child{flex-basis:100%}
   .titel .lauf{font-size:18px}
   .buehne{zoom:.6}.buehne .ki{font-size:21px}.halt{width:70px;height:70px;top:410px;left:236px}.halt svg{width:28px;height:28px}
